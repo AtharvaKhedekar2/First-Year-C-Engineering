@@ -717,7 +717,7 @@
       // One .sheet = one printed page: report its height against the A4 content area (297 - 25 mm)
       const mmPx = 96 / 25.4;
       document.querySelectorAll(".sheet").forEach((s, i) => {
-        const h = s.getBoundingClientRect().height / mmPx, lim = 271;
+        const h = s.getBoundingClientRect().height / mmPx, lim = s.closest(".notes") ? 266 : 271;  // study edition: 297 − 16 − 15 mm
         const tag = (s.closest("[data-m]") ? "m" + s.closest("[data-m]").dataset.m : "") + "-p" + (i + 1);
         if (h > lim) console.error("Error: sheet " + tag + " overflows: " + h.toFixed(0) + " mm of " + lim + " mm");
         else console.error("SHEET " + tag + " " + h.toFixed(0) + " mm (" + Math.round(h / lim * 100) + "%)");

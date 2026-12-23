@@ -427,3 +427,91 @@ dl.kv > dd { line-height: 1.32; }
 .module[data-hb][data-m="4"] { page: hb4; }
 .module[data-hb][data-m="5"] { page: hb5; }
 .module[data-hb][data-m="6"] { page: hb6; }
+
+/* =====================================================================
+   Study edition (v3): the six module PDFs only.
+   Everything below is scoped to .notes (module files) or to the
+   module-only page names m1–m6, so the handbook (hb0–hb6) and the
+   coverage tracker keep their v2 look.
+   Larger type, more space, one idea per block.
+   ===================================================================== */
+@page m1 { margin: 16mm 17mm 15mm 17mm; }
+@page m2 { margin: 16mm 17mm 15mm 17mm; }
+@page m3 { margin: 16mm 17mm 15mm 17mm; }
+@page m4 { margin: 16mm 17mm 15mm 17mm; }
+@page m5 { margin: 16mm 17mm 15mm 17mm; }
+@page m6 { margin: 16mm 17mm 15mm 17mm; }
+@media screen { body:has(.notes) { width: 176mm; } }   /* A4 width − 2 × 17 mm */
+
+.notes { font-size: 11.5pt; line-height: 1.38; }
+.notes p { margin: 0 0 5pt; }
+.notes ul, .notes ol { margin: 2pt 0 6pt; padding-left: 15pt; }
+.notes li { margin: 2pt 0; }
+.notes .tight li { margin: 1pt 0; }
+.notes code, .notes .k { font-size: 10.4pt; padding: .5pt 3pt; }
+.notes pre { font-size: 10.5pt; line-height: 1.42; padding: 5pt 10pt; margin: 3pt 0 8pt; }
+.notes pre[data-label] { padding-top: 13pt; }
+.notes .out { font-size: 10.5pt; line-height: 1.42; padding: 4pt 10pt; margin: -3pt 0 8pt; }
+.notes table { font-size: 10.6pt; line-height: 1.38; margin: 3pt 0 9pt; }
+.notes th { font-size: 9.3pt; padding: 4pt 7pt; }
+.notes td { padding: 3.4pt 7pt; }
+.notes td code, .notes td .k { font-size: 9.9pt; }
+.notes figure { margin: 4pt 0 9pt; }
+.notes figcaption { font-size: 9.6pt; margin-top: 3pt; }
+.notes .cols { gap: 18pt; }
+.notes .cols.w60 { grid-template-columns: 1.4fr 1fr; }
+.notes .cols.w40 { grid-template-columns: 1fr 1.4fr; }
+.notes .small { font-size: 10pt; }
+
+/* Module title band (page 1 only) */
+.notes .mhead { padding: 9pt 14pt 9pt; margin: 0 0 12pt; }
+.notes .mhead h1 { font-size: 22pt; margin: 3pt 0 4pt; }
+.notes .mhead .mh-sub { font-size: 9.4pt; }
+.notes .mhead .mh-goal { margin-top: 6pt; padding-top: 6pt; border-top: .8pt solid rgba(148,163,184,.4);
+                         font: 500 10.5pt/1.45 var(--body); color: #E2E8F0; }
+.notes .mhead .mh-goal b { color: #5EEAD4; font-weight: 600; }
+
+/* Page title: what this page teaches */
+.notes .ptitle { margin: 0 0 10pt; padding: 0 0 6pt; border-bottom: .8pt solid #E2E8F0; break-after: avoid; }
+.notes .ptitle .pk { float: right; margin-top: 6pt; font: 700 8.4pt var(--head); letter-spacing: 1pt; text-transform: uppercase; color: var(--teal); }
+.notes .ptitle .pt { font: 800 18pt/1.2 var(--head); color: var(--navy); letter-spacing: -.3pt; margin: 1pt 0 2pt; }
+.notes .ptitle .pg { font: 400 10.8pt/1.4 var(--body); color: var(--muted); }
+
+/* Headings */
+.notes h2 { font-size: 15pt; margin: 4pt 0 8pt; padding-bottom: 4pt; }
+.notes h2 .ref { font-size: 8.6pt; margin-top: 6pt; }
+.notes h3 { font-size: 13pt; margin: 0 0 5pt; line-height: 1.3; }
+.notes h3 .num { min-width: 0; margin-right: 8pt; }
+.notes h3 .ref { font-size: 8.6pt; font-weight: 500; margin-left: 4pt; }
+
+/* A concept block: one idea, clear space before the next */
+.notes .cx { margin: 0 0 11pt; }
+.notes .cols > .cx, .notes .cols > figure { margin-bottom: 0; }
+.notes .cols { margin-bottom: 11pt; }
+.notes .cx > .cols { margin-bottom: 4pt; }
+
+/* Labels (Understand it, How it works, Example …) */
+.notes .L { font-size: 8.4pt; letter-spacing: .7pt; margin-right: 5pt; }
+.notes .L .emo { font-size: 10pt; }
+.notes .L.trk { color: var(--purple); }
+.notes p.lab { margin: 6pt 0 2pt; }
+
+/* Definition: the only box most concepts get */
+.notes p.d, .notes div.d { font-size: 11.5pt; padding: 4pt 10pt; margin: 0 0 6pt; border-left-width: 3pt; }
+
+/* Small coloured notes */
+.notes p.rem, .notes p.star, .notes p.ok, .notes p.trick { font-size: 10.9pt; padding: 3pt 10pt; margin: 5pt 0 3pt; border-left-width: 3pt; }
+.notes p.trick { border-left: 3pt solid var(--purple); background: #F5F3FF; border-radius: 0 4pt 4pt 0; }
+
+/* Consolidation page */
+.notes .panel { padding: 6pt 11pt; margin: 0 0 10pt; }
+.notes .panel > h4 { font-size: 11pt; margin: 0 0 4pt; }
+.notes .recall ol { margin: 0; padding-left: 16pt; }
+.notes .recall li { margin: 2.5pt 0; }
+.notes .recall .ans { display: block; margin-top: 5pt; padding-top: 5pt; border-top: .8pt dashed #CBD5E1;
+                      font-size: 10pt; color: var(--muted); }
+.notes .recall .ans b { color: #475569; }
+.notes table.tok th, .notes table.tok td { text-align: center; padding-left: 3pt; padding-right: 3pt; }
+.notes h2 { margin-top: 11pt; }
+.notes .ptitle + h2, .notes .mhead + h2 { margin-top: 0; }
+.notes figure.row svg { margin: 0 2pt; }

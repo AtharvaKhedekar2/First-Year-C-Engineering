@@ -59,3 +59,9 @@ Ch11: structures 571, define 572, declare 574, access 577, init 579, copy/compar
 Ch12: pointers 625, understanding 626, address 629, declaring 631, init 633, access 636, chain 638, expressions 639, scale factor 642, arrays 644, strings 648, array of pointers 651, multiple return values 653, pointers as args 656, returning pointers 661, function pointers 662, structures 666, troubles 670
 Ch13: files 689, open 690 (modes 692), close 693, I/O 694 (getc/putc 694, getw/putw 697, fprintf/fscanf 700), errors 703, random access 707, command line 713
 Ch14: DMA 728, malloc 730, calloc 732, free 736, realloc 736
+
+## v3 Study edition (readability refinement) — status: COMPLETE
+- Module PDFs redesigned for readability: body text 11.5 pt / line height 1.38, code 10.5 pt, a title and goal line on every page, memory tricks, quick-recall panels.
+- Exactly 6 pages per module (36 in total). Every section id and number is unchanged, so the coverage mapping still holds (99/99 complete, 7 additional).
+- Handbook NOT regenerated: its checksum matches the copy taken before the work. Coverage PDF rebuilt (11 pages).
+- Backup of the previous (v2) version: archive/concise-v2/ · v1 detailed: archive/detailed-v1/

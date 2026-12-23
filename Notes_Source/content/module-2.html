@@ -1,44 +1,44 @@
-<div class="module" data-m="2">
+<div class="module notes" data-m="2">
 
-<!-- ============================================================ PAGE 1 -->
+<!-- ============================================================ PAGE 1 · DECISIONS: if, if-else -->
 <section class="sheet">
 <header class="mhead">
   <div class="mh-top"><span>Module 2 · Conceptual Notes</span><span>6 hrs · CO2 · IAT-I</span></div>
   <h1 id="m2-top">Decision Making and Iterative Problem Solving</h1>
-  <div class="mh-sub"><b>Syllabus:</b> 2.1 Conditional statements · 2.2 Iterative statements, jumps, menu-driven programs · 2.3 Pattern programs (self-learning)<br><b>Textbook:</b> Balagurusamy 8e · Ch 6 Branching · Ch 7 Looping · PDF pp. 244–335</div>
+  <div class="mh-sub"><b>Syllabus:</b> 2.1 Conditional statements · 2.2 Loops, jumps, menus · 2.3 Patterns (self-learning) &nbsp;·&nbsp; <b>Textbook:</b> Balagurusamy 8e, Ch 6–7</div>
+  <div class="mh-goal"><b>You will learn:</b> how a program chooses between paths (decisions) and how it repeats work (loops).</div>
 </header>
 
-<p class="d">A <b>control statement</b> changes the order in which statements run. Without one, C executes statements <b>sequentially</b> from top to bottom.</p>
+<div class="cols w40">
+<div>
+<p class="d">A <b>control statement</b> changes the order in which statements run. Without one, C runs statements <b>top to bottom</b>.</p>
+<p class="star">📌 A condition is <b>true if non-zero</b>, <b>false if zero</b>. <code>5 &gt; 3</code> gives 1.</p>
+</div>
 <figure><script>
-D.tree({ maxW: 600, size: 12, gapX: 12,
+D.tree({ maxW: 400, size: 13, gapX: 10,
  root: {text:"Control statements", kids:[
-  {text:"Selection (2.1)", c:"sblue", stack:true, kids:[{text:"if · if-else"},{text:"nested if · else-if"},{text:"switch · ?:"}]},
-  {text:"Iteration (2.2)", c:"steal", stack:true, kids:[{text:"while", c:"teal"},{text:"do-while", c:"teal"},{text:"for", c:"teal"}]},
-  {text:"Jump (2.2.6)", c:"samber", stack:true, kids:[{text:"break · continue", c:"amber"},{text:"goto · return", c:"amber"}]}
+  {text:"Selection", c:"sblue", stack:true, kids:[{text:"if · if-else"},{text:"switch · ?:"}]},
+  {text:"Iteration", c:"steal", stack:true, kids:[{text:"while · for", c:"teal"},{text:"do-while", c:"teal"}]},
+  {text:"Jump", c:"samber", stack:true, kids:[{text:"break · continue", c:"amber"},{text:"goto · return", c:"amber"}]}
  ]}});
-</script><figcaption><b>Fig 2.1</b> Classification of control statements.</figcaption></figure>
+</script><figcaption><b>Fig 2.1</b> Types of control statements.</figcaption></figure>
+</div>
 
 <h2 id="m2-cond"><span class="num">2.1</span>Conditional Statements <span class="ref">Ch 6 · pp. 244–278</span></h2>
-<p class="star">⭐ In C a condition is <b>true if non-zero</b> and <b>false if zero</b>. Relational and logical operators give 1 or 0.</p>
 
 <div class="cols w60">
 <div class="cx">
-<h3 id="m2-if"><span class="num">2.1.1</span>Simple <code>if</code> <span class="ref">pp. 244–249</span></h3>
-<p class="d">Executes a block <b>only when</b> the condition is true; otherwise the block is skipped.</p>
-<pre class="syn">if (condition)
-{
-    statement-block;
-}
-next-statement;</pre>
+<h3 id="m2-if"><span class="num">2.1.1</span>Simple <code>if</code> <span class="ref">p. 244</span></h3>
+<p class="d">Runs a block <b>only when</b> the condition is true; otherwise skips it.</p>
 <pre class="c">if (marks &gt;= 40)
     printf("Pass\n");</pre>
-<p class="rem">⚠️ <code>if (x = 5)</code> assigns 5 and is always true. Compare with <code>==</code>. A <code>;</code> right after <code>if (…)</code> makes an empty body.</p>
+<p class="rem">⚠️ <code>if (x = 5)</code> <b>assigns</b> 5, so it is always true. Compare with <code>==</code>.</p>
 </div>
 <figure><script>
-D.flow({ maxW: 240, size: 12.5,
+D.flow({ maxW: 230, size: 13,
  nodes: [
   {id:"d", t:"dec", x:110, y:40, text:"condition?"},
-  {id:"b", t:"proc", x:110, y:125, w:130, text:"statement-block"},
+  {id:"b", t:"proc", x:110, y:125, w:130, text:"block"},
   {id:"n", t:"proc", x:110, y:200, w:130, text:"next statement"}
  ],
  edges: [ {f:"d",t:"b",label:"True"}, {f:"b",t:"n"},
@@ -48,16 +48,16 @@ D.flow({ maxW: 240, size: 12.5,
 
 <div class="cols w60">
 <div class="cx">
-<h3 id="m2-ifelse"><span class="num">2.1.2</span><code>if-else</code> <span class="ref">pp. 250–252</span></h3>
-<p class="d">Chooses <b>exactly one</b> of two blocks: the true-block if the condition holds, else the false-block.</p>
+<h3 id="m2-ifelse"><span class="num">2.1.2</span><code>if-else</code> <span class="ref">p. 250</span></h3>
+<p class="d">Chooses <b>exactly one</b> of two blocks.</p>
 <pre class="c">if (n % 2 == 0)
     printf("Even\n");
 else
     printf("Odd\n");</pre>
-<p class="rem">⚠️ Without braces only <b>one</b> statement belongs to <code>if</code> or <code>else</code>. Always use <code>{ }</code> for two or more.</p>
+<p class="rem">⚠️ Without <code>{ }</code>, only <b>one</b> statement belongs to <code>if</code> or <code>else</code>.</p>
 </div>
 <figure><script>
-D.flow({ maxW: 260, size: 12.5,
+D.flow({ maxW: 250, size: 13,
  nodes: [
   {id:"d", t:"dec", x:130, y:38, text:"condition?"},
   {id:"a", t:"proc", x:50, y:125, w:100, text:"true-block"},
@@ -70,37 +70,16 @@ D.flow({ maxW: 260, size: 12.5,
 </div>
 </section>
 
-<!-- ============================================================ PAGE 2 -->
+<!-- ============================================================ PAGE 2 · MANY CHOICES -->
 <section class="sheet">
+<div class="ptitle"><div class="pk">Page 2 / 6</div><div class="pt">Choosing Among Many Paths</div><div class="pg">Decisions inside decisions, ladders, and the switch statement.</div></div>
+
 <div class="cx">
 <h3 id="m2-nested"><span class="num">2.1.3</span>Nested <code>if</code> and the <code>else-if</code> Ladder <span class="ref">pp. 253–261</span></h3>
-<p><b>Nested if</b>: an <code>if</code> inside another <code>if</code>/<code>else</code>; the inner test runs only on one branch. <b>else-if ladder</b>: conditions tested <b>top to bottom</b>; the first true one runs and the rest are skipped.</p>
-<div class="cols">
-<div>
-<pre class="c" data-label="nested: largest of three">if (a &gt; b) {
-    if (a &gt; c) big = a;
-    else       big = c;
-} else {
-    if (b &gt; c) big = b;
-    else       big = c;
-}</pre>
-<figure><script>
-D.flow({ maxW: 320, size: 12,
- nodes: [
-  {id:"d1", t:"dec", x:150, y:35, w:120, h:56, text:"a > b ?"},
-  {id:"d2", t:"dec", x:60, y:120, w:110, h:54, text:"a > c ?"},
-  {id:"d3", t:"dec", x:240, y:120, w:110, h:54, text:"b > c ?"},
-  {id:"A", t:"io", x:20, y:205, w:76, text:"big = a", size:11},
-  {id:"B", t:"io", x:100, y:205, w:76, text:"big = c", size:11},
-  {id:"C", t:"io", x:200, y:205, w:76, text:"big = b", size:11},
-  {id:"D", t:"io", x:280, y:205, w:76, text:"big = c", size:11}
- ],
- edges: [ {f:"d1",t:"d2",fs:"l",ts:"t",label:"T"}, {f:"d1",t:"d3",fs:"r",ts:"t",label:"F"},
-  {f:"d2",t:"A",fs:"l",ts:"t",label:"T"}, {f:"d2",t:"B",fs:"r",ts:"t",label:"F"},
-  {f:"d3",t:"C",fs:"l",ts:"t",label:"T"}, {f:"d3",t:"D",fs:"r",ts:"t",label:"F"} ]});
-</script><figcaption><b>Fig 2.4</b> Nested if: largest of three.</figcaption></figure>
-</div>
-<div>
+<p><b>Nested if</b>: an <code>if</code> inside another <code>if</code>. <b>else-if ladder</b>: conditions are tested <b>top to bottom</b>; the <b>first true one</b> runs, the rest are skipped.</p>
+<pre class="c" data-label="nested if: largest of three">if (a &gt; b) { if (a &gt; c) big = a; else big = c; }
+else       { if (b &gt; c) big = b; else big = c; }</pre>
+<div class="cols w60">
 <pre class="c" data-label="else-if ladder: grade">if (m &gt;= 75)
     printf("Distinction");
 else if (m &gt;= 60)
@@ -110,7 +89,7 @@ else if (m &gt;= 40)
 else
     printf("Fail");</pre>
 <figure><script>
-D.flow({ maxW: 300, size: 12,
+D.flow({ maxW: 250, size: 13,
  nodes: [
   {id:"d1", t:"dec", x:90, y:30, w:120, h:50, text:"m >= 75 ?"},
   {id:"p1", t:"proc", x:240, y:30, w:110, h:32, text:"Distinction"},
@@ -122,38 +101,38 @@ D.flow({ maxW: 300, size: 12,
  ],
  edges: [ {f:"d1",t:"p1",label:"T"}, {f:"d1",t:"d2",label:"F"}, {f:"d2",t:"p2",label:"T"}, {f:"d2",t:"d3",label:"F"},
   {f:"d3",t:"p3",label:"T"}, {f:"d3",t:"p4",label:"F"} ]});
-</script><figcaption><b>Fig 2.5</b> else-if ladder: first true test wins.</figcaption></figure>
+</script><figcaption><b>Fig 2.4</b> The first true test wins.</figcaption></figure>
 </div>
-</div>
-<p class="rem">⚠️ <b>Dangling else</b>: an <code>else</code> pairs with the <b>nearest unmatched</b> <code>if</code>, whatever the indentation. Use braces to make the intent clear.</p>
+<p class="rem">⚠️ <b>Dangling else</b>: an <code>else</code> pairs with the <b>nearest unmatched</b> <code>if</code>, whatever the indentation. Use braces.</p>
 </div>
 
-<div class="cols w60">
 <div class="cx">
 <h3 id="m2-switch"><span class="num">2.1.4</span><code>switch-case</code> <span class="ref">pp. 262–267</span></h3>
-<p class="d">A multi-way branch: compares one <b>integer expression</b> with constant <code>case</code> labels and jumps to the matching one.</p>
+<p class="d">A multi-way branch: compares one <b>integer</b> (or <code>char</code>) value with constant <code>case</code> labels and jumps to the match.</p>
+<div class="cols w60">
+<div>
 <pre class="c">switch (day) {
-    case 1:  printf("Mon"); break;
-    case 2:  printf("Tue"); break;
-    case 6:
-    case 7:  printf("Weekend"); break;
-    default: printf("Invalid");
+case 1:  printf("Mon"); break;
+case 2:  printf("Tue"); break;
+case 6:
+case 7:  printf("Weekend"); break;
+default: printf("Invalid");
 }</pre>
 <ul class="tight">
-<li>Expression and labels must be <b>integer or char</b> constants; no ranges, no floats, no strings, no duplicates.</li>
-<li><code>break</code> exits the switch. Without it, execution <b>falls through</b> into the next case (used above for 6 and 7).</li>
-<li><code>default</code> is optional; it runs when no case matches.</li>
+<li><code>break</code> leaves the switch.</li>
+<li>No <code>break</code> → <b>falls through</b> to the next case (used for 6 and 7).</li>
+<li>No ranges, floats or strings in <code>case</code>.</li>
 </ul>
 </div>
 <figure><script>
-D.flow({ maxW: 300, size: 12,
+D.flow({ maxW: 260, size: 12.5,
  nodes: [
-  {id:"ev", t:"proc", x:110, y:22, w:160, h:32, text:"evaluate expression"},
+  {id:"ev", t:"proc", x:110, y:22, w:150, h:32, text:"evaluate value"},
   {id:"c1", t:"dec", x:110, y:90, w:130, h:52, text:"== case 1?"},
-  {id:"b1", t:"proc", x:265, y:90, w:110, h:36, text:"block-1; break;"},
+  {id:"b1", t:"proc", x:265, y:90, w:110, h:36, text:"block 1; break;"},
   {id:"c2", t:"dec", x:110, y:170, w:130, h:52, text:"== case 2?"},
-  {id:"b2", t:"proc", x:265, y:170, w:110, h:36, text:"block-2; break;"},
-  {id:"df", t:"proc", x:110, y:245, w:130, h:34, text:"default block"},
+  {id:"b2", t:"proc", x:265, y:170, w:110, h:36, text:"block 2; break;"},
+  {id:"df", t:"proc", x:110, y:245, w:130, h:34, text:"default"},
   {id:"n", t:"proc", x:265, y:305, w:130, h:32, text:"next statement"}
  ],
  edges: [ {f:"ev",t:"c1"}, {f:"c1",t:"b1",label:"Yes"}, {f:"c1",t:"c2",label:"No"}, {f:"c2",t:"b2",label:"Yes"}, {f:"c2",t:"df",label:"No"},
@@ -161,75 +140,64 @@ D.flow({ maxW: 300, size: 12,
   {f:"b2",t:"n",fs:"r",ts:"r",via:[[345,170],[345,305]],noArrow:true},
   {f:"df",t:"n",fs:"b",ts:"l",via:[[110,305]]},
   {f:"b1",t:"b2",dash:true,c:"red",label:"no break",lc:"#B91C1C"} ]});
-</script><figcaption><b>Fig 2.6</b> switch. Dashed red: fall-through when <code>break</code> is missing.</figcaption></figure>
+</script><figcaption><b>Fig 2.5</b> Dashed: fall-through when <code>break</code> is missing.</figcaption></figure>
+</div>
 </div>
 </section>
 
-<!-- ============================================================ PAGE 3 -->
+<!-- ============================================================ PAGE 3 · ?:, LOOP IDEA, while -->
 <section class="sheet">
+<div class="ptitle"><div class="pk">Page 3 / 6</div><div class="pt">Short Decisions and the Idea of a Loop</div><div class="pg">The <code>?:</code> operator, choosing if vs switch, and how every loop works.</div></div>
+
 <div class="cx">
 <h3 id="m2-ternary"><span class="num">2.1.5</span>Conditional Operator <code>?:</code> and <code>goto</code> <span class="ref">pp. 268–278</span></h3>
 <div class="cols">
 <div>
-<p><code>exp1 ? exp2 : exp3</code> → if <code>exp1</code> is true the value is <code>exp2</code>, else <code>exp3</code>. A compact if-else that <b>produces a value</b>.</p>
-<pre class="c">max = (a &gt; b) ? a : b;
-s = (n % 2 == 0) ? "Even" : "Odd";</pre>
+<p><code>cond ? x : y</code> gives <code>x</code> if <code>cond</code> is true, else <code>y</code>. It is an if-else that <b>produces a value</b>.</p>
+<pre class="c">max = (a &gt; b) ? a : b;</pre>
 </div>
 <div>
-<p><code>goto label;</code> jumps unconditionally to <code>label:</code> in the same function.</p>
-<pre class="c">    if (n &lt; 0) goto error;
-    ...
-error:
-    printf("Negative!\n");</pre>
-<p class="small">Avoid <code>goto</code>: it creates "spaghetti code". Acceptable only to exit deeply nested loops.</p>
+<p><code>goto label;</code> jumps to <code>label:</code> in the same function. <b>Avoid it</b>: it makes tangled "spaghetti" code.</p>
+<pre class="c">if (n &lt; 0) goto error;</pre>
 </div>
 </div>
 </div>
 
-<table class="cmp compact">
-<thead><tr><th>Basis</th><th><code>if-else</code> / ladder</th><th><code>switch</code></th></tr></thead>
+<p class="lab"><span class="L cmp">📊 if-else ladder vs switch</span></p>
+<table class="cmp">
+<thead><tr><th></th><th><code>if-else</code> ladder</th><th><code>switch</code></th></tr></thead>
 <tbody>
-<tr><td>Tests</td><td>Any condition: ranges, floats, <code>&amp;&amp;</code>, <code>||</code></td><td>Equality with integer / char constants only</td></tr>
-<tr><td>Best for</td><td>Ranges (<code>m &gt;= 60</code>), complex logic</td><td>Many fixed values (menus, day numbers)</td></tr>
-<tr><td>Readability</td><td>Long ladders get hard to read</td><td>Clean for many cases; needs <code>break</code></td></tr>
+<tr><td>Can test</td><td>Any condition: ranges, floats, <code>&amp;&amp;</code></td><td>Equality with int / char constants only</td></tr>
+<tr><td>Best for</td><td>Ranges such as <code>m &gt;= 60</code></td><td>Many fixed values (menus)</td></tr>
 </tbody></table>
 
 <h2 id="m2-iter"><span class="num">2.2</span>Iterative Statements (Loops) <span class="ref">Ch 7 · pp. 301–335</span></h2>
+
 <div class="cx">
-<h3 id="m2-loopconcept"><span class="num">2.2.1</span>Loop Concepts <span class="ref">pp. 301–304</span></h3>
-<p class="d">A <b>loop</b> repeats a block while a condition is true. Every loop needs: <b>(1) initialise</b> the control variable · <b>(2) test</b> the condition · <b>(3) body</b> · <b>(4) update</b> the control variable.</p>
-<div class="cols">
+<h3 id="m2-loopconcept"><span class="num">2.2.1</span>Loop Concepts <span class="ref">p. 301</span></h3>
+<p class="d">A <b>loop</b> repeats a block of statements while a condition is true.</p>
+<p class="trick"><span class="L trk">🧠 Every loop = I T B U</span> <b>I</b>nitialise the counter → <b>T</b>est the condition → run the <b>B</b>ody → <b>U</b>pdate the counter → back to Test.</p>
 <ul class="tight">
-<li><b>Entry-controlled</b> (pre-test): test <b>before</b> the body: <code>while</code>, <code>for</code>. Body may run <b>0</b> times.</li>
-<li><b>Exit-controlled</b> (post-test): test <b>after</b> the body: <code>do-while</code>. Body runs <b>at least once</b>.</li>
+<li><b>Entry-controlled</b> (<code>while</code>, <code>for</code>): test first; the body may run <b>0</b> times.</li>
+<li><b>Exit-controlled</b> (<code>do-while</code>): test last; the body runs <b>at least once</b>.</li>
+<li><b>Counter</b> loop: count known. <b>Sentinel</b> loop: stops at a special value such as −1.</li>
 </ul>
-<ul class="tight">
-<li><b>Counter-controlled</b>: repetitions known in advance (<code>i = 1 to 10</code>).</li>
-<li><b>Sentinel-controlled</b>: stops on a special value (read until <code>-1</code>).</li>
-<li><b>Infinite loop</b>: the condition never becomes false (forgot the update).</li>
-</ul>
-</div>
 </div>
 
 <div class="cols w60">
 <div class="cx">
 <h3 id="m2-while"><span class="num">2.2.2</span>The <code>while</code> Loop <span class="ref">p. 305</span></h3>
-<pre class="syn">initialise;
-while (condition) {
-    body;
-    update;
-}</pre>
 <pre class="c" data-label="sum of digits">int n = 472, sum = 0;
 while (n &gt; 0) {
-    sum += n % 10;   /* last digit   */
-    n /= 10;         /* drop it      */
-}                    /* sum = 13     */</pre>
-<table class="dry compact">
-<thead><tr><th>n</th><th>n % 10</th><th>sum</th><th>n / 10</th></tr></thead>
+    sum += n % 10;  /* last digit */
+    n /= 10;        /* drop it    */
+}</pre>
+<table class="dry">
+<thead><tr><th>n</th><th>n % 10</th><th>sum</th><th>new n</th></tr></thead>
 <tbody><tr><td>472</td><td>2</td><td>2</td><td>47</td></tr><tr><td>47</td><td>7</td><td>9</td><td>4</td></tr><tr><td>4</td><td>4</td><td class="hl">13</td><td>0 → stop</td></tr></tbody></table>
 </div>
 <figure><script>
-D.flow({ maxW: 250, size: 12.5,
+D.flow({ maxW: 220, size: 13,
  nodes: [
   {id:"i", t:"proc", x:130, y:22, w:120, h:32, text:"initialise"},
   {id:"d", t:"dec", x:130, y:95, text:"condition?"},
@@ -240,274 +208,220 @@ D.flow({ maxW: 250, size: 12.5,
  edges: [ {f:"i",t:"d"}, {f:"d",t:"b",label:"True"}, {f:"b",t:"u"},
   {f:"u",t:"d",fs:"l",ts:"l",via:[[25,226],[25,95]]},
   {f:"d",t:"n",fs:"r",ts:"r",via:[[235,95],[235,300]],label:"False"} ]});
-</script><figcaption><b>Fig 2.7</b> while: test first (entry-controlled).</figcaption></figure>
+</script><figcaption><b>Fig 2.6</b> while: test first.</figcaption></figure>
 </div>
 </section>
 
-<!-- ============================================================ PAGE 4 -->
+<!-- ============================================================ PAGE 4 · do-while, for, nested -->
 <section class="sheet">
+<div class="ptitle"><div class="pk">Page 4 / 6</div><div class="pt">More Loops: do-while, for and Nesting</div><div class="pg">Three loop forms side by side, and a loop inside a loop.</div></div>
+
 <div class="cols w60">
 <div class="cx">
 <h3 id="m2-dowhile"><span class="num">2.2.3</span>The <code>do-while</code> Loop <span class="ref">p. 308</span></h3>
-<pre class="syn">do {
-    body;
-} while (condition);    /* note the ; */</pre>
-<pre class="c" data-label="input validation">do {
+<p>The body runs <b>first</b>, then the test. Use it when the body must run at least once: menus, input checks.</p>
+<pre class="c" data-label="input check">do {
     printf("Enter 1-5: ");
     scanf("%d", &amp;n);
 } while (n &lt; 1 || n &gt; 5);</pre>
-<p><span class="L why">💡 Use when</span> the body must run at least once: menus, input validation.</p>
-<p class="rem">⚠️ The <code>;</code> after <code>while (…)</code> is required in do-while only.</p>
+<p class="rem">⚠️ The <code>;</code> after <code>while (…)</code> is required here only.</p>
 </div>
 <figure><script>
-D.flow({ maxW: 230, size: 12.5,
+D.flow({ maxW: 200, size: 13,
  nodes: [
-  {id:"i", t:"proc", x:120, y:22, w:120, h:32, text:"initialise"},
-  {id:"b", t:"proc", x:120, y:82, w:120, h:32, text:"body"},
-  {id:"u", t:"proc", x:120, y:136, w:120, h:32, text:"update"},
-  {id:"d", t:"dec", x:120, y:212, text:"condition?"},
-  {id:"n", t:"proc", x:120, y:292, w:120, h:32, text:"after loop"}
+  {id:"b", t:"proc", x:120, y:22, w:120, h:32, text:"body"},
+  {id:"d", t:"dec", x:120, y:100, text:"condition?"},
+  {id:"n", t:"proc", x:120, y:180, w:120, h:32, text:"after loop"}
  ],
- edges: [ {f:"i",t:"b"}, {f:"b",t:"u"}, {f:"u",t:"d"},
-  {f:"d",t:"b",fs:"l",ts:"l",via:[[22,212],[22,82]],label:"True"},
+ edges: [ {f:"b",t:"d"},
+  {f:"d",t:"b",fs:"l",ts:"l",via:[[22,100],[22,22]],label:"True"},
   {f:"d",t:"n",label:"False"} ]});
-</script><figcaption><b>Fig 2.8</b> do-while: test last (exit-controlled).</figcaption></figure>
+</script><figcaption><b>Fig 2.7</b> do-while: test last.</figcaption></figure>
 </div>
 
-<div class="cols w60">
 <div class="cx">
 <h3 id="m2-for"><span class="num">2.2.4</span>The <code>for</code> Loop <span class="ref">p. 311</span></h3>
-<p class="d">Puts initialisation, test and update in one line. Best for <b>counter-controlled</b> loops.</p>
-<pre class="syn">for (initialise; condition; update)
-    body;</pre>
+<p>Puts <b>initialise; test; update</b> in one line. Best when the count is known.</p>
 <pre class="c">for (i = 1, f = 1; i &lt;= 5; i++)
-    f = f * i;          /* f = 120 = 5! */</pre>
-<p><span class="L how">⚙️ Order</span> (1) init <b>once</b> → (2) test → (3) body → (4) update → back to (2). Stops when (2) is false.</p>
-<ul class="tight">
-<li>Any part may be empty: <code>for (;;)</code> is an infinite loop.</li>
-<li>The comma operator allows several expressions: <code>for (i = 0, j = n; i &lt; j; i++, j--)</code>.</li>
-</ul>
-</div>
-<figure><script>
-D.flow({ maxW: 250, size: 12.5,
- nodes: [
-  {id:"i", t:"proc", x:130, y:22, w:120, h:32, text:"(1) i = 1"},
-  {id:"d", t:"dec", x:130, y:95, text:"(2) i <= n ?"},
-  {id:"b", t:"proc", x:130, y:172, w:120, h:32, text:"(3) body"},
-  {id:"u", t:"proc", x:130, y:226, w:120, h:32, text:"(4) i++"},
-  {id:"n", t:"proc", x:130, y:300, w:120, h:32, text:"after loop"}
- ],
- edges: [ {f:"i",t:"d"}, {f:"d",t:"b",label:"True"}, {f:"b",t:"u"},
-  {f:"u",t:"d",fs:"l",ts:"l",via:[[25,226],[25,95]]},
-  {f:"d",t:"n",fs:"r",ts:"r",via:[[235,95],[235,300]],label:"False"} ]});
-</script><figcaption><b>Fig 2.9</b> for: same shape as while.</figcaption></figure>
+    f = f * i;                /* f = 120 = 5! */</pre>
+<p><span class="L how">⚙️ Order</span> init <b>once</b> → test → body → update → test … stops when the test is false. <code>for (;;)</code> loops forever.</p>
 </div>
 
+<p class="lab"><span class="L cmp">📊 while vs do-while vs for</span></p>
+<table class="cmp">
+<thead><tr><th></th><th><code>while</code></th><th><code>do-while</code></th><th><code>for</code></th></tr></thead>
+<tbody>
+<tr><td>Test</td><td>Before body</td><td>After body</td><td>Before body</td></tr>
+<tr><td>Minimum runs</td><td>0</td><td><b>1</b></td><td>0</td></tr>
+<tr><td>Best for</td><td>Unknown count</td><td>Run at least once</td><td>Known count</td></tr>
+</tbody></table>
 
 <div class="cols w60">
 <div class="cx">
-<h3 id="m2-nestedloops"><span class="num">2.2.5</span>Nested Loops <span class="ref">pp. 320–324</span></h3>
-<p class="d">A loop inside another. For <b>each</b> pass of the outer loop, the inner loop runs <b>completely</b>.</p>
-<pre class="c">for (i = 1; i &lt;= 3; i++) {       /* rows    */
-    for (j = 1; j &lt;= 4; j++)     /* columns */
+<h3 id="m2-nestedloops"><span class="num">2.2.5</span>Nested Loops <span class="ref">p. 320</span></h3>
+<p>For <b>each</b> pass of the outer loop, the inner loop runs <b>completely</b>.</p>
+<pre class="c">for (i = 1; i &lt;= 3; i++) {
+    for (j = 1; j &lt;= 4; j++)
         printf("%d ", i * j);
     printf("\n");
 }</pre>
-<div class="out">1 2 3 4
-2 4 6 8
-3 6 9 12</div>
-<p class="star">⭐ Total inner executions = outer × inner = 3 × 4 = <b>12</b>. Outer loop → rows, inner loop → columns.</p>
+<p class="star">📌 Inner runs = 3 × 4 = <b>12</b>. Outer → rows, inner → columns.</p>
 </div>
 <figure><script>
-D.grid({ maxW: 260, rows: 3, cols: 4, cw: 52, ch: 32,
- v: [["1","2","3","4"],["5","6","7","8"],["9","10","11","12"]],
- rl: ["i = 1","i = 2","i = 3"], cl: ["j = 1","j = 2","j = 3","j = 4"], hl: [[1,0]], name:"order of the 12 inner runs" });
-</script><figcaption><b>Fig 2.10</b> <code>j</code> restarts from 1 for every new <code>i</code>.</figcaption></figure>
+D.grid({ maxW: 240, rows: 3, cols: 4, cw: 50, ch: 32,
+ v: [["1","2","3","4"],["2","4","6","8"],["3","6","9","12"]],
+ rl: ["i = 1","i = 2","i = 3"], cl: ["j = 1","j = 2","j = 3","j = 4"], hl: [[1,0]], name:"output: i * j" });
+</script><figcaption><b>Fig 2.8</b> <code>j</code> restarts at 1 for every new <code>i</code>.</figcaption></figure>
 </div>
 </section>
 
-<!-- ============================================================ PAGE 5 -->
+<!-- ============================================================ PAGE 5 · JUMPS, MENUS, PROBLEMS -->
 <section class="sheet">
+<div class="ptitle"><div class="pk">Page 5 / 6</div><div class="pt">Jumping Out, Menus and Problem Solving</div><div class="pg">Controlling a loop from inside, and using loops to solve real problems.</div></div>
+
 <div class="cx">
 <h3 id="m2-jump"><span class="num">2.2.6</span>Jump Statements: <code>break</code>, <code>continue</code>, <code>goto</code>, <code>return</code> <span class="ref">pp. 325–334</span></h3>
 <div class="cols">
 <div>
-<p><b><code>break</code></b> ends the <b>nearest</b> loop (or switch) immediately.</p>
+<p><code>break</code> <b>ends</b> the nearest loop (or switch) at once.</p>
 <pre class="c" data-label="prime check">for (i = 2; i * i &lt;= n; i++)
     if (n % i == 0) {
         isPrime = 0;
-        break;          /* stop early */
+        break;
     }</pre>
 <figure><script>
-D.flow({ maxW: 280, size: 12,
+D.flow({ maxW: 290, size: 13,
  nodes: [
   {id:"d", t:"dec", x:130, y:35, w:130, h:52, text:"loop test?"},
-  {id:"s1", t:"proc", x:130, y:100, w:130, h:30, text:"statements"},
-  {id:"d2", t:"dec", x:130, y:165, w:130, h:52, text:"break test?"},
-  {id:"s2", t:"proc", x:130, y:232, w:130, h:30, text:"more statements"},
-  {id:"n", t:"proc", x:265, y:300, w:100, h:30, text:"after loop"}
+  {id:"d2", t:"dec", x:130, y:115, w:130, h:52, text:"break test?"},
+  {id:"s2", t:"proc", x:130, y:190, w:130, h:30, text:"rest of body"},
+  {id:"n", t:"proc", x:265, y:250, w:100, h:30, text:"after loop"}
  ],
- edges: [ {f:"d",t:"s1",label:"T"}, {f:"s1",t:"d2"}, {f:"d2",t:"s2",label:"F"},
-  {f:"s2",t:"d",fs:"l",ts:"l",via:[[30,232],[30,35]]},
-  {f:"d2",t:"n",fs:"r",ts:"t",via:[[265,165]],label:"break",lc:"#B91C1C",c:"red"},
+ edges: [ {f:"d",t:"d2",label:"T"}, {f:"d2",t:"s2",label:"F"},
+  {f:"s2",t:"d",fs:"l",ts:"l",via:[[30,190],[30,35]]},
+  {f:"d2",t:"n",fs:"r",ts:"t",via:[[265,115]],label:"break",lc:"#B91C1C",c:"red"},
   {f:"d",t:"n",fs:"r",ts:"t",via:[[265,35]],label:"F",noArrow:true} ]});
-</script><figcaption><b>Fig 2.11</b> <code>break</code> leaves the loop.</figcaption></figure>
+</script><figcaption><b>Fig 2.9</b> <code>break</code> leaves the loop.</figcaption></figure>
 </div>
 <div>
-<p><b><code>continue</code></b> skips the rest of this pass and starts the <b>next iteration</b> (in <code>for</code>, the update runs first).</p>
+<p><code>continue</code> <b>skips</b> the rest of this pass and goes to the next one.</p>
 <pre class="c" data-label="sum of odd numbers">for (i = 1; i &lt;= 10; i++) {
     if (i % 2 == 0)
-        continue;       /* skip evens */
-    sum += i;           /* 1+3+5+7+9  */
+        continue;
+    sum += i;   /* 1+3+5+7+9 */
 }</pre>
 <figure><script>
-D.flow({ maxW: 280, size: 12,
+D.flow({ maxW: 290, size: 13,
  nodes: [
-  {id:"d", t:"dec", x:150, y:35, w:130, h:52, text:"loop test?"},
-  {id:"s1", t:"proc", x:150, y:100, w:130, h:30, text:"statements"},
-  {id:"d2", t:"dec", x:150, y:165, w:140, h:52, text:"continue test?"},
-  {id:"s2", t:"proc", x:150, y:232, w:130, h:30, text:"rest of body"},
-  {id:"n", t:"proc", x:285, y:35, w:76, h:30, text:"after loop", size:10.5}
+  {id:"d", t:"dec", x:130, y:35, w:130, h:52, text:"loop test?"},
+  {id:"d2", t:"dec", x:130, y:115, w:140, h:52, text:"continue test?"},
+  {id:"s2", t:"proc", x:130, y:190, w:130, h:30, text:"rest of body"},
+  {id:"n", t:"proc", x:265, y:250, w:100, h:30, text:"after loop"}
  ],
- edges: [ {f:"d",t:"s1",label:"T"}, {f:"s1",t:"d2"}, {f:"d2",t:"s2",label:"F"},
-  {f:"s2",t:"d",fs:"l",ts:"l",via:[[40,232],[40,35]]},
-  {f:"d2",t:"d",fs:"l",ts:"l",via:[[40,165],[40,35]],label:"continue",lc:"#B45309",c:"amber",lpos:[-38,-10]},
-  {f:"d",t:"n",label:"F"} ]});
-</script><figcaption><b>Fig 2.12</b> <code>continue</code> returns to the test.</figcaption></figure>
+ edges: [ {f:"d",t:"d2",label:"T"}, {f:"d2",t:"s2",label:"F"},
+  {f:"s2",t:"d",fs:"l",ts:"l",via:[[30,190],[30,35]]},
+  {f:"d2",t:"d",fs:"l",ts:"l",via:[[30,115],[30,35]],label:"continue",lc:"#B45309",c:"amber",lpos:[-36,-10]},
+  {f:"d",t:"n",fs:"r",ts:"t",via:[[265,35]],label:"F"} ]});
+</script><figcaption><b>Fig 2.10</b> <code>continue</code> goes back to the test.</figcaption></figure>
 </div>
 </div>
-<table class="cmp compact">
-<thead><tr><th>Statement</th><th>Effect</th><th>Used in</th></tr></thead>
-<tbody>
-<tr><td><code>break</code></td><td>Exits the nearest loop / switch</td><td>Loops, switch</td></tr>
-<tr><td><code>continue</code></td><td>Skips to the next iteration</td><td>Loops only</td></tr>
-<tr><td><code>goto label</code></td><td>Jumps to a label in the same function</td><td>Anywhere (avoid)</td></tr>
-<tr><td><code>return expr</code></td><td>Leaves the function, sending back a value</td><td>Functions</td></tr>
-</tbody></table>
+<p class="trick"><span class="L trk">🧠 Memory trick</span> <b>break</b> = leave the room. <b>continue</b> = skip this turn, stay in the game.</p>
+<p><code>goto label;</code> jumps to a label in the same function (avoid it). <code>return x;</code> leaves the function and sends back <code>x</code>.</p>
 </div>
 
 <div class="cols">
 <div class="cx">
-<h3 id="m2-menu"><span class="num">2.2.7</span>Menu-Driven Programming <span class="ref">p. 266</span></h3>
-<p class="d">Shows a list of options, reads a choice and performs it with <code>switch</code>, repeating in a <code>do-while</code> until the user exits.</p>
+<h3 id="m2-menu"><span class="num">2.2.7</span>Menu-Driven Programs <span class="ref">p. 266</span></h3>
+<p>Show options, read a choice, act with <code>switch</code>, repeat with <code>do-while</code> until Exit.</p>
 <pre class="c">do {
-    printf("1.Add 2.Sub 0.Exit: ");
-    scanf("%d", &amp;ch);
-    switch (ch) {
-    case 1: printf("%d", a + b); break;
-    case 2: printf("%d", a - b); break;
-    case 0: break;
-    default: printf("Invalid");
-    }
+  printf("1.Add 2.Sub 0.Exit: ");
+  scanf("%d", &amp;ch);
+  switch (ch) {
+  case 1: printf("%d", a+b); break;
+  case 2: printf("%d", a-b); break;
+  }
 } while (ch != 0);</pre>
 </div>
 <div class="cx">
-<h3 id="m2-problems"><span class="num">2.2.8</span>Problem Solving with Control Structures <span class="ref">p. 335</span></h3>
-<table class="compact wrapcode">
-<thead><tr><th>Problem</th><th>Key logic</th></tr></thead>
+<h3 id="m2-problems"><span class="num">2.2.8</span>Problem Solving with Loops</h3>
+<table class="wrapcode">
+<thead><tr><th>Problem</th><th>Key step</th></tr></thead>
 <tbody>
-<tr><td>Reverse a number</td><td><code>rev = rev*10 + n%10; n /= 10;</code></td></tr>
-<tr><td>Factorial</td><td><code>f *= i</code> for i = 1…n</td></tr>
-<tr><td>Fibonacci</td><td><code>c = a + b; a = b; b = c;</code></td></tr>
-<tr><td>Prime</td><td>No divisor from 2 to √n (<code>i*i &lt;= n</code>)</td></tr>
-<tr><td>GCD (Euclid)</td><td>repeat <code>r = a % b; a = b; b = r;</code> until <code>b == 0</code></td></tr>
-<tr><td>Palindrome</td><td>reversed number == original</td></tr>
-<tr><td>Armstrong (3 digits)</td><td>sum of cubes of digits == number</td></tr>
+<tr><td>Reverse</td><td><code>rev = rev*10 + n%10;</code></td></tr>
+<tr><td>Factorial</td><td><code>f *= i;</code></td></tr>
+<tr><td>Fibonacci</td><td><code>c = a+b; a = b; b = c;</code></td></tr>
+<tr><td>Prime</td><td>no divisor up to √n</td></tr>
+<tr><td>GCD</td><td><code>r = a%b; a = b; b = r;</code></td></tr>
+<tr><td>Palindrome</td><td>reverse == original</td></tr>
 </tbody></table>
-<p class="star">⭐ Method: pick the loop (count known → <code>for</code>), decide the condition, update and accumulator, then dry-run a small input.</p>
 </div>
 </div>
 </section>
 
-<!-- ============================================================ PAGE 6 -->
+<!-- ============================================================ PAGE 6 · PATTERNS + RECALL -->
 <section class="sheet">
-<h2 id="m2-patterns"><span class="num">2.3</span>Pattern Programs <span class="sl">self-learning</span> <span class="ref">nested for · pp. 320–324</span></h2>
-<p class="star">⭐ Rule for every pattern: <b>outer loop = rows</b>, <b>inner loop(s) = what to print in that row</b>. Work out how many spaces and symbols row <code>i</code> needs.</p>
+<div class="ptitle"><div class="pk">Page 6 / 6</div><div class="pt">Pattern Programs and Revision</div><div class="pg">Nested loops that draw shapes, then a quick self-check.</div></div>
+
+<h2 id="m2-patterns"><span class="num">2.3</span>Pattern Programs <span class="sl">self-learning</span> <span class="ref">pp. 320–324</span></h2>
+<p class="star">📌 <b>Outer loop = rows.</b> Inner loop(s) = what row <code>i</code> prints. Ask: how many spaces and how many symbols in row <code>i</code>?</p>
 
 <div class="cols">
 <div class="cx">
-<h3 id="m2-pat-basic"><span class="num">2.3.1</span>Square and Star Triangle</h3>
+<h3 id="m2-pat-basic"><span class="num">2.3.1</span>Square and Triangle</h3>
 <pre class="c">for (i = 1; i &lt;= n; i++) {
-    for (j = 1; j &lt;= n; j++)
+    for (j = 1; j &lt;= i; j++)
         printf("* ");
     printf("\n");
-}
-/* right triangle: inner j &lt;= i */</pre>
-<div class="cols"><div class="out">* * *
-* * *
-* * *</div><div class="out">*
+}</pre>
+<div class="out">*
 * *
-* * *</div></div>
+* * *</div>
+<p class="small">Inner <code>j &lt;= i</code> → triangle; <code>j &lt;= n</code> → square.</p>
 </div>
 <div class="cx">
 <h3 id="m2-pat-pyramid"><span class="num">2.3.2</span>Pyramid <span class="ref">p. 324</span></h3>
 <pre class="c">for (i = 1; i &lt;= n; i++) {
-    for (s = 1; s &lt;= n - i; s++)
-        printf(" ");    /* spaces */
-    for (j = 1; j &lt;= 2*i - 1; j++)
-        printf("*");    /* stars  */
+    for (s = 1; s &lt;= n-i; s++)
+        printf(" ");
+    for (j = 1; j &lt;= 2*i-1; j++)
+        printf("*");
     printf("\n");
 }</pre>
 <figure><script>
-D.grid({ maxW: 300, rows: 4, cols: 7, cw: 34, ch: 28, size: 13,
- v: [["","","","*","","",""],["","","*","*","*","",""],["","*","*","*","*","*",""],["*","*","*","*","*","*","*"]],
- rl: ["i=1","i=2","i=3","i=4"], cl: false, hl: [[0,3],[1,2],[1,3],[1,4],[2,1],[2,2],[2,3],[2,4],[2,5],[3,0],[3,1],[3,2],[3,3],[3,4],[3,5],[3,6]] });
-</script><figcaption><b>Fig 2.13</b> Row i: (n − i) spaces, then (2i − 1) stars.</figcaption></figure>
+D.grid({ maxW: 250, rows: 3, cols: 5, cw: 34, ch: 26, size: 13,
+ v: [["","","*","",""],["","*","*","*",""],["*","*","*","*","*"]],
+ rl: ["i=1","i=2","i=3"], cl: false, hl: [[0,2],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[2,4]] });
+</script><figcaption><b>Fig 2.11</b> Row i: (n − i) spaces, (2i − 1) stars.</figcaption></figure>
 </div>
 </div>
 
+<div class="cols w60">
 <div class="cx">
 <h3 id="m2-pat-tri"><span class="num">2.3.3</span>Upper and Lower Triangular Matrix</h3>
-<div class="cols">
-<div class="cols">
-<figure><script>
-D.grid({ maxW: 220, rows: 4, cols: 4, cw: 42, ch: 28, v: [["1","2","3","4"],["0","5","6","7"],["0","0","8","9"],["0","0","0","1"]],
- rl: ["i=0","i=1","i=2","i=3"], cl: ["j=0","j=1","j=2","j=3"], hl: [[0,0],[0,1],[0,2],[0,3],[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]] });
-</script><figcaption><b>Upper</b>: keep <code>a[i][j]</code> where <code>j &gt;= i</code>.</figcaption></figure>
-<figure><script>
-D.grid({ maxW: 220, rows: 4, cols: 4, cw: 42, ch: 28, v: [["1","0","0","0"],["2","3","0","0"],["4","5","6","0"],["7","8","9","1"]],
- rl: ["i=0","i=1","i=2","i=3"], cl: ["j=0","j=1","j=2","j=3"], hl: [[0,0],[1,0],[1,1],[2,0],[2,1],[2,2],[3,0],[3,1],[3,2],[3,3]] });
-</script><figcaption><b>Lower</b>: keep <code>a[i][j]</code> where <code>j &lt;= i</code>.</figcaption></figure>
+<p><b>Upper</b>: keep <code>a[i][j]</code> when <code>j &gt;= i</code>, print 0 elsewhere. <b>Lower</b>: keep it when <code>j &lt;= i</code>.</p>
+<pre class="c">if (j &gt;= i) printf("%3d", a[i][j]);
+else        printf("%3d", 0);</pre>
 </div>
-<pre class="c">for (i = 0; i &lt; n; i++) {
-  for (j = 0; j &lt; n; j++)
-    if (j &gt;= i)  /* upper */
-      printf("%3d", a[i][j]);
-    else
-      printf("%3d", 0);
-  printf("\n");
-}</pre>
-</div>
+<figure><script>
+D.grid({ maxW: 200, rows: 3, cols: 3, cw: 42, ch: 28, v: [["1","2","3"],["0","5","6"],["0","0","9"]],
+ rl: ["i=0","i=1","i=2"], cl: ["j=0","j=1","j=2"], hl: [[0,0],[0,1],[0,2],[1,1],[1,2],[2,2]] });
+</script><figcaption><b>Fig 2.12</b> Upper triangular: <code>j &gt;= i</code>.</figcaption></figure>
 </div>
 
-<h2 id="m2-review">⚡ Consolidation</h2>
-<p><span class="L cmp">📊 while vs do-while vs for</span></p>
-<table class="cmp compact">
-<thead><tr><th>Basis</th><th><code>while</code></th><th><code>do-while</code></th><th><code>for</code></th></tr></thead>
-<tbody>
-<tr><td>Test</td><td>Before body (entry)</td><td>After body (exit)</td><td>Before body (entry)</td></tr>
-<tr><td>Minimum runs</td><td>0</td><td><b>1</b></td><td>0</td></tr>
-<tr><td>Best for</td><td>Unknown count (sentinel)</td><td>Run at least once (menus)</td><td>Known count</td></tr>
-<tr><td>Semicolon</td><td>None after <code>while (…)</code></td><td><code>while (…);</code> required</td><td>Two <code>;</code> inside <code>( )</code></td></tr>
-</tbody></table>
-<div class="cols">
 <div class="panel red"><h4>⚠️ Common mistakes</h4>
 <ul class="tight">
-<li><code>if (a = b)</code> instead of <code>if (a == b)</code>.</li>
-<li><code>;</code> after <code>if (…)</code>, <code>while (…)</code> or <code>for (…)</code> → empty body.</li>
-<li>Missing <code>break</code> in <code>switch</code> → unwanted fall-through.</li>
-<li>Forgetting the update → infinite loop.</li>
-<li>Off-by-one: <code>i &lt;= n</code> vs <code>i &lt; n</code>.</li>
-<li><code>case</code> with a variable or a range is invalid.</li>
+<li><code>;</code> right after <code>if (…)</code>, <code>while (…)</code> or <code>for (…)</code> gives an empty body.</li>
+<li>Forgetting the update → infinite loop. Off-by-one: <code>i &lt;= n</code> vs <code>i &lt; n</code>.</li>
+<li>A variable or a range in <code>case</code> is not allowed.</li>
 </ul></div>
-<div class="panel amber"><h4>⭐ Exam points</h4>
-<ul class="tight">
-<li>Flowcharts of if-else, switch, while, do-while, for.</li>
-<li>Entry- vs exit-controlled; while vs do-while.</li>
-<li>break vs continue (with a small loop and its output).</li>
-<li>else-if ladder vs switch: when to use which.</li>
-<li>Count the runs of a nested loop; pyramid logic.</li>
-</ul></div>
+
+<div class="panel recall"><h4>⚡ Quick recall: answer without looking</h4>
+<ol>
+<li>Which loop always runs its body at least once?</li>
+<li>What happens if a <code>case</code> has no <code>break</code>?</li>
+<li>How many times does the inner body run in a 4 × 5 nested loop?</li>
+</ol>
+<div class="ans"><b>Answers:</b> 1. <code>do-while</code> · 2. It falls through into the next case · 3. 20</div>
 </div>
 </section>
 
