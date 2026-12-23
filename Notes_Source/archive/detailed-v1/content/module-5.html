@@ -1,0 +1,965 @@
+<div class="module" data-m="5">
+
+<section class="cover" data-m="5"></section>
+
+<!-- ================================================================ B. OVERVIEW -->
+<section class="topic" style="break-before:auto">
+<h2 id="m5-overview">📘 Module Overview</h2>
+<div class="ov-grid">
+  <div class="card"><h4>🎯 What this module teaches</h4>
+    <ul>
+      <li>What an <b>address</b> is, and how a <b>pointer</b> stores one: <code>&amp;</code>, <code>*</code>, pointer arithmetic, pointer to pointer.</li>
+      <li>How pointers and <b>arrays</b> are related, and how functions change the caller's data (call by address).</li>
+      <li>How to request memory <b>at run time</b>: <code>malloc</code>, <code>calloc</code>, <code>realloc</code>, <code>free</code>.</li>
+      <li>How to group related data of <b>different types</b> into one unit: <b>structures</b>, <code>typedef</code>, nested structures, arrays of structures.</li>
+    </ul></div>
+  <div class="card"><h4>💡 Why it matters</h4>
+    <ul>
+      <li>Pointers give C its power: efficient arrays and strings, functions that modify data, dynamic memory, linked data structures.</li>
+      <li>Structures model real records: a student, a book, a bank account.</li>
+      <li>Data Structures, Operating Systems and embedded programming all assume this module.</li>
+    </ul></div>
+  <div class="card tint"><h4>🧩 Prerequisites</h4>
+    <p>Module 1: variables, data types, <code>sizeof</code>. Module 3: arrays and strings, row-major storage. Module 4: functions, call by value vs call by reference.</p></div>
+  <div class="card tint"><h4>🔗 Connections</h4>
+    <p><code>FILE *</code> in <b>file handling</b> is a pointer to a structure (Module 6). Linked lists, stacks, queues and trees in later courses are built from structures + pointers + <code>malloc</code>.</p></div>
+</div>
+<div class="box def"><div class="bt">🎓 Learning objectives · Course Outcome CO_05</div>
+<ol>
+  <li>Declare, initialise and dereference pointers, and draw memory diagrams for them.</li>
+  <li>Apply pointer arithmetic to arrays, and explain the array–pointer relationship.</li>
+  <li>Allocate, resize and release memory dynamically, and avoid leaks and dangling pointers.</li>
+  <li>Define structures, access members, and use <code>typedef</code>, nested structures and arrays of structures.</li>
+</ol></div>
+<p class="small">📌 This module explains the concepts behind your existing programs <code>5.1-pointers/basics.c</code>, <code>arrays-pointers.c</code> and <code>5.2-structures-and-unions/5-students-using-arrays-program.c</code> (unchanged). Textbook pages are PDF pages of the e-book copy in this repository.</p>
+</section>
+
+<section class="topic">
+<h2 id="m5-contents" data-toc="no">📑 Contents</h2>
+<div class="toc"></div>
+</section>
+
+<!-- ================================================================ D. ROADMAP -->
+<section class="topic">
+<h2 id="m5-roadmap">🗺️ Module Roadmap</h2>
+<figure class="figbox"><script>
+D.tree({ maxW: 640, size: 11, gapX: 10,
+ root: {text:"Pointers and Structure", kids:[
+  {text:"Pointer basics\n5.1.1–5.1.5", c:"sblue", stack:true, kids:[{text:"address &"},{text:"declare / init"},{text:"dereference *"},{text:"arithmetic"}]},
+  {text:"Pointer uses\n5.1.6–5.1.9", c:"steal", stack:true, kids:[{text:"types of pointers", c:"teal"},{text:"pointer to pointer", c:"teal"},{text:"pointers & arrays", c:"teal"},{text:"call by address", c:"teal"}]},
+  {text:"Dynamic memory\n5.1.10", c:"samber", stack:true, kids:[{text:"malloc", c:"amber"},{text:"calloc", c:"amber"},{text:"realloc", c:"amber"},{text:"free", c:"amber"}]},
+  {text:"Structures\n5.2", c:"spurple", stack:true, kids:[{text:"define / declare", c:"purple"},{text:"access .", c:"purple"},{text:"initialise", c:"purple"},{text:"typedef", c:"purple"},{text:"nested", c:"purple"},{text:"arrays of structs", c:"purple"}]}
+ ]}});
+</script><figcaption><b>Figure 5.0</b> Module 5 at a glance. Self-learning topics (5.3) join the two halves: pointers to structures, unions, enums and binary files.</figcaption></figure>
+<div class="box key"><div class="bt">⭐ The big idea of this module</div>
+<p>Every variable lives at an <b>address</b>. A <b>pointer</b> is a variable whose value is such an address, so it lets you reach data <b>indirectly</b>: in another function, inside an array, or in memory allocated at run time. A <b>structure</b> lets you treat several related values of different types as <b>one</b> variable.</p></div>
+</section>
+
+<!-- ================================================================ 5.1 POINTERS -->
+<section class="topic">
+<span class="part-tag">Syllabus 5.1</span>
+<h2 id="m5-pointers"><span class="num">5.1</span>Pointers</h2>
+<p class="syl-line"><b>Syllabus:</b> Basics, address operator (&amp;), declaring and initialising pointer variables, indirection operator and dereferencing, pointer expressions and arithmetic, types of pointers, pointer to pointers, pointers and arrays, call by value vs call by address, malloc, calloc, realloc, free · <b>Textbook:</b> Ch 12 "Pointers", pp. 625–670; Ch 14 pp. 728–737</p>
+
+<h3 id="m5-basics"><span class="num">5.1.1</span>Basics: Memory and Addresses</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 626–628)</div>
+<p>Memory is a long row of <b>bytes</b>, each with a unique number called its <b>address</b>. A variable occupies one or more consecutive bytes; its address is the address of its first byte. A <b>pointer</b> is a variable that <b>stores the address</b> of another variable (or memory location).</p></div>
+<div class="cols">
+<figure style="margin:0"><script>
+D.mem({ maxW: 320, cw: 74, ch: 34,
+ items:[
+  {id:"q", x:80, y:24, name:"quantity", cells:[{v:"179",a:"5000"}]},
+  {id:"p", x:80, y:110, name:"p", c:"teal", cells:[{v:"5000",a:"5048"}]}],
+ arrows:[{f:"p", t:"q", fs:"r", ts:"r", bend:0.8, label:"points to"}],
+ notes:[{x:170, y:200, text:"int quantity = 179;   int *p = &quantity;", size:10.5, mono:true}]});
+</script><figcaption><b>Figure 5.1</b> A pointer holds an address. Addresses are <b>illustrative</b>; the real values change from run to run.</figcaption></figure>
+<div>
+<div class="lbl">💡 Simple understanding</div>
+<p class="small">A variable is a house, its value is the person living there, and its address is the house number. A pointer is a piece of paper with a house number written on it: following that number gets you to the house.</p>
+<div class="lbl">🎯 Why pointers? (textbook p. 625)</div>
+<ul class="small">
+<li>A function can change the caller's variables (call by address) and return several values.</li>
+<li>Arrays and strings are handled efficiently by passing one address instead of copying.</li>
+<li>Memory can be allocated at run time (<code>malloc</code>) and reached only through a pointer.</li>
+<li>Linked structures (lists, trees) are built by storing addresses inside structures.</li>
+</ul></div></div>
+
+<h3 id="m5-address"><span class="num">5.1.2</span>The Address Operator &amp;</h3>
+<div class="cols">
+<div>
+<p>The unary operator <b><code>&amp;</code></b> gives the <b>address</b> of its operand (textbook p. 629). You have used it since Module 1: <code>scanf("%d", &amp;n)</code> passes the address of <code>n</code> so <code>scanf</code> can store into it.</p>
+<pre class="c" data-label="Fragment">int x = 10;
+printf("%d\n", x);
+printf("%p\n", (void *)&amp;x);</pre>
+<div class="out">10
+0x7ffd5c3a1b2c   (differs every run)</div>
+</div>
+<div>
+<table class="cmp compact small">
+<thead><tr><th>Expression</th><th>Valid?</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;x</code>, <code>&amp;a[0]</code>, <code>&amp;a[i+3]</code></td><td>✅ variables and array elements</td></tr>
+<tr><td><code>&amp;125</code></td><td>❌ a constant has no address</td></tr>
+<tr><td><code>&amp;(x + y)</code></td><td>❌ an expression result has no address</td></tr>
+<tr><td><code>&amp;r</code> for <code>register int r</code></td><td>❌ not allowed (Module 4)</td></tr>
+</tbody></table>
+<div class="box std"><div class="bt">📏 Standard C notes</div>
+<ul class="small">
+<li>Print addresses with <b><code>%p</code></b> and a <code>(void *)</code> cast. The textbook's <code>%u</code> (p. 630) is wrong on 64-bit systems.</li>
+<li>The textbook lists <code>&amp;x</code> for an array <code>x</code> as illegal. In standard C it is legal: it gives the address of the <b>whole array</b> (same address as <code>&amp;x[0]</code>, different type).</li>
+</ul></div></div></div>
+
+<h3 id="m5-declare"><span class="num">5.1.3</span>Declaring and Initialising Pointer Variables</h3>
+<div class="cols w60">
+<div>
+<pre class="c syn" data-label="Syntax">«data-type» *«pointer-name»;</pre>
+<pre class="c" data-label="Fragment">int   *p;          /* p points to an int   */
+float *q;          /* q points to a float  */
+char  *s;          /* s points to a char   */
+int x = 5, *p2 = &amp;x;  /* declare + init     */
+int *p3 = NULL;    /* points nowhere       */</pre>
+<ul class="small">
+<li>The <code>*</code> in a declaration means "is a pointer to". The data type is the type of the variable <b>pointed to</b>, not of the pointer.</li>
+<li><code>int *p = &amp;x;</code> initialises <b>p</b> (not <code>*p</code>) with the address of <code>x</code> (textbook p. 634).</li>
+<li><code>x</code> must be declared before <code>&amp;x</code> is used: <code>int *p = &amp;x, x;</code> is invalid.</li>
+<li>In <code>int *a, b;</code> only <code>a</code> is a pointer; <code>b</code> is an int.</li>
+</ul></div>
+<div>
+<div class="box warn"><div class="bt">⚠️ Uninitialised pointers</div>
+<p class="small">A local <code>int *p;</code> holds a <b>garbage address</b>. <code>*p = 20;</code> then writes to an unknown location: undefined behaviour, often a crash (textbook p. 670). Always initialise a pointer, with a valid address or with <code>NULL</code>.</p></div>
+<div class="box def"><div class="bt">📖 Rules (textbook pp. 633–635)</div>
+<ul class="small">
+<li>A pointer may be initialised with an address of the matching type, or with <code>NULL</code> (or 0).</li>
+<li>No other integer may be assigned: <code>int *p = 5360;</code> is wrong.</li>
+<li><code>int *p = &amp;f;</code> with <code>float f</code> is a type mismatch.</li>
+</ul></div>
+</div></div>
+
+<h3 id="m5-deref"><span class="num">5.1.4</span>The Indirection Operator * and Dereferencing</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook p. 636)</div>
+<p>The unary <b><code>*</code></b> (indirection or dereference operator) applied to a pointer gives the <b>variable at the address</b> it holds. <code>*p</code> can be <b>read</b> (<code>n = *p;</code>) and <b>written</b> (<code>*p = 25;</code>). <code>&amp;</code> and <code>*</code> are inverses: <code>*&amp;x</code> is <code>x</code>.</p></div>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment">int x = 10, y;
+int *p = &amp;x;
+y = *p;        /* y = 10        */
+*p = 25;       /* x becomes 25  */
+(*p)++;        /* x becomes 26  */
+printf("%d %d", x, y);</pre>
+<div class="out">26 10</div>
+<table class="dry compact"><thead><tr><th>Statement</th><th>x</th><th>y</th><th>p</th><th>*p</th></tr></thead><tbody>
+<tr><td><code>int *p = &amp;x;</code></td><td>10</td><td>?</td><td>1000</td><td>10</td></tr>
+<tr><td><code>y = *p;</code></td><td>10</td><td>10</td><td>1000</td><td>10</td></tr>
+<tr><td><code>*p = 25;</code></td><td class="hl">25</td><td>10</td><td>1000</td><td>25</td></tr>
+<tr><td><code>(*p)++;</code></td><td class="hl">26</td><td>10</td><td>1000</td><td>26</td></tr></tbody></table>
+</div>
+<div>
+<figure style="margin:0"><script>
+D.mem({ maxW: 300, cw: 66, ch: 34,
+ items:[
+  {id:"x", x:60, y:24, name:"x", cells:[{v:"26",a:"1000"}]},
+  {id:"y", x:200, y:24, name:"y", cells:[{v:"10",a:"1004"}]},
+  {id:"p", x:60, y:120, name:"p", c:"teal", cells:[{v:"1000",a:"2000"}]}],
+ arrows:[{f:"p", t:"x", label:"*p is x"}]});
+</script><figcaption><b>Figure 5.2</b> After the fragment runs.</figcaption></figure>
+<table class="cmp compact small"><thead><tr><th>Expression</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>p</code></td><td>The address stored in p (1000)</td></tr>
+<tr><td><code>*p</code></td><td>The value at that address (26)</td></tr>
+<tr><td><code>&amp;p</code></td><td>The address of p itself (2000)</td></tr>
+<tr><td><code>*&amp;x</code></td><td>x</td></tr></tbody></table>
+<p class="small">Two meanings of <code>*</code>: in a <b>declaration</b> it makes a pointer type; in an <b>expression</b> it dereferences. (Binary <code>*</code> is still multiplication.)</p>
+</div></div>
+
+<h3 id="m5-arith"><span class="num">5.1.5</span>Pointer Expressions and Pointer Arithmetic</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 639–644)</div>
+<p>Pointers can be used in expressions. <b>Pointer arithmetic</b> moves a pointer in units of the <b>pointed-to type</b>, not in bytes: if <code>p</code> is an <code>int *</code>, <code>p + 1</code> is the address of the <b>next int</b>, i.e. <code>p</code> + <code>sizeof(int)</code> bytes. This size is the <b>scale factor</b> (textbook p. 642).</p></div>
+<figure><script>
+D.mem({ maxW: 560, cw: 70, ch: 34,
+ items:[{id:"a", x:70, y:40, name:"a", cells:[{v:"10",i:"a[0]",a:"1000"},{v:"20",i:"a[1]",a:"1004"},{v:"30",i:"a[2]",a:"1008",hl:true},{v:"40",i:"a[3]",a:"1012"},{v:"50",i:"a[4]",a:"1016"}]},
+        {id:"p", x:70, y:140, name:"p", c:"teal", cells:[{v:"1000"}]},
+        {id:"q", x:280, y:140, name:"p + 2", c:"teal", nameSide:"right", cells:[{v:"1008"}]}],
+ arrows:[{f:"p", t:"a.0", fs:"t", ts:"b"},{f:"q", t:"a.2", fs:"t", ts:"b"}]});
+</script><figcaption><b>Figure 5.3</b> <code>int *p = a;</code> Adding 2 moves <b>two ints</b> = 8 bytes (if int is 4 bytes), so <code>*(p + 2)</code> is 30.</figcaption></figure>
+<div class="cols">
+<table class="cmp compact small">
+<thead><tr><th>Operation</th><th>Allowed?</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>p + n</code>, <code>p - n</code>, <code>p++</code>, <code>p--</code></td><td>✅</td><td>Moves n elements</td></tr>
+<tr><td><code>p2 - p1</code> (same array)</td><td>✅</td><td>Number of <b>elements</b> between them</td></tr>
+<tr><td><code>p1 &lt; p2</code>, <code>p1 == p2</code></td><td>✅</td><td>Compare positions (same array)</td></tr>
+<tr><td><code>p == NULL</code></td><td>✅</td><td>Test for "points nowhere"</td></tr>
+<tr><td><code>p1 + p2</code>, <code>p * 2</code>, <code>p / 2</code></td><td>❌</td><td>Meaningless, compile error</td></tr>
+</tbody></table>
+<div>
+<div class="lbl">⚠️ Precedence traps</div>
+<table class="compact small"><thead><tr><th>Expression</th><th>Means</th></tr></thead><tbody>
+<tr><td><code>*p++</code></td><td>Use <code>*p</code>, then move <b>p</b> to the next element</td></tr>
+<tr><td><code>(*p)++</code></td><td>Increment the <b>value</b> pointed to</td></tr>
+<tr><td><code>*++p</code></td><td>Move p first, then use the new <code>*p</code></td></tr>
+<tr><td><code>++*p</code></td><td>Increment the value, then use it</td></tr></tbody></table>
+<p class="small">Arithmetic is defined only within one array (and one past its end). Moving outside, or dereferencing one-past-the-end, is undefined behaviour.</p>
+</div></div>
+<div class="box std"><div class="bt">📏 Sizes are not fixed</div>
+<p class="small">The textbook's table of lengths (p. 643) is for a 32-bit machine. On today's 64-bit systems a pointer is usually 8 bytes, but the standard fixes neither pointer nor <code>int</code> size. Use <code>sizeof</code>; never assume.</p></div>
+
+<h3 id="m5-types"><span class="num">5.1.6</span>Types of Pointers</h3>
+<p class="small">The textbook has no single section on this; the terms below are standard and appear in its exercises (p. 688), its void-pointer note (p. 666) and "Troubles with Pointers" (p. 670).</p>
+<table class="cmp">
+<thead><tr><th>Type</th><th>Meaning</th><th>Example</th><th>Safe?</th></tr></thead>
+<tbody>
+<tr><td><b>Null pointer</b></td><td>Holds <code>NULL</code>: points to no object. Used as "not set" or "failed" (e.g. <code>malloc</code> failure)</td><td><code>int *p = NULL;</code></td><td>✅ test before use</td></tr>
+<tr><td><b>Void (generic) pointer</b></td><td><code>void *</code> can hold the address of any object type; must be converted before dereferencing</td><td><code>void *v = &amp;x;<br>*(int *)v = 5;</code></td><td>✅ with care</td></tr>
+<tr><td><b>Wild pointer</b></td><td>An <b>uninitialised</b> pointer: holds a garbage address</td><td><code>int *w; *w = 1;</code></td><td>❌ undefined behaviour</td></tr>
+<tr><td><b>Dangling pointer</b></td><td>Points to memory that has been <b>freed</b> or to a local that no longer exists</td><td><code>free(p); *p = 1;</code></td><td>❌ undefined behaviour</td></tr>
+<tr><td><b>Pointer to pointer</b></td><td>Holds the address of another pointer (5.1.7)</td><td><code>int **pp = &amp;p;</code></td><td>✅</td></tr>
+<tr><td><b>Pointer to function</b></td><td>Holds the address of a function (textbook p. 662)</td><td><code>double (*f)(double) = sqrt;</code></td><td>✅</td></tr>
+<tr><td><b>Constant pointer / pointer to constant</b></td><td><code>int *const p</code>: p cannot move. <code>const int *p</code>: <code>*p</code> cannot be changed through p</td><td><code>const char *s = "Hi";</code></td><td>✅</td></tr>
+</tbody></table>
+<div class="box ok"><div class="bt">✅ Correct practice</div>
+<p class="small">Initialise every pointer. After <code>free(p);</code> write <code>p = NULL;</code>. Check <code>if (p != NULL)</code> before dereferencing anything that might be null.</p></div>
+
+<h3 id="m5-ptrptr"><span class="num">5.1.7</span>Pointer to Pointer</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook p. 638, "Chain of Pointers")</div>
+<p>A <b>pointer to pointer</b> stores the <b>address of a pointer</b>. It is declared with two stars: <code>int **pp;</code>. <code>*pp</code> is the pointer and <code>**pp</code> is the final value (double indirection).</p></div>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment">int x = 100;
+int *p = &amp;x;
+int **pp = &amp;p;
+printf("%d %d %d", x, *p, **pp);
+**pp = 200;          /* x = 200 */</pre>
+<div class="out">100 100 100</div>
+<p class="small">Uses: a function that must change <b>a pointer</b> belonging to the caller (e.g. allocate memory for it), and arrays of strings (<code>char **argv</code>).</p>
+</div>
+<figure style="margin:0"><script>
+D.mem({ maxW: 320, cw: 66, ch: 34,
+ items:[
+  {id:"pp", x:20, y:30, name:"pp", nameSide:"top", c:"purple", cells:[{v:"2000",a:"3000"}]},
+  {id:"p", x:135, y:30, name:"p", nameSide:"top", c:"teal", cells:[{v:"1000",a:"2000"}]},
+  {id:"x", x:250, y:30, name:"x", nameSide:"top", cells:[{v:"100",a:"1000"}]}],
+ arrows:[{f:"pp", t:"p", straight:true},{f:"p", t:"x", straight:true}],
+ notes:[{x:168, y:110, text:"pp → p → x      **pp == *p == x", size:10.5, mono:true}]});
+</script><figcaption><b>Figure 5.4</b> A chain of pointers. Addresses are illustrative.</figcaption></figure>
+</div>
+
+<h3 id="m5-ptrarr"><span class="num">5.1.8</span>Pointers and Arrays</h3>
+<div class="box def"><div class="bt">📖 The key rule (textbook pp. 644–648)</div>
+<p>In most expressions, an array name <b>converts to a pointer to its first element</b>: <code>a</code> means <code>&amp;a[0]</code>. Indexing is defined through pointer arithmetic: <b><code>a[i]</code> is exactly <code>*(a + i)</code></b>, and <code>&amp;a[i]</code> is <code>a + i</code>.</p></div>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment: three equal traversals">int a[5] = {10, 20, 30, 40, 50};
+int *p = a, i;     /* p = &amp;a[0] */
+for (i = 0; i &lt; 5; i++)
+    printf("%d ", a[i]);
+for (i = 0; i &lt; 5; i++)
+    printf("%d ", *(p + i));
+for (p = a; p &lt; a + 5; p++)
+    printf("%d ", *p);</pre>
+<p class="small">All three print <code>10 20 30 40 50</code>. Your <code>arrays-pointers.c</code> uses the same idea.</p>
+</div>
+<div>
+<table class="cmp compact small">
+<thead><tr><th>Basis</th><th>Array <code>int a[5]</code></th><th>Pointer <code>int *p</code></th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>5 ints of storage</td><td>One variable holding an address</td></tr>
+<tr><td><code>sizeof</code></td><td>5 × sizeof(int)</td><td>Size of a pointer</td></tr>
+<tr><td>Can be changed?</td><td>No: <code>a = p;</code>, <code>a++</code> are errors</td><td>Yes: <code>p = a;</code>, <code>p++</code></td></tr>
+<tr><td>Indexing</td><td><code>a[i]</code> = <code>*(a+i)</code></td><td><code>p[i]</code> = <code>*(p+i)</code></td></tr>
+<tr><td>As a parameter</td><td colspan="2"><code>int a[]</code> and <code>int *a</code> mean the same thing</td></tr>
+</tbody></table>
+<div class="box warn"><div class="bt">⚠️ Arrays are not pointers</div>
+<p class="small">An array name <b>decays</b> to a pointer in expressions, but it is not a pointer variable: it has no storage of its own for an address, cannot be assigned, and <code>sizeof</code> and <code>&amp;</code> treat it as the whole array.</p></div>
+</div></div>
+<div class="lbl">🔤 Pointers and strings (textbook p. 648)</div>
+<div class="cols">
+<pre class="c" data-label="Fragment">char s[] = "Hello"; /* copy      */
+char *t = "Hello";  /* literal   */
+s[0] = 'J';         /* OK: Jello */
+/* t[0] = 'J';  -&gt; undefined   */</pre>
+<pre class="c" data-label="Length with a pointer">char *q = s;
+while (*q != '\0')
+    q++;
+len = q - s;         /* 5 */</pre>
+</div>
+
+<h3 id="m5-callby"><span class="num">5.1.9</span>Call by Value vs Call by Address</h3>
+<p>Explained in detail in Module 4 (4.1.5–4.1.6). With pointers now understood, the mechanism is simple: in <b>call by address</b> the caller passes <code>&amp;x</code>, the function receives it in a pointer parameter, and <code>*ptr</code> <b>is</b> the caller's variable (textbook pp. 653–656).</p>
+<div class="cols">
+<div>
+<pre class="c" data-label="Call by value">void inc(int n)  { n++; }
+...
+int x = 5;
+inc(x);    /* x is still 5 */</pre></div>
+<div>
+<pre class="c" data-label="Call by address">void inc(int *n) { (*n)++; }
+...
+int x = 5;
+inc(&amp;x);   /* x is now 6 */</pre></div></div>
+<table class="cmp compact">
+<thead><tr><th>Basis</th><th>Call by value</th><th>Call by address</th></tr></thead>
+<tbody>
+<tr><td>Argument</td><td>Value (<code>x</code>)</td><td>Address (<code>&amp;x</code>)</td></tr>
+<tr><td>Parameter</td><td><code>int n</code> (a copy)</td><td><code>int *n</code> (points to the original)</td></tr>
+<tr><td>Effect on caller</td><td>None</td><td>Can modify the original</td></tr>
+<tr><td>Memory</td><td>Copies the whole value (expensive for big structures)</td><td>Copies only an address</td></tr>
+</tbody></table>
+
+<h3 id="m5-dma"><span class="num">5.1.10</span>Dynamic Memory Allocation: malloc, calloc, realloc, free</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 728–729)</div>
+<p><b>Dynamic memory allocation</b> is the allocation of memory <b>at run time</b> from a region called the <b>heap</b>. It is done with four functions declared in <b><code>&lt;stdlib.h&gt;</code></b>. The allocated block has no name; it is reached only through the pointer that the function returns.</p></div>
+<div class="cols w60">
+<div>
+<div class="lbl">🎯 Why is it needed?</div>
+<ul class="small">
+<li>A fixed array <code>int a[100]</code> wastes memory when only 10 values arrive and fails when 200 arrive (textbook p. 728).</li>
+<li>With <code>malloc</code> the size can be decided after reading <code>n</code> from the user.</li>
+<li>The block lives until <code>free</code> is called, not until a function returns, so it can be created in one function and used in another.</li>
+</ul>
+</div>
+<figure style="margin:0"><script>
+D.flow({ maxW: 250, size: 10.5,
+ nodes: [
+  {id:"s", t:"box", x:110, y:25, w:190, h:36, text:"Stack\nlocals, call frames", c:"blue"},
+  {id:"f", t:"note", x:110, y:80, w:190, h:44, text:"free space\n↓ stack grows   heap grows ↑", dash:true},
+  {id:"h", t:"box", x:110, y:135, w:190, h:36, text:"Heap\nmalloc / calloc blocks", c:"amber"},
+  {id:"g", t:"box", x:110, y:185, w:190, h:36, text:"Static data\nglobals, static vars", c:"purple"},
+  {id:"c", t:"box", x:110, y:235, w:190, h:36, text:"Code (text)\nprogram instructions", c:"grey"}
+ ], edges: [],
+ texts: [{x:110, y:-6, text:"high addresses", size:9.5},{x:110, y:266, text:"low addresses", size:9.5}]});
+</script><figcaption><b>Figure 5.5</b> Conceptual memory layout of a running C program (cf. textbook Fig. 14.1). A <b>typical</b> model, not a guarantee of the standard.</figcaption></figure>
+</div>
+<table class="cmp compact small">
+<thead><tr><th>Function</th><th>Syntax</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>malloc</code></td><td><code>p = malloc(n * sizeof(int));</code></td><td>Allocates one block of the given bytes; contents <b>indeterminate</b> (garbage)</td></tr>
+<tr><td><code>calloc</code></td><td><code>p = calloc(n, sizeof(int));</code></td><td>Allocates n elements of the given size and sets <b>all bytes to 0</b></td></tr>
+<tr><td><code>realloc</code></td><td><code>p = realloc(p, m * sizeof(int));</code></td><td>Changes the size of an allocated block, keeping the old contents; may <b>move</b> it</td></tr>
+<tr><td><code>free</code></td><td><code>free(p);</code></td><td>Returns the block to the heap</td></tr>
+</tbody></table>
+<p class="small">All three allocators return <b><code>NULL</code></b> on failure (textbook p. 731), so always check.</p>
+<div class="cols">
+<pre class="c" data-label="Complete program">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void)
+{
+    int n, i, *a;
+    scanf("%d", &amp;n);
+    a = malloc(n * sizeof *a);
+    if (a == NULL) {
+        printf("No memory\n");
+        return 1;
+    }
+    for (i = 0; i &lt; n; i++)
+        a[i] = i * i;
+    a = realloc(a, 2 * n * sizeof *a);
+    /* (check for NULL here too) */
+    free(a);
+    a = NULL;
+    return 0;
+}</pre>
+<div>
+<div class="lbl">⚙️ How it works</div>
+<ol class="small">
+<li><code>malloc</code> finds a free block of the requested bytes in the heap and returns its address as <code>void *</code>.</li>
+<li>The <code>void *</code> converts automatically to <code>int *</code>. The textbook's cast <code>(int *)</code> is allowed but not needed in C.</li>
+<li>The block is used like an array: <code>a[i]</code>.</li>
+<li><code>realloc</code> grows the block, copying the data if it must move.</li>
+<li><code>free</code> releases it; then <code>a = NULL</code> prevents a dangling pointer.</li>
+</ol>
+<div class="box warn"><div class="bt">⚠️ Common mistakes</div>
+<ul class="small">
+<li><b>Memory leak</b>: losing the only pointer to a block without freeing it.</li>
+<li>Using the block after <code>free</code> (dangling pointer) or freeing it twice.</li>
+<li><code>p = realloc(p, …)</code>: if it fails, the old block is leaked. Safer: assign to a temporary first.</li>
+<li><code>malloc(n)</code> when <code>n</code> ints are meant: multiply by <code>sizeof(int)</code>.</li>
+<li>Freeing memory that did not come from malloc/calloc/realloc.</li>
+</ul></div></div></div>
+<table class="cmp">
+<thead><tr><th>Basis</th><th><code>malloc()</code></th><th><code>calloc()</code></th></tr></thead>
+<tbody>
+<tr><td>Arguments</td><td>One: total bytes</td><td>Two: number of elements, size of each</td></tr>
+<tr><td>Initial contents</td><td>Indeterminate (garbage)</td><td>All bytes zero</td></tr>
+<tr><td>Speed</td><td>Slightly faster (no clearing)</td><td>Slightly slower</td></tr>
+<tr><td>Typical use</td><td>Memory you will fill immediately</td><td>Arrays and counters that must start at 0</td></tr>
+</tbody></table>
+<p class="small">📏 The textbook says calloc allocates "multiple blocks" (p. 733). Both functions in fact return <b>one contiguous block</b>; calloc's block is <code>n × size</code> bytes and is cleared to zero.</p>
+<table class="cmp">
+<thead><tr><th>Basis</th><th>Static (compile-time) allocation</th><th>Dynamic (run-time) allocation</th></tr></thead>
+<tbody>
+<tr><td>When size is fixed</td><td>When the program is written</td><td>While the program runs</td></tr>
+<tr><td>Where</td><td>Stack (locals) or static area (globals)</td><td>Heap</td></tr>
+<tr><td>Released</td><td>Automatically (end of block or program)</td><td>Only by <code>free</code></td></tr>
+<tr><td>Access</td><td>By name</td><td>Only through a pointer</td></tr>
+<tr><td>Example</td><td><code>int a[100];</code></td><td><code>int *a = malloc(n * sizeof *a);</code></td></tr>
+</tbody></table>
+</section>
+
+<!-- ================================================================ 5.2 STRUCTURES -->
+<section class="topic">
+<span class="part-tag">Syllabus 5.2</span>
+<h2 id="m5-structs"><span class="num">5.2</span>Structures and Unions</h2>
+<p class="syl-line"><b>Syllabus:</b> Declaring structures and structure variables, accessing members, initialisation, typedef, nested structures, arrays of structures · <b>Textbook:</b> Ch 11 "Structures and Unions", pp. 571–592; typedef Ch 3 p. 115</p>
+
+<h3 id="m5-define"><span class="num">5.2.1</span>Defining a Structure and Declaring Variables</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 571–574)</div>
+<p>A <b>structure</b> is a user-defined data type that groups <b>related data items of different types</b> under one name. Each item is a <b>member</b> (field). The definition creates a <b>template</b> (a new type); memory is allocated only when <b>variables</b> of that type are declared.</p></div>
+<div class="cols">
+<div>
+<pre class="c syn" data-label="Syntax">struct «tag»
+{
+    «type» «member1»;
+    «type» «member2»;
+    ...
+};                    /* ; required */</pre>
+<pre class="c" data-label="Fragment">struct student
+{
+    int   roll;
+    char  name[20];
+    float marks;
+};
+struct student s1, s2; /* vars */</pre>
+<p class="small">A variable can also be declared with the template: <code>struct student { … } s1, s2;</code></p>
+</div>
+<div>
+<figure style="margin:0"><script>
+D.mem({ maxW: 300, cw: 60, ch: 34,
+ items:[{id:"s", x:40, y:34, name:"s1", nameSide:"top", cells:[{v:"101",i:"roll",a:"1000",w:56},{v:"\"Asha\"",i:"name[20]",a:"1004",w:130,c:"teal"},{v:"88.5",i:"marks",a:"1024",w:66,c:"purple"}]}],
+ spans:[{item:"s", from:0, to:2, text:"sizeof(s1) ≥ 4 + 20 + 4 = 28 bytes", side:"bottom", off:36}]});
+</script><figcaption><b>Figure 5.6</b> Members are stored in order. Addresses are illustrative.</figcaption></figure>
+<div class="box std"><div class="bt">📏 Padding</div>
+<p class="small">Members are stored in declaration order, but the compiler may insert unused <b>padding</b> bytes for alignment, so <code>sizeof</code> a structure can be <b>more</b> than the sum of its members. Always use <code>sizeof(struct student)</code> (textbook p. 599).</p></div>
+</div></div>
+<table class="cmp compact">
+<thead><tr><th>Basis</th><th>Array</th><th>Structure</th></tr></thead>
+<tbody>
+<tr><td>Elements</td><td>All of the <b>same</b> type</td><td>Of <b>different</b> types</td></tr>
+<tr><td>Access</td><td>By index: <code>a[2]</code></td><td>By name: <code>s.marks</code></td></tr>
+<tr><td>Type</td><td>Derived from a built-in type</td><td>User-defined; must be defined before use</td></tr>
+<tr><td>Assign as a whole</td><td>Not allowed</td><td>Allowed: <code>s2 = s1;</code></td></tr>
+</tbody></table>
+
+<h3 id="m5-access"><span class="num">5.2.2</span>Accessing Structure Members</h3>
+<div class="cols">
+<div>
+<p>Members are accessed with the <b>member (dot) operator</b> <code>.</code> (textbook p. 577): <code>variable.member</code>. Each member then behaves like an ordinary variable of its type.</p>
+<pre class="c" data-label="Fragment">s1.roll = 101;
+strcpy(s1.name, "Asha");
+s1.marks = 88.5f;
+scanf("%d", &amp;s1.roll);
+scanf("%19s", s1.name);  /* no &amp; */
+printf("%s %.1f", s1.name, s1.marks);</pre>
+</div>
+<div>
+<ul class="small">
+<li><code>s1.name = "Asha";</code> is an error: <code>name</code> is an array. Use <code>strcpy</code>.</li>
+<li><code>&amp;s1.roll</code> means <code>&amp;(s1.roll)</code>, because <code>.</code> binds tighter than <code>&amp;</code>.</li>
+<li>Through a pointer to a structure use <code>-&gt;</code> (5.3.3).</li>
+</ul>
+<div class="box def"><div class="bt">⚙️ Operations on whole structures (textbook pp. 581–583)</div>
+<ul class="small">
+<li><b>Copy</b>: <code>s2 = s1;</code> copies every member (even arrays inside). ✅</li>
+<li><b>Compare</b>: <code>s1 == s2</code> is ❌. Compare member by member.</li>
+<li><b>Pass / return</b> to and from functions: ✅ (5.3.4).</li>
+</ul></div></div></div>
+
+<h3 id="m5-init"><span class="num">5.2.3</span>Initialising Structures</h3>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment">struct student s1 =
+    {101, "Asha", 88.5f};
+struct student s2 = {102, "Ravi"};
+          /* marks = 0 */
+struct student s3 =
+    { .marks = 75.0f, .roll = 103 };</pre>
+<ul class="small">
+<li>Values are given in <b>member order</b>, in braces (textbook p. 579).</li>
+<li>Missing members are set to <b>0</b> (or <code>'\0'</code>, <code>NULL</code>).</li>
+<li>Members cannot be initialised inside the template: <code>struct s { int x = 5; };</code> is an error.</li>
+</ul></div>
+<div class="box std"><div class="bt">📏 Designated initialisers (C99)</div>
+<p class="small">The last example (<code>s3</code>) names the members it sets, in any order: <code>.marks = 75.0f</code>. Unnamed members become 0. This is standard since C99 but is not in the textbook.</p></div>
+</div>
+
+<h3 id="m5-typedef"><span class="num">5.2.4</span>typedef</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 115, 576)</div>
+<p><b><code>typedef</code></b> gives a <b>new name (alias)</b> to an existing type. It does not create a new type; it makes declarations shorter and more meaningful.</p></div>
+<div class="cols">
+<div>
+<pre class="c syn" data-label="Syntax">typedef «existing-type» «new-name»;</pre>
+<pre class="c" data-label="Fragment">typedef int   marks;
+typedef float units;
+marks m1, m2;        /* both int */
+
+typedef struct
+{
+    int   roll;
+    float cgpa;
+} Student;
+Student s1, s2;      /* no "struct" */</pre>
+</div>
+<div>
+<p class="small">Convention: type aliases often start with a capital letter (<code>Student</code>) to stand out from variables.</p>
+</div></div>
+<table class="cmp compact small">
+<thead><tr><th>Basis</th><th><code>typedef</code></th><th><code>#define</code></th></tr></thead>
+<tbody>
+<tr><td>Handled by</td><td>Compiler</td><td>Preprocessor (text replacement)</td></tr>
+<tr><td>Creates</td><td>A type name, respects scope</td><td>A macro, no scope</td></tr>
+<tr><td>Pointer types</td><td><code>typedef int *IP;</code> then <code>IP a, b;</code> gives two pointers</td><td><code>#define IP int *</code> then <code>IP a, b;</code> makes only <code>a</code> a pointer</td></tr>
+</tbody></table>
+
+<h3 id="m5-nested"><span class="num">5.2.5</span>Nested Structures</h3>
+<div class="cols">
+<div>
+<p>A <b>nested structure</b> has a member that is itself a structure (textbook p. 589). Members are reached with a <b>chain of dots</b>, from outside to inside.</p>
+<pre class="c" data-label="Fragment">struct date { int d, m, y; };
+struct employee
+{
+    char name[20];
+    struct date doj;   /* nested */
+    float salary;
+};
+struct employee e =
+    {"Meera", {15, 8, 2024}, 52000};
+printf("%d", e.doj.y);  /* 2024 */</pre>
+</div>
+<figure style="margin:0"><script>
+D.tree({ maxW: 300, size: 11, gapX: 8, gapY: 32,
+ root: {text:"e  (struct employee)", c:"navy", kids:[
+  {text:"name", c:"sblue"},
+  {text:"doj (struct date)", c:"steal", kids:[{text:"d", c:"teal"},{text:"m", c:"teal"},{text:"y", c:"teal"}]},
+  {text:"salary", c:"sblue"}
+ ]}});
+</script><figcaption><b>Figure 5.7</b> <code>e.doj.y</code>: from <code>e</code>, into <code>doj</code>, then <code>y</code>.</figcaption></figure>
+</div>
+<p class="small">The inner structure type must be defined first (or inside the outer definition). A structure cannot contain a member of its <b>own</b> type, but it can contain a <b>pointer</b> to its own type; that is how linked lists are built.</p>
+
+<h3 id="m5-arrstruct"><span class="num">5.2.6</span>Arrays of Structures</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook p. 585)</div>
+<p>An <b>array of structures</b> stores many records of the same structure type, such as all students of a class. <code>s[i]</code> is one structure and <code>s[i].marks</code> is one member of it.</p></div>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment">struct student s[3] = {
+    {101, "Asha", 88.5f},
+    {102, "Ravi", 72.0f},
+    {103, "Neha", 91.0f}
+};
+float sum = 0;
+for (i = 0; i &lt; 3; i++)
+    sum += s[i].marks;
+printf("Average %.2f", sum / 3);</pre>
+<div class="out">Average 83.83</div>
+</div>
+<div>
+<table class="cmp compact small">
+<thead><tr><th>Index</th><th>roll</th><th>name</th><th>marks</th></tr></thead>
+<tbody>
+<tr><td><code>s[0]</code></td><td>101</td><td>Asha</td><td>88.5</td></tr>
+<tr><td><code>s[1]</code></td><td>102</td><td>Ravi</td><td>72.0</td></tr>
+<tr><td><code>s[2]</code></td><td>103</td><td>Neha</td><td class="hl">91.0</td></tr>
+</tbody></table>
+<p class="small">Think of it as a <b>table</b>: each row is a structure, each column a member. <code>s[2].marks</code> is the highlighted cell; <code>s[1].name[0]</code> is <code>'R'</code>.</p>
+<p class="small">Your program <code>5-students-using-arrays-program.c</code> does exactly this with <code>struct student s[5]</code>, reading each record with <code>scanf("%d%s%f", …)</code> into <code>&amp;s[i].roll</code>, <code>s[i].name</code> and <code>&amp;s[i].marks</code>. Note: no <code>&amp;</code> before <code>s[i].name</code>, because it is an array. Keeping each student's fields <b>together</b> means sorting or passing one record moves all its fields at once.</p>
+</div></div>
+</section>
+
+<!-- ================================================================ 5.3 SELF-LEARNING -->
+<section class="topic">
+<span class="part-tag sl">Self-learning · not examined in the end-semester exam (syllabus p. 4)</span>
+<h2 id="m5-self"><span class="num">5.3</span>Pointers with Functions and Structures; Unions, Enums, Binary Files</h2>
+<p class="syl-line"><b>Syllabus:</b> Call by address using pointers, returning more than one value, returning a pointer from a function, structures and pointers, passing a structure to a function, structure vs union, enumeration types, processing binary files · <b>Textbook:</b> Ch 12 pp. 653–670; Ch 11 pp. 592–599; Ch 3 pp. 115–116</p>
+
+<h3 id="m5-multi"><span class="num">5.3.1</span>Call by Address: Returning More Than One Value</h3>
+<div class="cols">
+<div>
+<p><code>return</code> sends back only one value. To return more, pass the <b>addresses</b> of the caller's variables as <b>output parameters</b> (textbook p. 653).</p>
+<pre class="c" data-label="Fragment">void sumdiff(int a, int b,
+             int *s, int *d)
+{
+    *s = a + b;
+    *d = a - b;
+}
+...
+int x = 20, y = 10, s, d;
+sumdiff(x, y, &amp;s, &amp;d);
+printf("%d %d", s, d);</pre>
+<div class="out">30 10</div>
+</div>
+<div>
+<ul class="small">
+<li><code>a</code>, <code>b</code> are <b>input</b> parameters (values).</li>
+<li><code>s</code>, <code>d</code> are <b>output</b> parameters (addresses); <code>*s = …</code> writes into the caller's <code>s</code>.</li>
+<li>This is how <code>scanf</code> works: <code>scanf("%d %d", &amp;a, &amp;b)</code> "returns" two values.</li>
+<li>Alternative: return a <b>structure</b> holding both values (5.3.4).</li>
+</ul></div></div>
+
+<h3 id="m5-retptr"><span class="num">5.3.2</span>Returning a Pointer from a Function</h3>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment (textbook p. 661)">int *larger(int *x, int *y)
+{
+    return (*x &gt; *y) ? x : y;
+}
+...
+int a = 10, b = 20;
+int *p = larger(&amp;a, &amp;b);  /* p = &amp;b */</pre>
+</div>
+<div class="rw" style="margin:0">
+<div class="bad"><div class="h">❌ Address of a local</div><pre class="c">int *bad(void)
+{
+    int n = 5;
+    return &amp;n;
+}</pre><p><code>n</code> dies when the function returns: dangling pointer (textbook p. 662).</p></div>
+<div class="good"><div class="h">✅ Safe choices</div><p>Return an address that outlives the call: one passed in by the caller, a <code>static</code> variable, or memory from <code>malloc</code> (the caller must <code>free</code> it).</p></div>
+</div></div>
+
+<h3 id="m5-structptr"><span class="num">5.3.3</span>Structures and Pointers</h3>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment">struct student s1 =
+    {101, "Asha", 88.5f};
+struct student *ptr = &amp;s1;
+printf("%d\n", ptr-&gt;roll); /* 101 */
+printf("%d\n", (*ptr).roll);
+ptr-&gt;marks += 5;         /* 93.5 */</pre>
+</div>
+<div>
+<p class="small">The <b>arrow operator</b> <code>-&gt;</code> accesses a member through a pointer (textbook p. 667). <code>ptr-&gt;roll</code> is shorthand for <code>(*ptr).roll</code>. The parentheses matter: <code>*ptr.roll</code> means <code>*(ptr.roll)</code>, an error.</p>
+<p class="small">With an array of structures, <code>ptr++</code> moves to the <b>next record</b> (scale factor = <code>sizeof(struct student)</code>).</p>
+</div></div>
+
+<h3 id="m5-structfunc"><span class="num">5.3.4</span>Passing a Structure to a Function</h3>
+<div class="cols">
+<pre class="c" data-label="By value (a copy)">void show(struct student s)
+{
+    printf("%s %.1f\n",
+           s.name, s.marks);
+}
+...
+show(s1);</pre>
+<pre class="c" data-label="By address (no copy)">void bonus(struct student *s)
+{
+    s-&gt;marks += 5;  /* changes s1 */
+}
+...
+bonus(&amp;s1);</pre>
+</div>
+<p class="small">The textbook (pp. 592–596) lists three ways: pass members individually, pass a copy of the whole structure, or pass its address. Passing by value copies every byte, so for large structures, or when the function must modify the record, pass a pointer (use <code>const struct student *</code> if it only reads). A function can also <b>return</b> a structure.</p>
+
+<h3 id="m5-union"><span class="num">5.3.5</span>Structure vs Union</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 597–599)</div>
+<p>A <b>union</b> is declared like a structure, but all its members <b>share the same memory</b>. Its size is at least that of its <b>largest</b> member, and only <b>one member</b> holds a meaningful value at a time.</p></div>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment">struct S { int i; float f; char c; };
+union  U { int i; float f; char c; };
+union U u;
+u.i = 65;
+u.f = 2.5f;   /* overwrites u.i */</pre>
+<p class="small">Typical sizes (4-byte int and float): <code>sizeof(struct S)</code> = 12 (with padding), <code>sizeof(union U)</code> = 4. The textbook's example assumes a 2-byte int.</p>
+</div>
+<figure style="margin:0"><script>
+D.mem({ maxW: 300, cw: 34, ch: 28, vsize: 10.5,
+ items:[
+  {id:"s", x:70, y:30, name:"struct", cells:[{v:"i",w:68},{v:"f",w:68,c:"teal"},{v:"c",w:34,c:"purple"},{v:"pad",w:34,c:"grey"}]},
+  {id:"u", x:70, y:100, name:"union", cells:[{v:"i / f / c",w:68,c:"amber"}]}],
+ notes:[{x:160, y:82, text:"separate locations: 12 bytes", size:10},{x:180, y:118, text:"one shared location: 4 bytes", size:10, anchor:"start"}]});
+</script><figcaption><b>Figure 5.8</b> Members side by side vs overlaid.</figcaption></figure>
+</div>
+<table class="cmp">
+<thead><tr><th>Basis</th><th>Structure</th><th>Union</th></tr></thead>
+<tbody>
+<tr><td>Keyword</td><td><code>struct</code></td><td><code>union</code></td></tr>
+<tr><td>Memory</td><td>Each member has its own location</td><td>All members share one location</td></tr>
+<tr><td>Size</td><td>≥ sum of the members (plus padding)</td><td>≥ size of the largest member</td></tr>
+<tr><td>Values held at once</td><td>All members</td><td>Only the last member written</td></tr>
+<tr><td>Initialisation</td><td>All members: <code>{1, 2.5, 'a'}</code></td><td>First member only (or a designated one)</td></tr>
+<tr><td>Use</td><td>Records with many fields</td><td>Saving memory when only one of several forms is needed at a time</td></tr>
+</tbody></table>
+
+<h3 id="m5-enum"><span class="num">5.3.6</span>Enumeration Types</h3>
+<div class="cols">
+<div>
+<p>An <b>enumeration</b> (<code>enum</code>) is a user-defined type whose values are a list of <b>named integer constants</b> (textbook pp. 115–116). Names make code readable: <code>day == SUN</code> instead of <code>day == 0</code>.</p>
+<pre class="c" data-label="Fragment">enum day {SUN, MON, TUE, WED,
+          THU, FRI, SAT};
+enum day today = WED;      /* 3 */
+enum level {LOW = 1, MID, HIGH = 10};
+              /* 1, 2, 10 */
+if (today == WED)
+    printf("Mid-week %d", today);</pre>
+</div>
+<div>
+<ul class="small">
+<li>Constants start at <b>0</b> and increase by 1, unless given values. A constant without a value is the previous one + 1.</li>
+<li>Enumeration constants have type <code>int</code> and work in <code>switch</code> case labels.</li>
+<li>C does not stop you storing other integers in an enum variable; the names are for readability, not enforcement.</li>
+</ul>
+<table class="cmp compact small"><thead><tr><th>Basis</th><th><code>enum</code></th><th><code>#define</code></th></tr></thead><tbody>
+<tr><td>Values</td><td>Assigned automatically</td><td>Each written by hand</td></tr>
+<tr><td>Groups related names</td><td>Yes, as one type</td><td>No</td></tr>
+<tr><td>Seen by debugger</td><td>Usually yes</td><td>No (replaced as text)</td></tr></tbody></table>
+</div></div>
+
+<h3 id="m5-binary"><span class="num">5.3.7</span>Processing Binary Files</h3>
+<p class="small">Not in the textbook (its Ch 13 covers text files only). File basics are in Module 6; this section shows only how structures are stored in <b>binary</b> form.</p>
+<div class="cols w60">
+<div>
+<pre class="c" data-label="Fragment: write and read records">struct student s = {101, "Asha", 88.5f};
+FILE *fp = fopen("stud.dat", "wb");
+fwrite(&amp;s, sizeof s, 1, fp);
+fclose(fp);
+
+fp = fopen("stud.dat", "rb");
+while (fread(&amp;s, sizeof s, 1, fp) == 1)
+    printf("%d %s\n", s.roll, s.name);
+fclose(fp);</pre>
+</div>
+<div>
+<ul class="small">
+<li><code>fwrite(ptr, size, count, fp)</code> copies <code>count</code> items of <code>size</code> bytes from memory to the file <b>exactly as they are in memory</b>. It returns the number of items written.</li>
+<li><code>fread</code> does the reverse and returns the number of items read; less than <code>count</code> means end of file or an error.</li>
+<li>Modes need <code>b</code>: <code>"wb"</code>, <code>"rb"</code>, <code>"ab"</code>.</li>
+<li>Binary files are compact and fast, but not human-readable, and may not be portable between machines with different type sizes, padding or byte order.</li>
+</ul>
+<p class="small">Text vs binary files are compared in Module 6.</p>
+</div></div>
+</section>
+
+<!-- ================================================================ F. COMPARISONS -->
+<section class="topic">
+<h2 id="m5-compare">📊 Important Comparisons</h2>
+<p class="small">Already covered in the topic sections: array vs pointer (5.1.8) · call by value vs call by address (5.1.9) · malloc vs calloc and static vs dynamic allocation (5.1.10) · array vs structure (5.2.1) · typedef vs #define (5.2.4) · structure vs union (5.3.5) · enum vs #define (5.3.6).</p>
+<table class="cmp">
+<thead><tr><th>Pair</th><th>First</th><th>Second</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;</code> vs <code>*</code></td><td>Address-of: gives the address of a variable</td><td>Indirection: gives the variable at an address</td></tr>
+<tr><td><code>*</code> in a declaration vs in an expression</td><td><code>int *p;</code> declares a pointer</td><td><code>*p = 5;</code> dereferences it</td></tr>
+<tr><td><code>p++</code> vs <code>(*p)++</code></td><td>Moves the pointer to the next element</td><td>Increments the value pointed to</td></tr>
+<tr><td>NULL pointer vs void pointer</td><td>A pointer <b>value</b>: points nowhere</td><td>A pointer <b>type</b>: can point to anything, cannot be dereferenced directly</td></tr>
+<tr><td>Wild vs dangling pointer</td><td>Never initialised</td><td>Was valid, but the memory was freed or went out of scope</td></tr>
+<tr><td><code>.</code> vs <code>-&gt;</code></td><td>Member of a structure variable: <code>s.roll</code></td><td>Member through a pointer: <code>p-&gt;roll</code></td></tr>
+<tr><td><code>char s[] = "Hi"</code> vs <code>char *s = "Hi"</code></td><td>An array holding a modifiable copy</td><td>A pointer to a read-only string literal</td></tr>
+<tr><td><code>free(p)</code> vs <code>p = NULL</code></td><td>Releases the memory; p still holds the old address</td><td>Makes p point nowhere; does not release memory</td></tr>
+</tbody></table>
+</section>
+
+<!-- ================================================================ G. MISTAKES -->
+<section class="topic">
+<h2 id="m5-mistakes">⚠️ Common Mistakes and How to Avoid Them</h2>
+<div class="rw"><div class="bad"><div class="h">❌ Dereferencing a wild pointer</div><pre class="c">int *p;
+*p = 10;</pre><p><code>p</code> holds a garbage address: undefined behaviour.</p></div>
+<div class="good"><div class="h">✅ Point it somewhere first</div><pre class="c">int x;
+int *p = &amp;x;
+*p = 10;</pre></div></div>
+<div class="rw"><div class="bad"><div class="h">❌ Not checking malloc</div><pre class="c">int *a = malloc(n * sizeof *a);
+a[0] = 1;</pre><p>If allocation failed, <code>a</code> is <code>NULL</code> and this crashes.</p></div>
+<div class="good"><div class="h">✅ Check, use, free</div><pre class="c">int *a = malloc(n * sizeof *a);
+if (a == NULL) return 1;
+a[0] = 1;
+free(a); a = NULL;</pre></div></div>
+<div class="rw"><div class="bad"><div class="h">❌ Assigning a string member</div><pre class="c">s1.name = "Asha";</pre><p><code>name</code> is an array; arrays cannot be assigned.</p></div>
+<div class="good"><div class="h">✅ Copy it</div><pre class="c">strcpy(s1.name, "Asha");</pre></div></div>
+<table class="compact small">
+<thead><tr><th>Mistake</th><th>Why it happens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><code>int *p, q;</code> expecting two pointers</td><td>The <code>*</code> belongs to each name</td><td><code>int *p, *q;</code></td></tr>
+<tr><td>Printing an address with <code>%d</code> or <code>%u</code></td><td>Old textbook style</td><td><code>printf("%p", (void *)p)</code></td></tr>
+<tr><td>Forgetting the semicolon after a structure template</td><td>It looks like a function body</td><td>End with <code>};</code></td></tr>
+<tr><td>Comparing structures with <code>==</code></td><td>Copying with <code>=</code> works, so assumed</td><td>Compare member by member</td></tr>
+<tr><td>Using <code>.</code> on a pointer (<code>ptr.roll</code>)</td><td>Mixing up the operators</td><td><code>ptr-&gt;roll</code></td></tr>
+<tr><td>Memory leak: <code>p = malloc(…)</code> twice without <code>free</code></td><td>Losing the first address</td><td>Free before reassigning</td></tr>
+<tr><td>Returning the address of a local variable</td><td>Not knowing local lifetime</td><td>Return a value, a malloc'd block, or use an output parameter</td></tr>
+<tr><td>Assuming <code>sizeof(struct)</code> = sum of members</td><td>Ignoring padding</td><td>Always use <code>sizeof</code></td></tr>
+</tbody></table>
+</section>
+
+<!-- ================================================================ H. EXAM & VIVA -->
+<section class="topic">
+<h2 id="m5-exam">🎓 Examination and Viva Preparation</h2>
+<p class="small">Practice questions written for this module. They are <b>not</b> previous-year questions.</p>
+<div class="cols">
+<div>
+<div class="lbl">Short-answer (2–5 marks)</div>
+<ol class="small">
+<li>What is a pointer? How is it declared and initialised? <span class="tag sa">5.1.3</span></li>
+<li>Explain the <code>&amp;</code> and <code>*</code> operators with an example. <span class="tag sa">5.1.2–5.1.4</span></li>
+<li>What is the scale factor in pointer arithmetic? <span class="tag sa">5.1.5</span></li>
+<li>Define null, void, wild and dangling pointers. <span class="tag sa">5.1.6</span></li>
+<li>Differentiate between <code>malloc</code> and <code>calloc</code>. <span class="tag sa">5.1.10</span></li>
+<li>What is <code>typedef</code>? Give two uses. <span class="tag sa">5.2.4</span></li>
+</ol>
+<div class="lbl">Long-answer (8–10 marks)</div>
+<ol class="small">
+<li>Explain pointer arithmetic and the relationship between pointers and arrays, with diagrams. <span class="tag la">5.1.5, 5.1.8</span></li>
+<li>Explain dynamic memory allocation and the four functions with syntax and examples. <span class="tag la">5.1.10</span></li>
+<li>Explain structures: definition, declaration, member access and initialisation, with an array of structures example. <span class="tag la">5.2</span></li>
+</ol></div>
+<div>
+<div class="lbl">Reasoning / application</div>
+<ol class="small">
+<li>If <code>int *p</code> holds 2000 and an int is 4 bytes, what is <code>p + 3</code>? <span class="tag re">reason</span></li>
+<li>Why can <code>p++</code> be written but not <code>a++</code> for an array <code>a</code>? <span class="tag re">reason</span></li>
+<li>Why does a structure's size sometimes exceed the sum of its members? <span class="tag re">reason</span></li>
+<li>Read n numbers into a dynamically allocated array and print their average. <span class="tag ap">apply</span></li>
+<li>Store 5 books (title, author, price) in an array of structures and print the costliest. <span class="tag ap">apply</span></li>
+<li>Write a function that finds both the minimum and maximum of an array using pointer parameters. <span class="tag ap">apply</span></li>
+</ol>
+<p class="small">Reasoning Q1: 2000 + 3 × 4 = <b>2012</b>.</p>
+</div></div>
+<h3 id="m5-viva" data-toc="no">🎤 Viva questions</h3>
+<div class="cols">
+<div>
+<div class="qa"><div class="q"><span class="n">V1</span>What does a pointer store?</div><div class="a">The address of another variable (or object).</div></div>
+<div class="qa"><div class="q"><span class="n">V2</span>What is the size of a pointer?</div><div class="a">Implementation-defined: commonly 8 bytes on 64-bit and 4 on 32-bit systems. Use <code>sizeof</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V3</span>What is <code>NULL</code>?</div><div class="a">A null pointer constant: a pointer value that points to no object.</div></div>
+<div class="qa"><div class="q"><span class="n">V4</span>Can a void pointer be dereferenced?</div><div class="a">Not directly. Convert it to a typed pointer first.</div></div>
+<div class="qa"><div class="q"><span class="n">V5</span>What is <code>a[i]</code> in pointer notation?</div><div class="a"><code>*(a + i)</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V6</span>Can two pointers be added?</div><div class="a">No. They can be subtracted (same array) and compared.</div></div>
+<div class="qa"><div class="q"><span class="n">V7</span>Which header declares <code>malloc</code>?</div><div class="a"><code>&lt;stdlib.h&gt;</code>.</div></div>
+</div>
+<div>
+<div class="qa"><div class="q"><span class="n">V8</span>What does <code>malloc</code> return on failure?</div><div class="a"><code>NULL</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V9</span>What is a memory leak?</div><div class="a">Allocated memory that is never freed and can no longer be reached.</div></div>
+<div class="qa"><div class="q"><span class="n">V10</span>Difference between a structure and an array?</div><div class="a">An array holds items of one type; a structure groups items of different types.</div></div>
+<div class="qa"><div class="q"><span class="n">V11</span>Is memory allocated when a structure is defined?</div><div class="a">No, only when variables of that type are declared.</div></div>
+<div class="qa"><div class="q"><span class="n">V12</span>When is <code>-&gt;</code> used?</div><div class="a">To access a member through a pointer to a structure.</div></div>
+<div class="qa"><div class="q"><span class="n">V13</span>Size of a union?</div><div class="a">At least the size of its largest member.</div></div>
+<div class="qa"><div class="q"><span class="n">V14</span>First value of an enum constant by default?</div><div class="a">0.</div></div>
+</div></div>
+<div class="cols">
+<div>
+<h3 id="m5-check" data-toc="no">🧠 Conceptual understanding check</h3>
+<ol class="small">
+<li><code>int a[] = {5, 10, 15}; int *p = a; p++;</code> What are <code>*p</code> and <code>*(p + 1)</code>?</li>
+<li><code>int x = 4, *p = &amp;x, **q = &amp;p; **q += 6;</code> What is <code>x</code>?</li>
+<li>For <code>int a[4]</code>, <code>int *p = a + 3</code> and <code>int *q = a</code>, what is <code>p - q</code>?</li>
+<li>Why is <code>p = realloc(p, newsize);</code> considered risky?</li>
+<li>Given <code>struct pt { int x, y; } s = {3, 4}, *ptr = &amp;s;</code> write three equivalent ways to read <code>y</code>.</li>
+</ol>
+</div>
+<div>
+<h3 id="m5-answers" data-toc="no">Answers</h3>
+<ol class="small">
+<li><code>*p</code> = <b>10</b>, <code>*(p + 1)</code> = <b>15</b>.</li>
+<li><b>10</b>. <code>**q</code> is <code>x</code>, so 4 + 6.</li>
+<li><b>3</b>: the difference counts elements, not bytes (print it with <code>%td</code>).</li>
+<li>If <code>realloc</code> fails it returns <code>NULL</code> but the old block still exists. Assigning NULL to <code>p</code> loses the only pointer to it: a leak. Use a temporary pointer.</li>
+<li><code>s.y</code>, <code>ptr-&gt;y</code>, <code>(*ptr).y</code>.</li>
+</ol>
+</div></div>
+</section>
+
+<!-- ================================================================ I. QUICK REVISION -->
+<section class="topic">
+<h2 id="m5-revision">⚡ Quick Revision Sheet</h2>
+<div class="rev">
+<div class="rb"><h4>📍 Pointer basics</h4>
+<pre class="c">int x = 5;
+int *p = &amp;x;     /* p = address of x */
+*p = 7;          /* x = 7            */
+int **pp = &amp;p;   /* **pp == x        */</pre>
+<ul><li>Initialise every pointer (address or <code>NULL</code>).</li>
+<li>Print with <code>%p</code> and <code>(void *)</code>.</li></ul></div>
+<div class="rb"><h4>➕ Arithmetic</h4><ul>
+<li><code>p + n</code> moves n <b>elements</b> (n × sizeof(type) bytes).</li>
+<li>Allowed: ± integer, ++/--, p2 − p1, compare. Not allowed: p1 + p2, ×, ÷.</li>
+<li><code>*p++</code> moves p; <code>(*p)++</code> changes the value.</li></ul></div>
+<div class="rb"><h4>📚 Pointers and arrays</h4><ul>
+<li><code>a</code> → <code>&amp;a[0]</code>; <code>a[i] == *(a+i)</code>.</li>
+<li>An array name cannot be assigned or incremented.</li>
+<li><code>sizeof(a)</code>: whole array; <code>sizeof(p)</code>: pointer size.</li>
+<li>Types: null, void, wild, dangling, pointer to pointer, to function.</li></ul></div>
+<div class="rb"><h4>🧠 Dynamic memory (stdlib.h)</h4>
+<pre class="c">p = malloc(n * sizeof *p);
+p = calloc(n, sizeof *p);  /* zeroed */
+t = realloc(p, m * sizeof *p);
+free(p);  p = NULL;</pre>
+<ul><li>All allocators return <code>NULL</code> on failure: check.</li>
+<li>Every allocation needs exactly one <code>free</code>.</li></ul></div>
+<div class="rb"><h4>🧱 Structures</h4>
+<pre class="c">struct st { int roll;
+            char name[20]; };
+struct st s = {1, "Asha"};
+s.roll;   ptr-&gt;roll;
+s2 = s;          /* copy OK */
+typedef struct st Student;</pre>
+<ul><li>Template uses no memory; ends with <code>};</code></li>
+<li>No <code>==</code> on structures. Size may include padding.</li>
+<li>Nested: <code>e.doj.y</code>. Array: <code>s[i].marks</code>.</li></ul></div>
+<div class="rb"><h4>🔀 Union, enum, binary</h4><ul>
+<li>Union: members share memory; size ≥ largest member.</li>
+<li><code>enum day {SUN, MON};</code> → 0, 1, …</li>
+<li><code>fwrite(&amp;s, sizeof s, 1, fp)</code> / <code>fread</code> with <code>"wb"</code>/<code>"rb"</code>.</li>
+<li>Never return the address of a local variable.</li></ul></div>
+</div>
+</section>
+
+<!-- ================================================================ J. SELF-ASSESSMENT -->
+<section class="topic">
+<h2 id="m5-self-assess">✅ Self-Assessment Checklist</h2>
+<div class="cols">
+<div>
+<div class="check-group">Pointers (5.1)</div>
+<ul class="check">
+<li>I can draw a memory diagram for <code>int x; int *p = &amp;x;</code> and label p, *p and &amp;p.</li>
+<li>I can trace a fragment that reads and writes through a pointer.</li>
+<li>I can compute <code>p + n</code> using the scale factor.</li>
+<li>I can explain the four precedence cases of <code>*</code> and <code>++</code>.</li>
+<li>I can define null, void, wild and dangling pointers.</li>
+<li>I can draw a pointer-to-pointer chain.</li>
+<li>I can rewrite <code>a[i]</code> as <code>*(a + i)</code> and explain why an array is not a pointer.</li>
+<li>I can use malloc, calloc, realloc and free safely.</li>
+</ul></div>
+<div>
+<div class="check-group">Structures (5.2)</div>
+<ul class="check">
+<li>I can define a structure, declare variables and initialise them.</li>
+<li>I can access members with <code>.</code> and explain why <code>==</code> fails on structures.</li>
+<li>I can use <code>typedef</code> and compare it with <code>#define</code>.</li>
+<li>I can write and access a nested structure.</li>
+<li>I can process an array of structures in a loop.</li>
+</ul>
+<div class="check-group">Self-learning (5.3)</div>
+<ul class="check">
+<li>I can return two values through pointer parameters.</li>
+<li>I can use <code>-&gt;</code> and pass a structure by value and by address.</li>
+<li>I can compare structures and unions and draw their memory.</li>
+<li>I can define and use an enum.</li>
+</ul></div></div>
+</section>
+
+<!-- ================================================================ K. REFERENCES -->
+<section class="topic">
+<h2 id="m5-refs">📚 References</h2>
+<p class="small">Textbook: E Balagurusamy, <i>Programming in ANSI C</i>, 8th Edition, McGraw Hill Education (India), 2019. Page numbers are <b>PDF pages</b> of the e-book copy in this repository, which has no printed page numbers.</p>
+<table class="refs compact small">
+<thead><tr><th>Notes section</th><th>Textbook chapter → section</th><th>PDF pages</th></tr></thead>
+<tbody>
+<tr><td>5.1.1</td><td>Ch 12 Pointers → Introduction; Understanding Pointers</td><td>625 – 628</td></tr>
+<tr><td>5.1.2</td><td>Ch 12 → Accessing the Address of a Variable</td><td>629 – 630</td></tr>
+<tr><td>5.1.3</td><td>Ch 12 → Declaring Pointer Variables; Initialization of Pointer Variables</td><td>631 – 635</td></tr>
+<tr><td>5.1.4</td><td>Ch 12 → Accessing a Variable through its Pointer</td><td>636 – 638</td></tr>
+<tr><td>5.1.5</td><td>Ch 12 → Pointer Expressions; Pointer Increments and Scale Factor</td><td>639 – 644</td></tr>
+<tr><td>5.1.6</td><td>Ch 12 → Pointers to Functions; void pointer note; Troubles with Pointers; Review Questions 12.4, 12.6</td><td>662 – 666, 670, 688</td></tr>
+<tr><td>5.1.7</td><td>Ch 12 → Chain of Pointers</td><td>638</td></tr>
+<tr><td>5.1.8</td><td>Ch 12 → Pointers and Arrays; Pointers and Character Strings</td><td>644 – 651</td></tr>
+<tr><td>5.1.9, 5.3.1</td><td>Ch 12 → Functions that Return Multiple Values; Pointers as Function Arguments</td><td>653 – 661</td></tr>
+<tr><td>5.1.10</td><td>Ch 14 Dynamic Memory Allocation and Linked Lists → Dynamic Memory Allocation; malloc; calloc; free; realloc</td><td>728 – 737</td></tr>
+<tr><td>5.2.1</td><td>Ch 11 Structures and Unions → Introduction; Defining a Structure; Declaring Structure Variables</td><td>571 – 576</td></tr>
+<tr><td>5.2.2</td><td>Ch 11 → Accessing Structure Members; Operations on Individual Members</td><td>577 – 578, 583</td></tr>
+<tr><td>5.2.3</td><td>Ch 11 → Structure Initialization; copying and comparing</td><td>579 – 583</td></tr>
+<tr><td>5.2.4</td><td>Ch 3 → Declaration of User-Defined Type (typedef); Ch 11 typedef with structures</td><td>115, 576</td></tr>
+<tr><td>5.2.5</td><td>Ch 11 → Structures within Structures</td><td>589 – 591</td></tr>
+<tr><td>5.2.6</td><td>Ch 11 → Arrays of Structures; Arrays within Structures</td><td>585 – 589</td></tr>
+<tr><td>5.3.2</td><td>Ch 12 → Functions Returning Pointers</td><td>661 – 662</td></tr>
+<tr><td>5.3.3</td><td>Ch 12 → Pointers and Structures</td><td>666 – 669</td></tr>
+<tr><td>5.3.4</td><td>Ch 11 → Structures and Functions</td><td>592 – 596</td></tr>
+<tr><td>5.3.5</td><td>Ch 11 → Unions; Size of Structures</td><td>597 – 600</td></tr>
+<tr><td>5.3.6</td><td>Ch 3 → enumerated data type</td><td>115 – 116</td></tr>
+<tr><td>5.3.7</td><td>Not in the textbook (binary files, <code>fread</code>/<code>fwrite</code>)</td><td>–</td></tr>
+</tbody></table>
+<p class="small"><b>Syllabus:</b> <code>sem1-syllabus.pdf</code> pp. 3–4, Module 5 (5.1, 5.2, self-learning topics, 5 hours, CO_05). <b>Online references (from the syllabus):</b> programiz.com/c-programming/c-pointer · nptel.ac.in/courses/106104128. <b>Standard-C corrections:</b> <code>%p</code> instead of <code>%u</code> for addresses (p. 630); <code>&amp;array</code> is legal (p. 630); type sizes are implementation-defined (pp. 598, 643); calloc returns one contiguous block (p. 733); the cast on <code>malloc</code> is optional in C (p. 730). <b>Not a single textbook section:</b> "types of pointers" (assembled from pp. 662–670, 688). <b>Existing work incorporated:</b> concepts of <code>basics.c</code>, <code>arrays-pointers.c</code>, <code>5-students-using-arrays-program.c</code> (files unchanged).</p>
+</section>
+</div>

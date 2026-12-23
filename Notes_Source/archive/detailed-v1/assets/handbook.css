@@ -1,0 +1,318 @@
+/* =====================================================================
+   C Programming Conceptual Handbook: central design system
+   Every module, the combined handbook and the coverage tracker use
+   this one stylesheet. Change a colour or size here and rebuild.
+   ===================================================================== */
+
+/* ---------- Fonts (SIL Open Font License, see assets/fonts/OFL-*.txt) */
+@font-face { font-family: "Inter"; src: url("../../../assets/fonts/Inter-Regular.ttf");  font-weight: 400; }
+@font-face { font-family: "Inter"; src: url("../../../assets/fonts/Inter-Medium.ttf");   font-weight: 500; }
+@font-face { font-family: "Inter"; src: url("../../../assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url("../../../assets/fonts/Inter-Bold.ttf");     font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("../../../assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "Source Sans 3"; src: url("../../../assets/fonts/SourceSans3-Regular.ttf");    font-weight: 400; }
+@font-face { font-family: "Source Sans 3"; src: url("../../../assets/fonts/SourceSans3-It.ttf");         font-weight: 400; font-style: italic; }
+@font-face { font-family: "Source Sans 3"; src: url("../../../assets/fonts/SourceSans3-Semibold.ttf");   font-weight: 600; }
+@font-face { font-family: "Source Sans 3"; src: url("../../../assets/fonts/SourceSans3-SemiboldIt.ttf"); font-weight: 600; font-style: italic; }
+@font-face { font-family: "Source Sans 3"; src: url("../../../assets/fonts/SourceSans3-Bold.ttf");       font-weight: 700; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../../assets/fonts/JetBrainsMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../../assets/fonts/JetBrainsMono-Medium.ttf");  font-weight: 500; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../../assets/fonts/JetBrainsMono-Bold.ttf");    font-weight: 700; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../../assets/fonts/JetBrainsMono-Italic.ttf");  font-weight: 400; font-style: italic; }
+
+/* ---------- Design tokens */
+:root {
+  --navy:   #0F172A;   /* main headings            */
+  --blue:   #2563EB;   /* concepts and sections    */
+  --teal:   #0D9488;   /* explanations, highlights */
+  --green:  #15803D;   /* correct practice         */
+  --amber:  #B45309;   /* important observations   */
+  --red:    #B91C1C;   /* mistakes and warnings    */
+  --purple: #7C3AED;   /* advanced understanding   */
+  --panel:  #F1F5F9;   /* background panels        */
+  --ink:    #1E293B;   /* body text                */
+  --muted:  #64748B;   /* secondary text           */
+  --line:   #CBD5E1;   /* rules and borders        */
+  --head:   "Inter", "Segoe UI", sans-serif;
+  --body:   "Source Sans 3", "Segoe UI", sans-serif;
+  --mono:   "JetBrains Mono", Consolas, monospace;
+  --emoji:  "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji";
+}
+
+/* ---------- Page setup */
+@page {
+  size: A4;
+  margin: 20mm 17mm 18mm 17mm;
+  @bottom-left  { content: "C Programming  ·  Conceptual Notes  ·  Semester 1";
+                  font: 500 7.5pt var(--head); color: #94A3B8; }
+  @bottom-right { content: "Page " counter(page);
+                  font: 600 8pt var(--head); color: #475569; }
+}
+@page cover { margin: 0; @top-left { content: none; } @top-right { content: none; }
+              @bottom-left { content: none; } @bottom-right { content: none; } }
+@page land { size: A4 landscape; margin: 16mm 13mm 14mm 13mm;
+  @top-left { content: "SYLLABUS COVERAGE  ·  Problem Solving Using C (1111104)"; font: 600 7.5pt var(--head); color: #94A3B8; letter-spacing: .4pt; }
+  @top-right { content: "Semester 1"; font: 500 7.5pt var(--head); color: #94A3B8; } }
+.covdoc { page: land; }
+
+/* Running header text per module (named pages let the combined
+   handbook switch the header at each module). */
+@page m0 { @top-left { content: "C Programming Handbook"; font: 600 7.5pt var(--head); color: #94A3B8; }
+           @top-right { content: "Semester 1"; font: 500 7.5pt var(--head); color: #94A3B8; } }
+@page m1 { @top-left { content: "MODULE 1  ·  Computational Thinking and C Fundamentals"; font: 600 7.5pt var(--head); color: #94A3B8; letter-spacing: .4pt; }
+           @top-right { content: "CO1"; font: 600 7.5pt var(--head); color: #2563EB; } }
+@page m2 { @top-left { content: "MODULE 2  ·  Decision Making and Iterative Problem Solving"; font: 600 7.5pt var(--head); color: #94A3B8; letter-spacing: .4pt; }
+           @top-right { content: "CO2"; font: 600 7.5pt var(--head); color: #2563EB; } }
+@page m3 { @top-left { content: "MODULE 3  ·  Arrays and Strings"; font: 600 7.5pt var(--head); color: #94A3B8; letter-spacing: .4pt; }
+           @top-right { content: "CO3"; font: 600 7.5pt var(--head); color: #2563EB; } }
+@page m4 { @top-left { content: "MODULE 4  ·  Modular Programming with Functions"; font: 600 7.5pt var(--head); color: #94A3B8; letter-spacing: .4pt; }
+           @top-right { content: "CO4"; font: 600 7.5pt var(--head); color: #2563EB; } }
+@page m5 { @top-left { content: "MODULE 5  ·  Pointers and Structure"; font: 600 7.5pt var(--head); color: #94A3B8; letter-spacing: .4pt; }
+           @top-right { content: "CO5"; font: 600 7.5pt var(--head); color: #2563EB; } }
+@page m6 { @top-left { content: "MODULE 6  ·  File Handling"; font: 600 7.5pt var(--head); color: #94A3B8; letter-spacing: .4pt; }
+           @top-right { content: "CO6"; font: 600 7.5pt var(--head); color: #2563EB; } }
+.module[data-m="0"] { page: m0; }
+.module[data-m="1"] { page: m1; }
+.module[data-m="2"] { page: m2; }
+.module[data-m="3"] { page: m3; }
+.module[data-m="4"] { page: m4; }
+.module[data-m="5"] { page: m5; }
+.module[data-m="6"] { page: m6; }
+
+/* ---------- Base */
+* { box-sizing: border-box; }
+pre, pre *, code, .k, .out, svg text { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "calt" 0 !important; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media screen { body { width: 176mm; } }  /* match A4 content width so the build-log overflow check sees print column widths */
+body { margin: 0; font: 400 11pt/1.45 var(--body); color: var(--ink); background: #fff;
+       font-variant-numeric: lining-nums; hyphens: manual; }
+p { margin: 0 0 6pt; orphans: 3; widows: 3; }
+b, strong { font-weight: 600; color: #0B1220; }
+em { font-style: italic; }
+a { color: var(--blue); text-decoration: none; }
+ul, ol { margin: 2pt 0 7pt; padding-left: 15pt; }
+li { margin: 1.5pt 0; }
+li::marker { color: var(--blue); font-weight: 600; }
+.emo { font-family: var(--emoji); font-weight: 400; font-style: normal; letter-spacing: 0; }
+code, .k { font: 500 9.6pt var(--mono); background: #EEF2F7; color: #0B3B8C;
+           padding: 0.5pt 3pt; border-radius: 3pt; white-space: nowrap; }
+small, .small { font-size: 9.5pt; color: var(--muted); }
+.muted { color: var(--muted); }
+.nb { break-inside: avoid; }
+.pb { break-before: page; }
+.center { text-align: center; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 10pt 0; }
+
+/* ---------- Headings */
+h1, h2, h3, h4 { font-family: var(--head); color: var(--navy); break-after: avoid; position: relative; }
+h1 { font-size: 24pt; font-weight: 800; margin: 0 0 10pt; letter-spacing: -.4pt; line-height: 1.15; }
+h2 { font-size: 17pt; font-weight: 700; margin: 0 0 9pt; padding: 0 0 6pt; line-height: 1.2;
+     border-bottom: 2.2pt solid var(--blue); letter-spacing: -.2pt; }
+h2 .num { color: var(--blue); margin-right: 6pt; }
+h3 { font-size: 13.5pt; font-weight: 700; margin: 14pt 0 6pt; line-height: 1.25; color: var(--navy); }
+h3 .num { display: inline-block; min-width: 38pt; color: var(--teal); font-weight: 700; }
+h4 { font-size: 11pt; font-weight: 700; margin: 9pt 0 4pt; color: #334155; }
+section.topic { break-before: page; }
+section.topic.cont { break-before: auto; margin-top: 14pt; }
+.part-tag { display: inline-block; font: 700 7.5pt var(--head); letter-spacing: .8pt; text-transform: uppercase;
+            color: var(--blue); background: #DBEAFE; padding: 2pt 6pt; border-radius: 3pt; margin-bottom: 5pt; }
+.part-tag.sl { color: var(--purple); background: #EDE9FE; }
+.part-tag.pre { color: var(--teal); background: #CCFBF1; }
+.syl-line { font: 500 9pt var(--head); color: var(--muted); margin: -4pt 0 10pt; }
+.syl-line b { color: #475569; }
+
+/* Small label that starts each teaching element (Definition, Syntax...) */
+.lbl { font: 700 8.6pt var(--head); letter-spacing: .7pt; text-transform: uppercase; color: var(--teal);
+       margin: 9pt 0 3pt; break-after: avoid; display: flex; align-items: center; gap: 5pt; }
+.lbl .emo { font-size: 10.5pt; letter-spacing: 0; }
+.lbl code, .bt code, .part-tag code { text-transform: none; letter-spacing: 0; }
+.lbl.blue { color: var(--blue); } .lbl.red { color: var(--red); } .lbl.amber { color: var(--amber); }
+.lbl.purple { color: var(--purple); } .lbl.green { color: var(--green); } .lbl.navy { color: var(--navy); }
+.lbl + p, .lbl + ul, .lbl + ol { margin-top: 0; }
+
+/* ---------- Callout boxes */
+.box { border-radius: 6pt; padding: 7pt 10pt 6pt; margin: 6pt 0 9pt; break-inside: avoid;
+       border-left: 3.5pt solid var(--c, var(--blue)); background: var(--bg, #EFF6FF); }
+.box > .bt { font: 700 8.6pt var(--head); letter-spacing: .7pt; text-transform: uppercase;
+             color: var(--c, var(--blue)); margin: 0 0 3pt; display: flex; align-items: center; gap: 5pt; }
+.box > .bt .emo { font-size: 10.5pt; }
+.box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
+.box ul, .box ol { margin-top: 1pt; }
+.box.def      { --c: var(--blue);   --bg: #EFF6FF; }
+.box.def p    { font-size: 11.3pt; }
+.box.idea     { --c: var(--teal);   --bg: #F0FDFA; }
+.box.why      { --c: #0369A1;       --bg: #F0F9FF; }
+.box.key      { --c: var(--amber);  --bg: #FFFBEB; }
+.box.warn     { --c: var(--red);    --bg: #FEF2F2; }
+.box.ok       { --c: var(--green);  --bg: #F0FDF4; }
+.box.adv      { --c: var(--purple); --bg: #F5F3FF; }
+.box.exam     { --c: #9D174D;       --bg: #FDF2F8; }
+.box.think    { --c: #4338CA;       --bg: #EEF2FF; }
+.box.remember { --c: var(--navy);   --bg: var(--panel); }
+.box.std      { --c: #475569;       --bg: #F8FAFC; border-left-style: dashed; }
+
+/* Right / wrong pair */
+.rw { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; margin: 5pt 0 9pt; break-inside: avoid; }
+.rw > div { border-radius: 6pt; padding: 6pt 8pt; border: 1pt solid; }
+.rw .bad  { border-color: #FCA5A5; background: #FEF2F2; }
+.rw .good { border-color: #86EFAC; background: #F0FDF4; }
+.rw .h { font: 700 8.4pt var(--head); letter-spacing: .6pt; text-transform: uppercase; margin-bottom: 3pt; }
+.rw .bad .h { color: var(--red); } .rw .good .h { color: var(--green); }
+.rw pre { margin: 3pt 0 4pt; }
+.rw p { font-size: 10pt; margin: 0; }
+
+/* Columns */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; align-items: start; }
+.cols.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.cols.w60 { grid-template-columns: 1.45fr 1fr; }
+.cols.w40 { grid-template-columns: 1fr 1.45fr; }
+.cols > * { min-width: 0; }
+
+/* ---------- Code */
+pre { font: 400 9.4pt/1.5 var(--mono); background: #0F172A; color: #E2E8F0; border-radius: 6pt;
+      padding: 7pt 10pt; margin: 4pt 0 8pt; white-space: pre; overflow: hidden; break-inside: avoid;
+      position: relative; tab-size: 4; }
+pre[data-label] { padding-top: 15pt; }
+pre[data-label]::before { content: attr(data-label); position: absolute; top: 0; right: 0;
+      font: 600 6.8pt var(--head); letter-spacing: .7pt; text-transform: uppercase;
+      color: #94A3B8; background: #1E293B; padding: 2pt 6pt; border-radius: 0 6pt 0 5pt; }
+pre.syn { background: #F8FAFC; color: #0F172A; border: 1pt solid #CBD5E1; }
+pre.syn[data-label]::before { background: #E2E8F0; color: #475569; }
+pre .cm { color: #94A3B8; font-style: italic; }
+pre .kw { color: #F472B6; font-weight: 500; }
+pre .ty { color: #60A5FA; font-weight: 500; }
+pre .st { color: #86EFAC; }
+pre .nu { color: #FCD34D; }
+pre .pp { color: #C4B5FD; }
+pre .fn { color: #5EEAD4; }
+pre .op { color: #E2E8F0; }
+pre .ph { color: #FDBA74; font-style: italic; }  /* syntax placeholder <like this> */
+pre.syn .cm { color: #64748B; }
+pre.syn .kw { color: #BE185D; }
+pre.syn .ty { color: #1D4ED8; }
+pre.syn .st { color: #15803D; }
+pre.syn .nu { color: #B45309; }
+pre.syn .pp { color: #7C3AED; }
+pre.syn .fn { color: #0F766E; }
+pre.syn .ph { color: #C2410C; }
+.out { font: 400 9.4pt/1.45 var(--mono); background: #ECFDF5; color: #064E3B; border: 1pt solid #A7F3D0;
+       border-radius: 6pt; padding: 5pt 10pt; margin: -2pt 0 8pt; white-space: pre; break-inside: avoid; position: relative; }
+.out::before { content: "OUTPUT"; position: absolute; top: 0; right: 0; font: 700 6.8pt var(--head);
+       letter-spacing: .7pt; color: #047857; background: #D1FAE5; padding: 2pt 6pt; border-radius: 0 6pt 0 5pt; }
+.codeblock { break-inside: avoid; }
+
+/* ---------- Tables */
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 4pt 0 10pt; font-size: 10pt;
+        line-height: 1.35; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { font: 700 8.6pt var(--head); letter-spacing: .3pt; text-align: left; color: #fff; background: var(--navy);
+     padding: 5pt 7pt; vertical-align: bottom; }
+th:first-child { border-top-left-radius: 5pt; } th:last-child { border-top-right-radius: 5pt; }
+td { padding: 4.5pt 7pt; border-bottom: 1pt solid #E2E8F0; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #F8FAFC; }
+td:first-child { font-weight: 600; color: #0B1220; }
+table.plain td:first-child { font-weight: 400; color: inherit; }
+table.cmp th:first-child { background: #334155; width: 22%; }
+table.dry { font: 400 9.2pt var(--mono); text-align: center; }
+table.dry th { text-align: center; font-family: var(--head); background: var(--teal); }
+table.dry td { text-align: center; font-weight: 400; color: var(--ink); }
+table.dry td.hl { background: #FEF3C7 !important; font-weight: 700; }
+table.compact td { padding: 3pt 6pt; }
+table.small { font-size: 9.2pt; }
+td .k, td code { font-size: 8.8pt; }
+caption { caption-side: bottom; font: 400 8.6pt var(--body); color: var(--muted); padding-top: 3pt; text-align: left; }
+
+/* ---------- Figures (SVG diagrams) */
+figure { margin: 6pt 0 10pt; break-inside: avoid; text-align: center; }
+figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figure.row svg { display: inline-block; margin: 0 5pt; vertical-align: top; }  /* several small diagrams side by side */
+figcaption { font: 500 8.8pt var(--body); color: var(--muted); margin-top: 4pt; text-align: center; }
+figcaption b { color: #334155; }
+.figbox { border: 1pt solid #E2E8F0; border-radius: 8pt; padding: 8pt; background: #fff; }
+
+/* ---------- Cover */
+.cover { page: cover; position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page;
+         background: linear-gradient(160deg, #0F172A 0%, #13213F 58%, #1E3A8A 100%); color: #fff; }
+.cover .grid { position: absolute; inset: 0; opacity: .5; }
+.cover .inner { position: absolute; left: 20mm; right: 20mm; top: 24mm; bottom: 20mm; display: flex; flex-direction: column; }
+.cover .brand { font: 600 9.5pt var(--head); letter-spacing: 2.5pt; color: #93C5FD; text-transform: uppercase; }
+.cover .modno { margin-top: 26mm; font: 800 13pt var(--head); letter-spacing: 3pt; color: #5EEAD4; text-transform: uppercase; }
+.cover .title { font: 800 33pt/1.08 var(--head); letter-spacing: -.8pt; margin: 4mm 0 5mm; color: #fff; }
+.cover .subtitle { font: 600 15pt var(--head); color: #CBD5E1; }
+.cover .chips { margin-top: 7mm; display: flex; flex-wrap: wrap; gap: 6pt; }
+.cover .chip { font: 600 8.5pt var(--head); color: #E2E8F0; border: 1pt solid rgba(148,163,184,.45);
+               border-radius: 20pt; padding: 3pt 9pt; background: rgba(15,23,42,.35); }
+.cover .art { margin-top: auto; }
+.cover .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt 18pt; margin-top: 8mm; padding-top: 5mm;
+               border-top: 1pt solid rgba(148,163,184,.35); font: 400 9pt var(--head); color: #CBD5E1; }
+.cover .meta b { display: block; font: 700 7pt var(--head); letter-spacing: 1.4pt; color: #93C5FD; text-transform: uppercase; margin-bottom: 1pt; }
+.cover h1 { color: #fff; font: inherit; margin: 0; letter-spacing: inherit; }
+
+/* ---------- Overview / TOC / Roadmap */
+.ov-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt; margin: 6pt 0; }
+.card { border: 1pt solid #E2E8F0; border-radius: 7pt; padding: 8pt 10pt; background: #fff; break-inside: avoid; }
+.card h4 { margin: 0 0 4pt; font-size: 10pt; display: flex; gap: 5pt; align-items: center; }
+.card p, .card li { font-size: 10.3pt; }
+.card ul { margin-bottom: 0; }
+.card.tint { background: var(--panel); border-color: var(--panel); }
+
+.toc { margin: 4pt 0 0; }
+.toc .row { display: flex; align-items: baseline; gap: 4pt; padding: 1.9pt 0; break-inside: avoid; }
+.toc .row a { color: var(--ink); display: flex; gap: 6pt; flex: 0 1 auto; }
+.toc .row .lead { flex: 1; border-bottom: 1pt dotted #94A3B8; transform: translateY(-3pt); min-width: 12pt; }
+.toc .row .pg { font: 600 9.5pt var(--head); color: var(--blue); min-width: 20pt; text-align: right; font-variant-numeric: tabular-nums; }
+.toc .l1 { margin-top: 5pt; font: 700 10.5pt var(--head); }
+.toc .l1 a { color: var(--navy); }
+.toc .l1 .n { color: var(--blue); min-width: 24pt; }
+.toc .l2 { padding-left: 24pt; font-size: 10.3pt; }
+.toc .l2 .n { color: var(--teal); font: 600 9pt var(--head); min-width: 30pt; padding-top: 1pt; }
+.toc .l0 { margin-top: 9pt; font: 800 12pt var(--head); }
+.toc .l0 a { color: var(--navy); }
+
+/* Exam / viva Q&A */
+.qa { margin: 0 0 6pt; break-inside: avoid; }
+.qa .q { font-weight: 600; color: #0B1220; position: relative; padding-left: 26pt; }  /* block, not flex: inline code must flow with the text */
+.qa .q .n { position: absolute; left: 0; top: 1.5pt; font: 700 9pt var(--head); color: #9D174D; }
+.qa .a { padding-left: 26pt; color: #334155; font-size: 10.5pt; }
+.qlist { counter-reset: q; }
+.qlist li { margin: 2.5pt 0; }
+.tag { display: inline-block; font: 700 7pt var(--head); letter-spacing: .6pt; text-transform: uppercase;
+       padding: 1pt 5pt; border-radius: 3pt; vertical-align: 1pt; margin-left: 3pt; }
+.tag.sa { background: #DBEAFE; color: #1D4ED8; } .tag.la { background: #EDE9FE; color: #6D28D9; }
+.tag.re { background: #FEF3C7; color: #92400E; } .tag.ap { background: #DCFCE7; color: #166534; }
+
+/* Quick revision sheet: dense two-column */
+.rev { columns: 2; column-gap: 12pt; font-size: 9.8pt; line-height: 1.38; }
+.rev .rb { break-inside: avoid; border: 1pt solid #E2E8F0; border-radius: 6pt; padding: 5pt 8pt; margin: 0 0 8pt;
+           background: #fff; display: inline-block; width: 100%; }
+.rev .rb h4 { margin: 0 0 3pt; font-size: 9.4pt; color: var(--blue); display: flex; gap: 4pt; align-items: center; }
+.rev ul { margin: 0; padding-left: 11pt; }
+.rev li { margin: 0.8pt 0; }
+.rev pre { font-size: 8.4pt; padding: 4pt 7pt; margin: 3pt 0; }
+.rev code { font-size: 8.4pt; }
+
+/* Self-assessment checklist */
+.check { list-style: none; padding-left: 0; }
+.check li { display: block; position: relative; padding: 3pt 0 3pt 17pt; border-bottom: 1pt dashed #E2E8F0; break-inside: avoid; }
+.check li::before { content: ""; position: absolute; left: 0; top: 6pt; width: 10pt; height: 10pt; border: 1.3pt solid var(--blue); border-radius: 2.5pt; }
+.check-group { font: 700 9.6pt var(--head); color: var(--teal); margin: 9pt 0 2pt; break-after: avoid; }
+
+/* References */
+.refs td:first-child { white-space: nowrap; }
+
+/* Page markers for the two-pass TOC (present only while measuring) */
+.pm { position: absolute; left: 0; top: 0; font: 400 3pt var(--body); color: #fff; white-space: nowrap; pointer-events: none; }
+
+/* Coverage tracker */
+.cov { font-size: 8.4pt; line-height: 1.3; }
+.cov th { font-size: 7.4pt; padding: 4pt 5pt; }
+.cov td { padding: 3pt 5pt; }
+.cov td:first-child { text-align: center; }
+.st-ok { color: var(--green); font-weight: 700; white-space: nowrap; }
+.st-part { color: var(--amber); font-weight: 700; white-space: nowrap; }
+.st-miss { color: var(--red); font-weight: 700; white-space: nowrap; }
+.st-add { color: #1D4ED8; font-weight: 700; white-space: nowrap; }
+.cov tr.mod td { background: #E0E7FF !important; font: 700 8.8pt var(--head); color: var(--navy); }
+.cov tr { break-inside: avoid; }
+.covdoc h2 { margin-top: 14pt; break-after: avoid; }

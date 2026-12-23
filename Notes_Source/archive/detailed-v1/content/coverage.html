@@ -1,0 +1,67 @@
+<style>@media screen { body { width: 271mm; } }  /* landscape text width, so the overflow check measures correctly */</style>
+
+<section class="cover" data-kind="coverage" data-m="6"></section>
+
+<div class="covdoc">
+
+<h2 id="cov-howto" style="break-before:auto">📊 How to Read This Tracker</h2>
+<div class="cols">
+  <div>
+    <p>Each row is one subtopic exactly as it is worded in the official syllabus (<code>sem1-syllabus.pdf</code>), with the textbook chapter and pages used to explain it and the section of the notes that covers it.</p>
+    <ul>
+      <li><b>Syl. PDF p.</b>: page of the syllabus PDF on which the subtopic appears.</li>
+      <li><b>Textbook</b>: E. Balagurusamy, <i>Programming in ANSI C</i>, 8th Edition (McGraw Hill, 2019). The e-book copy has <b>no printed page numbers</b>, so every page given here is a <b>PDF page</b> of that copy.</li>
+      <li><b>Notes page</b>: first page of the section in the <b>module PDF</b> · in the <b>Complete Handbook</b>.</li>
+      <li>Module 0 (Prerequisites) has no PDF of its own. It is covered in Module 1, section 1.0.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="box def"><div class="bt">🔎 Status legend</div>
+      <p><span class="st-ok">✅ Complete</span>: a notes section explains the subtopic, and the section was found in the generated PDF.</p>
+      <p><span class="st-part">🟡 Partial</span>: only some of the listed sections were found.</p>
+      <p><span class="st-miss">🔴 Missing</span>: no section was found.</p>
+      <p><span class="st-add">🔵 Additional</span>: written beyond the syllabus wording to make a topic understandable.</p></div>
+    <p class="small">Page numbers and statuses are filled in automatically from the page maps of the latest build, so this tracker always matches the PDFs it was built with. Every section was also read and visually checked after it was generated.</p>
+  </div>
+</div>
+
+<h3 id="cov-summary-h">Summary</h3>
+<div id="cov-summary"></div>
+
+<div id="cov-tables"></div>
+
+<h2 id="cov-notes" style="break-before:page">📌 Notes, Corrections and Open Points</h2>
+<div class="cols">
+  <div>
+    <h4>Topics not in the prescribed textbook</h4>
+    <p>These were written from standard sources and are marked <i>Not in textbook</i> above: problem-solving concepts and computational thinking (1.1.1 – 1.1.2), <code>getch</code>/<code>getche</code>/<code>putch</code> (non-standard <code>&lt;conio.h&gt;</code>, 1.3.2), Tower of Hanoi (4.3.2), processing binary files (5.3.7) and text vs binary files (6.2.3).</p>
+    <h4>Textbook points corrected to standard C</h4>
+    <ul>
+      <li><code>int main(void)</code> instead of <code>void main()</code>; <code>gets()</code> was removed in C11 (use <code>fgets</code>).</li>
+      <li>Type sizes are implementation-defined; the textbook's 16-bit table (Table 3.7) is one example, not a rule.</li>
+      <li>Addresses are printed with <code>%p</code> and a <code>(void *)</code> cast, not <code>%u</code>.</li>
+      <li>For <code>"WELL DONE"</code>, the terminator <code>'\0'</code> is stored in <code>name[9]</code>; <code>NULL</code> (a pointer) and <code>'\0'</code> (a character) are different.</li>
+      <li>Only the <b>sign</b> of <code>strcmp</code>'s result is guaranteed.</li>
+      <li>C passes every argument by value; "call by reference" in C means passing an address.</li>
+      <li>Implicit <code>int</code> was removed in C99; <code>register</code> variables cannot have their address taken.</li>
+      <li><code>calloc</code> returns one contiguous block; casting the result of <code>malloc</code> is optional in C.</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Open points</h4>
+    <ul>
+      <li>The syllabus does not name a C standard. The notes use portable C17-compatible code and flag version-specific behaviour.</li>
+      <li>The syllabus lists <i>Module 0 Prerequisites</i> without hours or a CO. It is taught as section 1.0 of Module 1.</li>
+      <li>"Types of Pointers" has no single textbook section; the textbook pages listed are where each type is discussed.</li>
+      <li>"Arrays of strings" appears twice in Module 3 (core 3.2 and self-learning); both rows point to 3.2.5.</li>
+      <li>The syllabus says self-learning topics are not examined in the end-semester exam (syllabus p. 4, Note 1).</li>
+    </ul>
+    <h4>Online references from the syllabus</h4>
+    <p class="small">Module 1: programiz.com/c-programming; geeksforgeeks.org/c-programming-language. Module 2: tutorialspoint.com/cprogramming/c_decision_making.htm; programiz.com/c-programming/c-for-loop. Module 3: geeksforgeeks.org/arrays-in-c-cpp; programiz.com/c-programming/c-arrays. Module 4: geeksforgeeks.org/functions-in-c. Module 5: programiz.com/c-programming/c-pointer; nptel.ac.in/courses/106104128. Module 6: programiz.com/c-programming/c-file-input-output; geeksforgeeks.org/basics-file-handling-c. Course: Coursera C Programming Specialization; NPTEL noc19_cs42; Udemy C programming courses.</p>
+    <p class="small">Other reference books listed in the syllabus (not used for page references here): Kernighan &amp; Ritchie, <i>The C Programming Language</i>, 2e; Kanetkar, <i>Let Us C</i>, 18e; Thareja, <i>Programming in C</i>, 2e.</p>
+  </div>
+</div>
+
+</div>
+
+<script>buildCoverage();</script>

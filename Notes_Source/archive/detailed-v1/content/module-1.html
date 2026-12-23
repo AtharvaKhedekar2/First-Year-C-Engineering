@@ -1,0 +1,1323 @@
+<div class="module" data-m="1">
+
+<section class="cover" data-m="1"></section>
+
+<!-- ================================================================ B. OVERVIEW -->
+<section class="topic" style="break-before:auto">
+<h2 id="m1-overview">📘 Module Overview</h2>
+<div class="ov-grid">
+  <div class="card"><h4>🎯 What this module teaches</h4>
+    <ul>
+      <li>How to <b>think</b> about a problem before writing code: algorithms, flowcharts, pseudocode.</li>
+      <li>What a C program is made of: its <b>structure</b>, <b>tokens</b>, <b>data types</b> and <b>operators</b>.</li>
+      <li>How source code becomes a running program: <b>compile → link → load → execute</b>.</li>
+      <li>How a program talks to the user: <b>input and output functions</b>.</li>
+    </ul></div>
+  <div class="card"><h4>💡 Why it matters</h4>
+    <ul>
+      <li>Every later module (loops, arrays, functions, pointers, files) is built from these pieces.</li>
+      <li>Most beginner bugs come from data types, operators and <code>scanf</code>. Understanding them early saves hours of debugging.</li>
+      <li>Problem-solving skills carry over to every language you learn later.</li>
+    </ul></div>
+  <div class="card tint"><h4>🧩 Prerequisites</h4>
+    <p>None beyond basic computer use. Module 0 (Prerequisites) is covered in <b>Section 1.0</b> of these notes.</p></div>
+  <div class="card tint"><h4>🔗 Connections</h4>
+    <p><b>Operators</b> and conditions → Module 2 · <b>Data types</b> and memory → Modules 3 and 5 · <b><code>printf</code>/<code>scanf</code></b> → <code>fprintf</code>/<code>fscanf</code> in Module 6.</p></div>
+</div>
+
+<div class="box def"><div class="bt">🎓 Learning objectives · Course Outcome CO1 (Bloom level L2: Understand)</div>
+<p>After this module you should be able to:</p>
+<ol>
+  <li>Solve a simple problem as an algorithm, a flowchart and pseudocode.</li>
+  <li>Explain the structure of a C program and the compile–link–execute process.</li>
+  <li>Identify C tokens and choose correct identifiers, constants, variables and data types.</li>
+  <li>Evaluate expressions using operator precedence, associativity and type conversion.</li>
+  <li>Use formatted (<code>printf</code>, <code>scanf</code>) and unformatted I/O functions correctly.</li>
+</ol></div>
+
+<h3 data-toc="no" id="m1-legend">How to read these notes</h3>
+<table class="compact small plain">
+<thead><tr><th>Icon</th><th>Meaning</th><th>Icon</th><th>Meaning</th><th>Icon</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>📖</td><td>Definition (exam-ready)</td><td>⚙️</td><td>How it works inside</td><td>⚠️</td><td>Common mistake</td></tr>
+<tr><td>💡</td><td>Simple understanding</td><td>📦</td><td>Memory picture</td><td>⭐</td><td>Key takeaway</td></tr>
+<tr><td>🎯</td><td>Why it is needed</td><td>💻</td><td>Syntax</td><td>🧠</td><td>Check your understanding</td></tr>
+<tr><td>🚀</td><td>Beyond the basics</td><td>📝</td><td>Example</td><td>📏</td><td>What the C standard guarantees</td></tr>
+</tbody></table>
+<p class="small">📌 <b>Self-learning</b> topics are marked with a purple tag. The syllabus (p. 4, Note 1) says they are <b>not examined in the end-semester exam</b>, but they help in lab work, assignments and viva. Textbook page numbers refer to <b>PDF pages</b> of the e-book copy in this repository. That copy has no printed page numbers.</p>
+</section>
+
+<!-- ================================================================ C. CONTENTS -->
+<section class="topic">
+<h2 id="m1-contents" data-toc="no">📑 Contents</h2>
+<div class="toc"></div>
+</section>
+
+<!-- ================================================================ D. ROADMAP -->
+<section class="topic">
+<h2 id="m1-roadmap">🗺️ Module Roadmap</h2>
+<p>Read the map from top to bottom. The left lane is background knowledge. The middle lane is <i>thinking</i> before coding. The right lane is the <i>C language</i> itself.</p>
+<figure class="figbox"><script>
+D.flow({ maxW: 640, size: 11.5,
+ nodes: [
+  {id:"m", t:"box", x:320, y:20, w:230, h:34, text:"Module 1 · C Fundamentals", c:"navy"},
+  {id:"a", t:"box", x:100, y:90, w:180, text:"1.0 Prerequisites", c:"steal"},
+  {id:"b", t:"box", x:320, y:90, w:200, text:"1.1 Problem Solving &\nComputational Thinking", c:"sblue"},
+  {id:"c", t:"box", x:545, y:90, w:190, text:"1.2 Fundamentals of C", c:"spurple"},
+  {id:"a1", t:"pill", x:100, y:160, w:170, text:"Computer & its parts", c:"teal"},
+  {id:"a2", t:"pill", x:100, y:210, w:170, text:"Hardware & software", c:"teal"},
+  {id:"a3", t:"pill", x:100, y:260, w:170, text:"Programming languages", c:"teal"},
+  {id:"a4", t:"pill", x:100, y:310, w:170, text:"Compiler / interpreter", c:"teal"},
+  {id:"b1", t:"pill", x:320, y:160, w:180, text:"Problem-solving steps"},
+  {id:"b2", t:"pill", x:320, y:210, w:180, text:"Computational thinking"},
+  {id:"b3", t:"pill", x:320, y:260, w:180, text:"Algorithm"},
+  {id:"b4", t:"pill", x:270, y:310, w:100, text:"Flowchart"},
+  {id:"b5", t:"pill", x:375, y:310, w:100, text:"Pseudocode"},
+  {id:"c1", t:"pill", x:545, y:160, w:180, text:"Overview & features", c:"purple"},
+  {id:"c2", t:"pill", x:545, y:210, w:180, text:"Structure of a program", c:"purple"},
+  {id:"c3", t:"pill", x:545, y:260, w:180, text:"Compile & execute", c:"purple"},
+  {id:"c4", t:"pill", x:545, y:310, w:180, text:"Tokens", c:"purple"},
+  {id:"c5", t:"note", x:545, y:372, w:200, h:54, text:"keywords · identifiers\nconstants · variables\ndata types · operators", size:10.5},
+  {id:"c6", t:"pill", x:545, y:432, w:180, text:"Input / Output functions", c:"purple"},
+  {id:"z", t:"box", x:320, y:432, w:190, h:40, text:"Your first C program", c:"samber"}
+ ],
+ edges: [
+  {f:"m",t:"a",fs:"b",ts:"t"},{f:"m",t:"b"},{f:"m",t:"c",fs:"b",ts:"t"},
+  {f:"a",t:"a1"},{f:"a1",t:"a2"},{f:"a2",t:"a3"},{f:"a3",t:"a4"},
+  {f:"b",t:"b1"},{f:"b1",t:"b2"},{f:"b2",t:"b3"},{f:"b3",t:"b4"},{f:"b3",t:"b5"},
+  {f:"c",t:"c1"},{f:"c1",t:"c2"},{f:"c2",t:"c3"},{f:"c3",t:"c4"},{f:"c4",t:"c5",noArrow:true},{f:"c5",t:"c6"},
+  {f:"b4",t:"z", fs:"b", ts:"t", via:[[270,380],[320,380]], c:"amber"},
+  {f:"b5",t:"z", fs:"b", ts:"t", via:[[375,380],[320,380]], c:"amber", noArrow:true},
+  {f:"c6",t:"z", fs:"l", ts:"r", c:"amber"}
+ ]});
+</script><figcaption><b>Figure 1.0</b> Concept map of Module 1. Translators (1.0.4) reappear inside the compilation process (1.2.3).</figcaption></figure>
+<div class="box key"><div class="bt">⭐ The big idea of this module</div>
+<p><b>Problem → Algorithm → Program → Executable → Output.</b> You first describe the solution in plain logic (1.1). Then you write it in C's vocabulary of tokens, types and operators (1.2). A compiler translates it for the machine (1.0, 1.2.3).</p></div>
+</section>
+
+<!-- ================================================================ 1.0 PREREQUISITES -->
+<section class="topic">
+<span class="part-tag pre">Module 0 · Prerequisites · background, not separately examined</span>
+<h2 id="m1-prereq"><span class="num">1.0</span>Prerequisites: Computers, Software and Translators</h2>
+<p class="syl-line"><b>Syllabus:</b> Introduction to computers, software and hardware, programming languages, algorithm and flowchart, basics of logic building, compiler and execution of program · <b>Textbook:</b> Ch 1, pp. 25–36</p>
+
+<h3 id="m1-computer"><span class="num">1.0.1</span>Computer and its Components</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p>A <b>computer</b> is an electronic machine that <b>accepts input</b>, <b>processes</b> it according to a stored set of instructions (a program) and <b>produces output</b>.</p></div>
+<figure><script>
+D.flow({ maxW: 600, size: 12,
+ nodes: [
+  {id:"cpu", t:"box", x:300, y:95, w:230, h:150, text:"CPU  (Central Processing Unit)", ty:-58, c:"grey", weight:700},
+  {id:"cu", t:"proc", x:300, y:92, w:190, h:36, text:"Control Unit (CU)", c:"purple"},
+  {id:"alu", t:"proc", x:245, y:140, w:96, h:36, text:"ALU", c:"amber"},
+  {id:"reg", t:"proc", x:355, y:140, w:100, h:36, text:"Registers", c:"amber"},
+  {id:"in", t:"io", x:52, y:95, w:140, text:"Input\nkeyboard, mouse", c:"teal", h:50},
+  {id:"out", t:"io", x:548, y:95, w:140, text:"Output\nmonitor, printer", c:"teal", h:50},
+  {id:"pm", t:"proc", x:200, y:232, w:170, h:46, text:"Primary memory\nRAM (volatile), ROM", c:"blue"},
+  {id:"sm", t:"proc", x:405, y:232, w:170, h:46, text:"Secondary memory\nSSD, hard disk", c:"blue"}
+ ],
+ edges: [
+  {f:"in",t:"cpu",fs:"r",ts:"l"},
+  {f:"cpu",t:"out",fs:"r",ts:"l"},
+  {f:"cpu",t:"pm",fs:"b",ts:"t",via:[[200,170]],both:true},
+  {f:"pm",t:"sm",fs:"r",ts:"l",both:true,label:"load / save",lc:"#475569",mid:true}
+ ]});
+</script><figcaption><b>Figure 1.1</b> Main components of a computer. Data moves between them over <b>buses</b> (data, address and control buses).</figcaption></figure>
+<table class="compact">
+<thead><tr><th>Component</th><th>Role (one line)</th></tr></thead>
+<tbody>
+<tr><td>Input unit</td><td>Converts what the user types or clicks into electronic signals.</td></tr>
+<tr><td>ALU</td><td>Does arithmetic (<code>+ − × ÷</code>) and logic (compare, AND, OR).</td></tr>
+<tr><td>Control Unit</td><td>The "brain's manager": fetches instructions and sends control signals to every unit.</td></tr>
+<tr><td>Registers</td><td>Tiny, very fast storage inside the CPU used while an instruction is being executed.</td></tr>
+<tr><td>Primary memory</td><td>RAM holds the running program and its data. It is fast but <b>volatile</b> (erased at power-off).</td></tr>
+<tr><td>Secondary memory</td><td>Permanent, large and slower storage. Your <code>.c</code> files and <code>.exe</code> files live here.</td></tr>
+<tr><td>Output unit</td><td>Shows the result to the user.</td></tr>
+</tbody></table>
+<div class="box idea"><div class="bt">🔗 Why a C programmer cares</div>
+<p>When your program runs, the OS copies it from <b>secondary memory</b> into <b>RAM</b>. Every variable you declare is a small piece of that RAM, and every <code>+</code> you write is eventually done by the <b>ALU</b>.</p></div>
+
+<h3 id="m1-hwsw"><span class="num">1.0.2</span>Hardware and Software</h3>
+<div class="cols">
+<div class="box def" style="margin-top:0"><div class="bt">📖 Hardware</div><p>The <b>physical</b> parts of a computer that you can touch: CPU, RAM, keyboard, disk.</p></div>
+<div class="box def" style="margin-top:0"><div class="bt">📖 Software</div><p>A set of <b>programs</b> (instructions) that makes the hardware do useful work.</p></div>
+</div>
+<p class="small">The textbook's analogy: "If the hardware is the body, then the software is the soul." Neither is useful alone.</p>
+<figure><script>
+D.tree({ maxW: 620, size: 11.5, gapX: 12,
+ root: {text:"Software", kids:[
+   {text:"System software\n(runs the machine)", kids:[
+     {text:"Operating system", c:"blue"}, {text:"Translators", c:"blue", stack:true, kids:[{text:"Compiler", c:"grey"},{text:"Interpreter", c:"grey"},{text:"Assembler", c:"grey"}]},
+     {text:"Linker", c:"blue"}, {text:"Loader", c:"blue"}]},
+   {text:"Application software\n(does a user task)", c:"steal", kids:[
+     {text:"Word processor", c:"teal"}, {text:"Browser", c:"teal"}, {text:"Billing app", c:"teal"}]}
+ ]}});
+</script><figcaption><b>Figure 1.2</b> Classification of software (based on Balagurusamy Ch 1, "Types of Software").</figcaption></figure>
+<table class="compact small">
+<thead><tr><th>System software</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Operating system</td><td>Interface between user and hardware. It manages the CPU, memory, devices and files (Windows, Linux).</td></tr>
+<tr><td>Translator</td><td>Converts a program from one language to another, usually into machine language.</td></tr>
+<tr><td>Linker</td><td>Joins your object code with library code (such as the code of <code>printf</code>) into one <b>executable</b>.</td></tr>
+<tr><td>Loader</td><td>Copies the executable from disk into RAM so that it can run.</td></tr>
+</tbody></table>
+
+<h3 id="m1-languages"><span class="num">1.0.3</span>Programming Languages</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p>A <b>programming language</b> is a formal language with fixed <b>syntax</b> (grammar) and <b>semantics</b> (meaning), used to write instructions for a computer.</p></div>
+<figure><script>
+D.tree({ maxW: 560, size: 11.5,
+ root: {text:"Programming languages", kids:[
+  {text:"Low-level\n(close to hardware)", c:"samber", kids:[
+     {text:"Machine language\n`10110000 01100001`", c:"amber"},
+     {text:"Assembly language\n`MOV AL, 61h`", c:"amber"}]},
+  {text:"High-level\n(close to English)", kids:[
+     {text:"C, C++, Java,\nPython, …", c:"blue"}]}
+ ]}});
+</script><figcaption><b>Figure 1.3</b> Levels of programming languages.</figcaption></figure>
+<table class="cmp compact">
+<thead><tr><th>Feature</th><th>Machine language</th><th>Assembly language</th><th>High-level language</th></tr></thead>
+<tbody>
+<tr><td>Written in</td><td>Binary (0s and 1s)</td><td>Mnemonics (<code>ADD</code>, <code>MOV</code>)</td><td>English-like statements</td></tr>
+<tr><td>Translator</td><td>None needed</td><td>Assembler</td><td>Compiler or interpreter</td></tr>
+<tr><td>Portable?</td><td>No (CPU-specific)</td><td>No (CPU-specific)</td><td>Yes (recompile for each machine)</td></tr>
+<tr><td>Ease of use</td><td>Very hard</td><td>Hard</td><td>Easy</td></tr>
+</tbody></table>
+<div class="box adv"><div class="bt">🚀 Where does C sit?</div>
+<p>C is a <b>high-level</b> language. It also gives low-level control (addresses, bits), so many Indian textbooks call it a "<b>middle-level</b>" language. Balagurusamy (Ch 2) says C "combines the features of a high-level language with the elements of an assembler".</p></div>
+
+<h3 id="m1-translators"><span class="num">1.0.4</span>Translators: Compiler, Interpreter and Assembler</h3>
+<div class="box idea"><div class="bt">💡 Simple understanding</div>
+<p>The CPU understands only machine language. A <b>translator</b> is like a language interpreter at a meeting: it converts your program into a form the CPU understands. A <b>compiler</b> translates the <i>whole book first</i>, then you read it. An <b>interpreter</b> translates <i>one sentence at a time while speaking</i>.</p></div>
+<table class="cmp">
+<thead><tr><th>Basis</th><th>Compiler</th><th>Interpreter</th></tr></thead>
+<tbody>
+<tr><td>Translation unit</td><td>The whole program at once</td><td>One statement at a time</td></tr>
+<tr><td>Output</td><td>A separate object/executable file</td><td>No executable file is saved</td></tr>
+<tr><td>Error reporting</td><td>All errors listed after compilation</td><td>Stops at the first error it meets</td></tr>
+<tr><td>Execution speed</td><td>Fast (already translated)</td><td>Slower (translates while running)</td></tr>
+<tr><td>Examples</td><td><b>C</b>, C++</td><td>Python, JavaScript (classically)</td></tr>
+</tbody></table>
+<p class="small">An <b>assembler</b> translates assembly language into machine language. Modern systems often mix the two approaches. For example, Java is compiled to bytecode and the bytecode is then interpreted or JIT-compiled. For C, the classic model is <b>compiled</b>.</p>
+
+<h3 id="m1-logic"><span class="num">1.0.5</span>Basics of Logic Building</h3>
+<p>Every program, however big, does three things: it takes <b>input</b>, <b>processes</b> it and gives <b>output</b> (the <b>IPO model</b>).</p>
+<figure><script>
+D.chain({ maxW: 560, w: 150, h: 58, gap: 46, steps:[
+  {text:"INPUT", sub:"radius r = 2", c:"teal"},
+  {text:"PROCESS", sub:"area = 3.14 × r × r", c:"blue"},
+  {text:"OUTPUT", sub:"print 12.56", c:"green"}]});
+</script><figcaption><b>Figure 1.4</b> The IPO model for "area of a circle".</figcaption></figure>
+<div class="box key"><div class="bt">⭐ Logic-building habits</div>
+<ul>
+  <li>Write down the <b>inputs</b>, the <b>required output</b> and the <b>formula or rule</b> that connects them.</li>
+  <li>Solve one small case <b>by hand</b> first. Your hand steps become the algorithm.</li>
+  <li>All logic is built from three constructs: <b>sequence</b> (do this, then that), <b>selection</b> (if/else) and <b>iteration</b> (repeat). The textbook calls these <i>imperative, conditional and iterative</i> statements.</li>
+  <li>Check your logic with a <b>dry run</b>: trace the steps with sample values in a table.</li>
+</ul></div>
+</section>
+
+<!-- ================================================================ 1.1 PROBLEM SOLVING -->
+<section class="topic">
+<span class="part-tag">Syllabus 1.1</span>
+<h2 id="m1-ps"><span class="num">1.1</span>Introduction to Problem Solving and Computational Thinking</h2>
+<p class="syl-line"><b>Syllabus:</b> Problem Solving Concepts, Computational Thinking Basics, Algorithms, Flowcharts, Pseudocode · <b>Textbook:</b> Ch 1 "Art of Programming through Algorithms and Flowcharts", pp. 36–50</p>
+
+<h3 id="m1-psc"><span class="num">1.1.1</span>Problem Solving Concepts</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p><b>Problem solving</b> is the systematic process of understanding a problem, designing a step-by-step solution, implementing it and verifying that it produces the correct result.</p></div>
+<figure><script>
+D.chain({ maxW: 650, w: 96, h: 62, gap: 17, size: 11, steps:[
+  {text:"1 Understand", sub:"what is asked?", c:"teal"},
+  {text:"2 Analyse", sub:"inputs, outputs", c:"teal"},
+  {text:"3 Design", sub:"algorithm,\u00a0flowchart", c:"blue"},
+  {text:"4 Code", sub:"write in C", c:"purple"},
+  {text:"5 Test", sub:"run, debug", c:"amber"},
+  {text:"6 Document", sub:"comments, notes", c:"green"}]});
+</script><figcaption><b>Figure 1.5</b> The problem-solving cycle. If testing fails, go back to step 3.</figcaption></figure>
+<table class="compact">
+<thead><tr><th>Step</th><th>Question to ask</th><th>Example: "Is a year a leap year?"</th></tr></thead>
+<tbody>
+<tr><td>Understand</td><td>What exactly is asked?</td><td>Decide leap / not leap.</td></tr>
+<tr><td>Analyse</td><td>Inputs? Output? Rules?</td><td>Input: year. Rule: divisible by 400, <i>or</i> by 4 but not by 100.</td></tr>
+<tr><td>Design</td><td>What are the steps?</td><td>Algorithm or flowchart with decisions.</td></tr>
+<tr><td>Code</td><td>How do I say it in C?</td><td><code>if (y%400==0 || (y%4==0 &amp;&amp; y%100!=0))</code></td></tr>
+<tr><td>Test</td><td>Does it work for tricky inputs?</td><td>2000 → leap, 1900 → not leap, 2024 → leap.</td></tr>
+</tbody></table>
+
+<h3 id="m1-ct"><span class="num">1.1.2</span>Computational Thinking Basics</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p><b>Computational thinking</b> is a way of solving problems so that the solution can be carried out by a computer (or a person) step by step. It has four pillars: <b>decomposition, pattern recognition, abstraction</b> and <b>algorithm design</b>.</p></div>
+<figure><script>
+D.tree({ maxW: 640, size: 11.5, gapX: 10,
+ root: {text:"Computational Thinking", kids:[
+   {text:"Decomposition\nbreak into parts", c:"sblue"},
+   {text:"Pattern recognition\nspot similarities", c:"steal"},
+   {text:"Abstraction\nkeep only essentials", c:"spurple"},
+   {text:"Algorithm design\nordered steps", c:"samber"}]}});
+</script><figcaption><b>Figure 1.6</b> The four pillars of computational thinking.</figcaption></figure>
+<table class="compact">
+<thead><tr><th>Pillar</th><th>Meaning</th><th>Applied to a "student result system"</th></tr></thead>
+<tbody>
+<tr><td>Decomposition</td><td>Split a big problem into smaller ones.</td><td>Read marks → compute total → compute percentage → assign grade → print.</td></tr>
+<tr><td>Pattern recognition</td><td>Notice repeated structure.</td><td>Every student is processed the same way, so use a <b>loop</b>.</td></tr>
+<tr><td>Abstraction</td><td>Ignore details that do not affect the answer.</td><td>A student's name, roll number and marks matter. Their hair colour does not.</td></tr>
+<tr><td>Algorithm design</td><td>Write precise, ordered steps.</td><td>The final step-by-step procedure, then the C program.</td></tr>
+</tbody></table>
+<div class="box std"><div class="bt">📏 Source note</div><p>Computational thinking is in the syllabus but not in the prescribed textbook. This section follows the widely used four-pillar model. The textbook's closest material is the "Art of Programming" section (Ch 1, p. 36).</p></div>
+
+<h3 id="m1-algo"><span class="num">1.1.3</span>Algorithms</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook, Ch 1 p. 37)</div>
+<p>An <b>algorithm</b> is a <b>finite set of unambiguous instructions</b> which, when executed, performs a task <b>correctly</b>.</p></div>
+<div class="cols">
+<div>
+<div class="lbl">⚙️ Characteristics of a good algorithm</div>
+<table class="compact small">
+<thead><tr><th>Property</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Input</td><td>Zero or more well-defined inputs</td></tr>
+<tr><td>Output</td><td>At least one result</td></tr>
+<tr><td>Definiteness</td><td>Each step is clear and unambiguous</td></tr>
+<tr><td>Finiteness</td><td>It stops after a finite number of steps</td></tr>
+<tr><td>Effectiveness</td><td>Each step is simple enough to be done exactly</td></tr>
+</tbody></table>
+<p class="small">The textbook stresses three of these: <b>finite</b>, <b>unambiguous</b> and <b>correct</b>.</p>
+</div>
+<div>
+<div class="lbl">📝 Example: sum of the first N natural numbers</div>
+<pre class="syn" data-label="Algorithm">Step 1: Start
+Step 2: Read N
+Step 3: Set SUM = 0, I = 1
+Step 4: Repeat while I &lt;= N
+          SUM = SUM + I
+          I = I + 1
+Step 5: Print SUM
+Step 6: Stop</pre>
+</div>
+</div>
+<div class="lbl">🔄 Dry run for N = 4</div>
+<table class="dry">
+<thead><tr><th>Check</th><th>I</th><th>I ≤ N ?</th><th>SUM after the step</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>true</td><td>0 + 1 = 1</td></tr>
+<tr><td>2</td><td>2</td><td>true</td><td>1 + 2 = 3</td></tr>
+<tr><td>3</td><td>3</td><td>true</td><td>3 + 3 = 6</td></tr>
+<tr><td>4</td><td>4</td><td>true</td><td>6 + 4 = 10</td></tr>
+<tr><td>5</td><td>5</td><td class="hl">false → stop</td><td class="hl">print 10</td></tr>
+</tbody></table>
+<div class="box warn"><div class="bt">⚠️ Common mistakes</div>
+<ul>
+  <li>Forgetting to <b>initialise</b> <code>SUM = 0</code>. In C an uninitialised local variable holds an unpredictable value.</li>
+  <li>Forgetting <code>I = I + 1</code>. The loop never ends, so the algorithm is no longer <b>finite</b>.</li>
+  <li>Writing vague steps such as "add the numbers" without saying how. Every step must be <b>definite</b>.</li>
+</ul></div>
+
+<h3 id="m1-flowchart"><span class="num">1.1.4</span>Flowcharts</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p>A <b>flowchart</b> is a <b>graphical representation of an algorithm</b>. It uses standard symbols connected by arrows (flow lines) to show the order in which steps are carried out.</p></div>
+<figure><script>
+D.flow({ maxW: 640, size: 11.5,
+ nodes: [
+  {id:"t", t:"term", x:60, y:30, w:96, text:"Start / Stop"},
+  {id:"i", t:"io", x:185, y:30, w:120, text:"Input / Output"},
+  {id:"p", t:"proc", x:318, y:30, w:110, text:"Process"},
+  {id:"d", t:"dec", x:440, y:30, w:104, h:56, text:"Decision"},
+  {id:"c", t:"conn", x:530, y:30, w:26},
+  {id:"f", t:"pre", x:607, y:30, w:110, text:"Function"},
+  {id:"t2", t:"note", x:60, y:84, w:104, h:34, text:"Oval\nbegin / end", size:10, fill:"#F8FAFC", stroke:"#F8FAFC"},
+  {id:"i2", t:"note", x:185, y:84, w:120, h:34, text:"Parallelogram\nread / print", size:10, fill:"#F8FAFC", stroke:"#F8FAFC"},
+  {id:"p2", t:"note", x:318, y:84, w:110, h:34, text:"Rectangle\ncalculation", size:10, fill:"#F8FAFC", stroke:"#F8FAFC"},
+  {id:"d2", t:"note", x:440, y:84, w:104, h:34, text:"Diamond\nyes / no test", size:10, fill:"#F8FAFC", stroke:"#F8FAFC"},
+  {id:"c2", t:"note", x:530, y:84, w:84, h:34, text:"Circle\nconnector", size:10, fill:"#F8FAFC", stroke:"#F8FAFC"},
+  {id:"f2", t:"note", x:607, y:84, w:110, h:34, text:"Predefined\nprocess", size:10, fill:"#F8FAFC", stroke:"#F8FAFC"}
+ ], edges: []});
+</script><figcaption><b>Figure 1.7</b> Standard flowchart symbols. <b>Arrows</b> (flow lines) show the direction of execution.</figcaption></figure>
+<div class="cols">
+<figure style="margin:0"><script>
+D.flow({ maxW: 300, size: 11.5,
+ nodes: [
+  {id:"s", t:"term", x:150, y:20, text:"Start"},
+  {id:"r", t:"io", x:150, y:80, text:"Read a, b"},
+  {id:"d", t:"dec", x:150, y:155, text:"a > b ?"},
+  {id:"pa", t:"io", x:60, y:240, w:110, text:"Print a"},
+  {id:"pb", t:"io", x:240, y:240, w:110, text:"Print b"},
+  {id:"e", t:"term", x:150, y:315, text:"Stop"}
+ ],
+ edges: [
+  {f:"s",t:"r"},{f:"r",t:"d"},
+  {f:"d",t:"pa",fs:"l",ts:"t",label:"True"},
+  {f:"d",t:"pb",fs:"r",ts:"t",label:"False"},
+  {f:"pa",t:"e",fs:"b",ts:"t",via:[[60,282],[150,282]]},
+  {f:"pb",t:"e",fs:"b",ts:"t",via:[[240,282],[150,282]]}
+ ]});
+</script><figcaption><b>Figure 1.8</b> Selection: the larger of two numbers.</figcaption></figure>
+<figure style="margin:0"><script>
+D.flow({ maxW: 300, size: 11.5,
+ nodes: [
+  {id:"s", t:"term", x:130, y:20, text:"Start"},
+  {id:"r", t:"io", x:130, y:72, text:"Read N"},
+  {id:"i", t:"proc", x:130, y:126, text:"SUM = 0, I = 1"},
+  {id:"d", t:"dec", x:130, y:196, text:"I <= N ?"},
+  {id:"b", t:"proc", x:130, y:270, text:"SUM = SUM + I\nI = I + 1", h:46},
+  {id:"p", t:"io", x:268, y:270, w:110, text:"Print SUM"},
+  {id:"e", t:"term", x:268, y:330, w:100, text:"Stop"}
+ ],
+ edges: [
+  {f:"s",t:"r"},{f:"r",t:"i"},{f:"i",t:"d"},
+  {f:"d",t:"b",label:"True"},
+  {f:"b",t:"d",fs:"l",ts:"l",via:[[30,270],[30,196]]},
+  {f:"d",t:"p",fs:"r",ts:"t",label:"False"},
+  {f:"p",t:"e"}
+ ]});
+</script><figcaption><b>Figure 1.9</b> Iteration: sum of the first N numbers.</figcaption></figure>
+</div>
+<div class="box key"><div class="bt">⭐ Flowchart rules</div>
+<ul>
+  <li>Exactly <b>one Start</b> and at least one <b>Stop</b>.</li>
+  <li>A decision box has <b>one entry</b> and <b>two labelled exits</b> (True/False or Yes/No).</li>
+  <li>Flow lines run top to bottom and left to right. Use connectors instead of crossing lines.</li>
+  <li>A loop in a flowchart is simply an arrow that goes <b>back up</b> to a decision.</li>
+</ul></div>
+
+<h3 id="m1-pseudo"><span class="num">1.1.5</span>Pseudocode</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p><b>Pseudocode</b> is an informal, English-like description of an algorithm that looks like program code but follows no strict syntax. The textbook calls it "an <b>intermediate code</b> between an algorithm and program code" (Ch 1, p. 42).</p></div>
+<div class="cols">
+<pre class="syn" data-label="Pseudocode">BEGIN
+  READ N
+  SET sum ← 0
+  FOR i ← 1 TO N
+      sum ← sum + i
+  END FOR
+  PRINT sum
+END</pre>
+<pre class="c" data-label="Same logic in C (fragment)">scanf("%d", &amp;n);
+sum = 0;
+for (i = 1; i &lt;= n; i++)
+    sum = sum + i;
+printf("%d", sum);</pre>
+</div>
+<p>It is called <i>pseudo</i> ("false") code because no compiler can run it, yet it is close enough to real code that translating it is easy.</p>
+<table class="cmp">
+<thead><tr><th>Basis</th><th>Algorithm</th><th>Flowchart</th><th>Pseudocode</th></tr></thead>
+<tbody>
+<tr><td>Form</td><td>Numbered English steps</td><td>Diagram with symbols</td><td>Code-like English</td></tr>
+<tr><td>Best for</td><td>Explaining the logic</td><td>Seeing the flow and branches</td><td>Converting to a program</td></tr>
+<tr><td>Drawback</td><td>Can be wordy</td><td>Hard to draw and edit for big programs</td><td>No standard notation</td></tr>
+<tr><td>Language-independent?</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody></table>
+<div class="box think"><div class="bt">🧠 Check your understanding</div>
+<p>A recipe says "add salt to taste" and "stir until done". Which two properties of an algorithm does it break? <span class="muted">(Answer in the answer section, Q1.)</span></p></div>
+</section>
+
+<!-- ================================================================ 1.2 FUNDAMENTALS OF C -->
+<section class="topic">
+<span class="part-tag">Syllabus 1.2</span>
+<h2 id="m1-cfund"><span class="num">1.2</span>Fundamentals of C Programming</h2>
+<p class="syl-line"><b>Syllabus:</b> Overview and Features of C, Structure of a C Program, Compilation and Execution Process, Tokens, Keywords, Identifiers, Variables, Constants, Data Types, Operators, Input-Output Functions · <b>Textbook:</b> Ch 2 (pp. 55–83), Ch 3 (pp. 94–129), Ch 4 (pp. 143–172), Ch 5 (pp. 194–214)</p>
+
+<h3 id="m1-overview-c"><span class="num">1.2.1</span>Overview and Features of C</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p><b>C</b> is a general-purpose, <b>structured (procedural)</b> programming language developed by <b>Dennis Ritchie</b> at <b>AT&amp;T Bell Laboratories in 1972</b>, originally to write the <b>UNIX</b> operating system.</p></div>
+<figure><script>
+D.chain({ maxW: 650, w: 78, h: 52, gap: 16, size: 11, steps:[
+ {text:"ALGOL", sub:"1960", c:"grey"},
+ {text:"BCPL", sub:"1967 · Richards", c:"grey"},
+ {text:"B", sub:"1970 · Thompson", c:"grey"},
+ {text:"C", sub:"1972 · Ritchie", c:"sblue"},
+ {text:"K&R C", sub:"1978 · book", c:"blue"},
+ {text:"ANSI C", sub:"C89 / C90", c:"teal"},
+ {text:"C99 → C11", sub:"1999 · 2011", c:"teal"},
+ {text:"C17 · C23", sub:"2018 · 2024", c:"teal"}]});
+</script><figcaption><b>Figure 1.10</b> How C evolved (textbook Ch 2, "History of C", p. 55). These notes use <b>portable ISO C</b> that works under C99, C11 and C17.</figcaption></figure>
+<div class="cols">
+<div>
+<div class="lbl">⭐ Features (why C is still used)</div>
+<ul>
+ <li><b>Structured</b>: a program is a set of functions, each doing one job.</li>
+ <li><b>Fast and efficient</b>: compiles to machine code and has a small runtime.</li>
+ <li><b>Portable</b>: the same source compiles on many machines.</li>
+ <li><b>Small core, rich library</b>: few keywords, many standard functions (<code>&lt;stdio.h&gt;</code>, <code>&lt;math.h&gt;</code>, …).</li>
+ <li><b>Low-level access</b>: pointers, addresses and bit operators.</li>
+ <li><b>Extensible</b>: you can add your own functions to the library.</li>
+</ul></div>
+<div>
+<div class="lbl">🎯 Where C is used today</div>
+<ul>
+ <li>Operating systems (Linux and Windows kernels)</li>
+ <li>Embedded systems: washing machines, cars, IoT</li>
+ <li>Compilers, databases, network devices</li>
+ <li>Inside Python and many AI libraries: CPython and NumPy's core are written in C</li>
+</ul>
+<div class="box key" style="margin-top:4pt"><div class="bt">🎓 Exam tip</div><p>"Features of C" is a frequent 5-mark question. Give 5–6 features with a one-line reason each.</p></div>
+</div></div>
+
+<h3 id="m1-structure"><span class="num">1.2.2</span>Structure of a C Program</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p>A C program is a collection of <b>functions</b>. It is organised into up to <b>six sections</b>, and only the <code>main()</code> section is compulsory. Execution always begins at <code>main()</code>.</p></div>
+<div class="cols w40">
+<figure style="margin:0"><script>
+D.flow({ maxW: 250, size: 11,
+ nodes: [
+  {id:"1", t:"proc", x:110, y:20, w:220, h:30, text:"Documentation section", c:"grey"},
+  {id:"2", t:"proc", x:110, y:56, w:220, h:30, text:"Link section", c:"purple"},
+  {id:"3", t:"proc", x:110, y:92, w:220, h:30, text:"Definition section", c:"purple"},
+  {id:"4", t:"proc", x:110, y:128, w:220, h:30, text:"Global declaration section", c:"teal"},
+  {id:"5", t:"proc", x:110, y:192, w:220, h:86, text:"main() function section", ty:-28, c:"sblue"},
+  {id:"5a", t:"proc", x:110, y:198, w:180, h:24, text:"Declaration part", c:"blue", size:10.5},
+  {id:"5b", t:"proc", x:110, y:224, w:180, h:24, text:"Executable part", c:"blue", size:10.5},
+  {id:"6", t:"proc", x:110, y:262, w:220, h:44, text:"Subprogram section\nfunction1() … functionN()", c:"amber"}
+ ], edges: []});
+</script><figcaption><b>Figure 1.11</b> Sections of a C program (textbook Fig. 2.9, p. 73).</figcaption></figure>
+<div>
+<table class="compact small">
+<thead><tr><th>Section</th><th>Purpose</th><th>Compulsory?</th></tr></thead>
+<tbody>
+<tr><td>Documentation</td><td>Comments: program name, author, purpose. The compiler ignores them.</td><td>No (but good style)</td></tr>
+<tr><td>Link</td><td><code>#include</code> header files so that library functions such as <code>printf</code> are declared.</td><td>Needed when you use a library</td></tr>
+<tr><td>Definition</td><td><code>#define</code> symbolic constants and macros.</td><td>No</td></tr>
+<tr><td>Global declaration</td><td>Variables and function prototypes visible to all functions.</td><td>No</td></tr>
+<tr><td>main()</td><td>Entry point. Declarations come first, then executable statements.</td><td><b>Yes</b></td></tr>
+<tr><td>Subprogram</td><td>User-defined functions called from <code>main()</code>.</td><td>No</td></tr>
+</tbody></table>
+</div></div>
+<pre class="c" data-label="Complete program">/* Area of a circle — Atharva, Sem 1 */ // 1 Documentation
+#include &lt;stdio.h&gt;          // 2 Link: header file
+#define PI 3.14159          // 3 Definition: symbolic constant
+
+int count = 0;              // 4 Global declaration
+float area(float r);        //   function prototype
+
+int main(void)              // 5 main() section
+{
+    float r = 2.0f, a;      //   declaration part
+    a = area(r);            //   executable part
+    printf("Area = %.2f\n", a);
+    return 0;               //   0 = success, sent to the OS
+}
+
+float area(float r)         // 6 Subprogram section
+{
+    return PI * r * r;
+}</pre>
+<div class="out">Area = 12.57</div>
+<div class="box std"><div class="bt">📏 Standard C note: <code>int main</code>, not <code>void main</code></div>
+<p>A hosted C program's entry point is <code>int main(void)</code> or <code>int main(int argc, char *argv[])</code>. The <code>return 0;</code> tells the operating system the program succeeded. <code>void main()</code> appears in some older books and in Turbo C, but it is <b>not standard</b>. Avoid it in exams and labs.</p></div>
+<div class="box warn"><div class="bt">⚠️ Common mistakes</div>
+<ul>
+<li>Missing <code>#include &lt;stdio.h&gt;</code>. Modern compilers then warn or fail on <code>printf</code>.</li>
+<li>Putting a semicolon after a preprocessor line, as in <code>#define PI 3.14;</code>. The <code>;</code> becomes part of every <code>PI</code>.</li>
+<li>Missing <code>;</code> at the end of a statement, or an unmatched <code>{ }</code>.</li>
+</ul></div>
+
+<h3 id="m1-compile"><span class="num">1.2.3</span>Compilation and Execution Process</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p><b>Compilation</b> is the translation of C source code into machine code. Executing a C program takes four broad steps (textbook Ch 2, p. 76): <b>create</b> the program, <b>compile</b> it, <b>link</b> it with library functions, and <b>execute</b> it.</p></div>
+<figure><script>
+D.flow({ maxW: 650, size: 11.5,
+ nodes: [
+  {id:"ed", t:"box", x:60, y:40, w:100, h:50, text:"Editor\nyou type", c:"grey"},
+  {id:"pp", t:"box", x:190, y:40, w:110, h:50, text:"Preprocessor\n#include, #define", c:"purple"},
+  {id:"cc", t:"box", x:330, y:40, w:110, h:50, text:"Compiler\nC → assembly", c:"sblue"},
+  {id:"as", t:"box", x:470, y:40, w:110, h:50, text:"Assembler\n→ machine code", c:"blue"},
+  {id:"ln", t:"box", x:470, y:150, w:110, h:50, text:"Linker\n+ library code", c:"teal"},
+  {id:"lib", t:"note", x:610, y:150, w:96, h:46, text:"libraries\n(printf, sqrt…)", size:10},
+  {id:"ld", t:"box", x:330, y:150, w:110, h:50, text:"Loader\ndisk → RAM", c:"amber"},
+  {id:"run", t:"box", x:190, y:150, w:110, h:50, text:"CPU executes\noutput", c:"sgreen"}
+ ],
+ edges: [
+  {f:"ed",t:"pp",label:"hello.c",lc:"#7C3AED",lpos:[15,-14]},
+  {f:"pp",t:"cc",label:"hello.i",lc:"#7C3AED",lpos:[15,-14]},
+  {f:"cc",t:"as",label:"hello.s",lc:"#7C3AED",lpos:[15,-14]},
+  {f:"as",t:"ln",label:"hello.o / .obj",lc:"#7C3AED"},
+  {f:"lib",t:"ln"},
+  {f:"ln",t:"ld",label:"hello.exe",lc:"#7C3AED",lpos:[-15,-14]},
+  {f:"ld",t:"run"}
+ ]});
+</script><figcaption><b>Figure 1.12</b> From source file to running program. The file names (purple) are what <code>gcc</code> produces at each stage.</figcaption></figure>
+<table class="compact">
+<thead><tr><th>Stage</th><th>What happens</th><th>GCC command to see it</th></tr></thead>
+<tbody>
+<tr><td>1 Preprocessing</td><td>Removes comments, pastes header files in place of <code>#include</code>, replaces <code>#define</code> names.</td><td><code>gcc -E hello.c</code></td></tr>
+<tr><td>2 Compilation</td><td>Checks <b>syntax</b> and translates C into assembly language.</td><td><code>gcc -S hello.c</code></td></tr>
+<tr><td>3 Assembly</td><td>Converts assembly into machine-code <b>object file</b>.</td><td><code>gcc -c hello.c</code></td></tr>
+<tr><td>4 Linking</td><td>Joins object file(s) with library code to make one <b>executable</b>.</td><td><code>gcc hello.c -o hello</code></td></tr>
+<tr><td>5 Loading &amp; execution</td><td>The OS loader copies the executable into RAM; the CPU runs it from <code>main()</code>.</td><td><code>./hello</code> or <code>hello.exe</code></td></tr>
+</tbody></table>
+<div class="lbl red">⚠️ Types of errors, and the stage that catches each one</div>
+<table class="cmp compact">
+<thead><tr><th>Error</th><th>Caught by</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Syntax (compile-time)</td><td>Compiler</td><td>Missing <code>;</code>, misspelled keyword <code>itn x;</code></td></tr>
+<tr><td>Linker error</td><td>Linker</td><td>A function is declared (prototype) and called but never defined: <code>undefined reference to 'area'</code></td></tr>
+<tr><td>Run-time error</td><td>Program crashes while running</td><td>Integer division by zero, invalid memory access</td></tr>
+<tr><td>Logical error</td><td>Only <b>you</b>, by testing</td><td>Using <code>+</code> instead of <code>*</code>. The program runs but gives a wrong answer.</td></tr>
+</tbody></table>
+<div class="box think"><div class="bt">🧠 Check your understanding</div><p>You write the prototype <code>float area(float r);</code> and call <code>area(2)</code>, but forget to write the function body. Which stage reports the problem, and why not the stage before it? <span class="muted">(Answer: Q2.)</span></p></div>
+
+<h3 id="m1-tokens"><span class="num">1.2.4</span>Character Set and Tokens</h3>
+<p><b>Character set:</b> letters <code>A–Z a–z</code>, digits <code>0–9</code>, special characters (<code>+ - * / = ; { } ( ) &amp; # …</code>) and white space (blank, tab, newline).</p>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p>A <b>token</b> is the <b>smallest individual unit</b> of a C program that the compiler recognises, much like words and punctuation in a sentence. C has <b>six</b> types of tokens (textbook Ch 3, p. 97).</p></div>
+<figure><script>
+D.tree({ maxW: 640, size: 11.5, gapX: 9,
+ root: {text:"C Tokens", kids:[
+  {text:"Keywords", stack:true, kids:[{text:"int  if"},{text:"while  return"}]},
+  {text:"Identifiers", stack:true, kids:[{text:"sum  main"},{text:"total_marks"}]},
+  {text:"Constants", stack:true, kids:[{text:"10  -3.5"},{text:"'A'"}]},
+  {text:"Strings", stack:true, kids:[{text:"\"Hello\""},{text:"\"ABC\""}]},
+  {text:"Special\nsymbols", stack:true, kids:[{text:"{ } [ ] ( )"},{text:";  ,  #"}]},
+  {text:"Operators", stack:true, kids:[{text:"+  -  *  /"},{text:"==  &&  ++"}]}
+ ]}});
+</script><figcaption><b>Figure 1.13</b> The six types of C tokens, with examples.</figcaption></figure>
+<div class="lbl">📝 Counting tokens</div>
+<p><code>int sum = a + 10;</code> has <b>7 tokens</b>: <code>int</code> (keyword), <code>sum</code> (identifier), <code>=</code> (operator), <code>a</code> (identifier), <code>+</code> (operator), <code>10</code> (constant), <code>;</code> (special symbol). Spaces are not tokens; they only separate tokens.</p>
+
+<h3 id="m1-keywords"><span class="num">1.2.5</span>Keywords</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p><b>Keywords</b> are <b>reserved words</b> with a fixed, predefined meaning in C. They are written in <b>lowercase</b> and <b>cannot be used as identifiers</b>.</p></div>
+<table class="compact" style="font-family:var(--mono);font-size:9.4pt">
+<thead><tr><th colspan="8" style="font-family:var(--head)">The 32 keywords of ANSI C (C89/C90)</th></tr></thead>
+<tbody>
+<tr><td>auto</td><td>break</td><td>case</td><td>char</td><td>const</td><td>continue</td><td>default</td><td>do</td></tr>
+<tr><td>double</td><td>else</td><td>enum</td><td>extern</td><td>float</td><td>for</td><td>goto</td><td>if</td></tr>
+<tr><td>int</td><td>long</td><td>register</td><td>return</td><td>short</td><td>signed</td><td>sizeof</td><td>static</td></tr>
+<tr><td>struct</td><td>switch</td><td>typedef</td><td>union</td><td>unsigned</td><td>void</td><td>volatile</td><td>while</td></tr>
+</tbody></table>
+<div class="box std"><div class="bt">📏 Version note</div><p>"C has 32 keywords" is true for <b>C89/C90</b>, which is the version your textbook calls ANSI C. C99 added 5 (<code>inline</code>, <code>restrict</code>, <code>_Bool</code>, <code>_Complex</code>, <code>_Imaginary</code>) and C11 added 7 more (such as <code>_Static_assert</code>), giving <b>44</b> in C11/C17. In exams, write "32 keywords in ANSI C (C89)".</p></div>
+
+<h3 id="m1-identifiers"><span class="num">1.2.6</span>Identifiers</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p><b>Identifiers</b> are <b>user-defined names</b> given to variables, functions, arrays and other program elements.</p></div>
+<div class="cols">
+<div>
+<div class="lbl">💻 Rules (textbook Ch 3, p. 98)</div>
+<ol>
+<li>Use only letters, digits and underscore <code>_</code>.</li>
+<li>The first character must be a <b>letter or underscore</b>, never a digit.</li>
+<li>It must <b>not be a keyword</b>.</li>
+<li><b>No spaces</b> or special symbols (<code>@ # $ - .</code>).</li>
+<li>Case-sensitive: <code>sum</code>, <code>Sum</code> and <code>SUM</code> are three different names.</li>
+<li>ANSI C guarantees that 31 characters are significant (C99: at least 63).</li>
+</ol></div>
+<div>
+<table class="compact small">
+<thead><tr><th>Name</th><th>Valid?</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td><code>total_marks</code></td><td class="st-ok">✅ yes</td><td>letters + underscore</td></tr>
+<tr><td><code>_count</code></td><td class="st-ok">✅ yes</td><td>may start with _</td></tr>
+<tr><td><code>marks2</code></td><td class="st-ok">✅ yes</td><td>digit not first</td></tr>
+<tr><td><code>2marks</code></td><td class="st-miss">❌ no</td><td>starts with a digit</td></tr>
+<tr><td><code>total marks</code></td><td class="st-miss">❌ no</td><td>contains a space</td></tr>
+<tr><td><code>float</code></td><td class="st-miss">❌ no</td><td>keyword</td></tr>
+<tr><td><code>roll-no</code></td><td class="st-miss">❌ no</td><td><code>-</code> is an operator</td></tr>
+</tbody></table>
+<p class="small">💡 Good style: meaningful names (<code>marks</code>, not <code>m</code>). Avoid names that start with <code>_</code> followed by a capital letter, because these are reserved for the compiler.</p>
+</div></div>
+<table class="cmp compact">
+<thead><tr><th>Keyword vs identifier</th><th>Keyword</th><th>Identifier</th></tr></thead>
+<tbody>
+<tr><td>Defined by</td><td>The C language</td><td>The programmer</td></tr>
+<tr><td>Meaning</td><td>Fixed and predefined</td><td>Whatever the programmer names</td></tr>
+<tr><td>Case</td><td>Always lowercase</td><td>Any mix (case-sensitive)</td></tr>
+<tr><td>Example</td><td><code>int</code>, <code>while</code></td><td><code>age</code>, <code>findMax</code></td></tr>
+</tbody></table>
+
+<h3 id="m1-variables"><span class="num">1.2.7</span>Variables</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p>A <b>variable</b> is a <b>named location in memory</b> that stores a value of a particular <b>data type</b>. The value can change while the program runs.</p></div>
+<div class="box idea"><div class="bt">💡 Simple understanding</div><p>Think of a labelled box in a cupboard. The <b>label</b> is the variable name, the <b>size of the box</b> is set by its data type, the <b>content</b> is the value, and the <b>shelf number</b> is its address.</p></div>
+<div class="cols w60">
+<div>
+<pre class="c" data-label="Fragment">int age;           /* declare        */
+age = 18;          /* assign         */
+float cgpa = 8.5f; /* declare + init */
+char grade = 'A';  /* stores 65      */
+int x, y = 5;      /* only y is set! */</pre>
+<div class="lbl">⚙️ What happens internally</div>
+<ol>
+<li>The compiler reserves <code>sizeof(type)</code> bytes for each variable.</li>
+<li>It remembers the name → address mapping. Machine code uses only addresses.</li>
+<li>An assignment writes a bit pattern into those bytes.</li>
+<li>An uninitialised <b>local</b> variable holds an <b>indeterminate</b> value ("garbage").</li>
+</ol>
+</div>
+<figure style="margin:0"><script>
+D.mem({ maxW: 260, cw: 54, ch: 34,
+ items: [
+  {id:"age", x:70, y:20, name:"age", cells:[{v:"18", a:"0x1000"}], cw:110},
+  {id:"cg", x:70, y:88, name:"cgpa", cells:[{v:"8.5", a:"0x1004"}], cw:110, c:"teal"},
+  {id:"gr", x:70, y:156, name:"grade", cells:[{v:"'A' (65)", a:"0x1008"}], cw:110, c:"purple"},
+  {id:"x", x:70, y:224, name:"x", cells:[{v:"? ? ?", a:"0x100C"}], cw:110, c:"red"}
+ ],
+ notes:[{x:190, y:37, text:"4 bytes*", anchor:"start", size:10},{x:190, y:105, text:"4 bytes", anchor:"start", size:10},{x:190, y:173, text:"1 byte", anchor:"start", size:10},{x:190, y:241, text:"garbage", anchor:"start", size:10, fill:"#B91C1C"}]});
+</script><figcaption><b>Figure 1.14</b> Variables in memory. Addresses are <b>illustrative</b>. *Size is typical, not guaranteed.</figcaption></figure>
+</div>
+<table class="cmp compact">
+<thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Declaration</td><td>Announces the name and type to the compiler</td><td><code>int age;</code></td></tr>
+<tr><td>Definition</td><td>A declaration that also <b>allocates memory</b>. For ordinary local variables, the declaration is a definition.</td><td><code>int age;</code> inside <code>main</code></td></tr>
+<tr><td>Initialisation</td><td>Giving a value <b>at the moment of creation</b></td><td><code>int age = 18;</code></td></tr>
+<tr><td>Assignment</td><td>Storing a value <b>later</b>, replacing the old one</td><td><code>age = 19;</code></td></tr>
+</tbody></table>
+
+<h3 id="m1-constants"><span class="num">1.2.8</span>Constants</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p><b>Constants</b> (literals) are <b>fixed values</b> that do not change during the execution of a program.</p></div>
+<figure><script>
+D.tree({ maxW: 600, size: 11.5,
+ root: {text:"Constants", kids:[
+  {text:"Numeric", kids:[
+    {text:"Integer", stack:true, c:"blue", kids:[{text:"decimal  25"},{text:"octal  031"},{text:"hex  0x19"}]},
+    {text:"Real (floating)", stack:true, c:"blue", kids:[{text:"0.0083   -2.5"},{text:"2.5e3  (= 2500.0)"}]}]},
+  {text:"Character", c:"steal", kids:[
+    {text:"Single character", c:"teal", stack:true, kids:[{text:"'A'   '5'   '\\n'"}]},
+    {text:"String", c:"teal", stack:true, kids:[{text:"\"Hello\"   \"A\""}]}]}
+ ]}});
+</script><figcaption><b>Figure 1.15</b> Classification of constants (textbook Ch 3, p. 99).</figcaption></figure>
+<div class="cols">
+<div>
+<div class="lbl">📦 <code>'A'</code> vs <code>"A"</code></div>
+<script>D.mem({ maxW: 280, cw: 46, ch: 30,
+ items:[{id:"c", x:60, y:20, name:"'A'", nameMono:true, cells:[{v:"65"}]},
+        {id:"s", x:60, y:80, name:"\"A\"", nameMono:true, c:"teal", cells:[{v:"'A'"},{v:"'\\0'"}]}],
+ notes:[{x:120, y:35, text:"one character value", anchor:"start", size:10},{x:160, y:95, text:"2 bytes: 'A' + '\\0'", anchor:"start", size:10}]});</script>
+<p class="small">A string constant always ends with a hidden <b>null character</b> <code>'\0'</code>.</p>
+</div>
+<div>
+<div class="lbl">📝 Backslash (escape) constants</div>
+<table class="compact small">
+<thead><tr><th>Code</th><th>Meaning</th><th>Code</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>\n</code></td><td>new line</td><td><code>\\</code></td><td>backslash</td></tr>
+<tr><td><code>\t</code></td><td>horizontal tab</td><td><code>\'</code></td><td>single quote</td></tr>
+<tr><td><code>\0</code></td><td>null character</td><td><code>\"</code></td><td>double quote</td></tr>
+<tr><td><code>\a</code></td><td>alert (beep)</td><td><code>\b</code></td><td>backspace</td></tr>
+</tbody></table></div></div>
+<div class="lbl">💻 Two ways to name a constant</div>
+<div class="cols">
+<pre class="c" data-label="Symbolic constant">#define PI 3.14159  /* no =, no ; */</pre>
+<pre class="c" data-label="const qualifier">const float pi = 3.14159f;</pre>
+</div>
+<table class="cmp compact small">
+<thead><tr><th>Basis</th><th><code>#define PI 3.14159</code></th><th><code>const float pi = 3.14159f;</code></th></tr></thead>
+<tbody>
+<tr><td>Handled by</td><td>Preprocessor (text replacement before compiling)</td><td>Compiler (a real, read-only variable)</td></tr>
+<tr><td>Type checked?</td><td>No type</td><td>Yes, it has a type</td></tr>
+<tr><td>Memory</td><td>None of its own</td><td>Usually occupies memory like a variable</td></tr>
+</tbody></table>
+<p class="small">Suffixes: <code>25U</code> unsigned, <code>25L</code> long, <code>2.5f</code> float. Without a suffix, <code>2.5</code> is a <code>double</code> (textbook Ch 3, "Default Values of Constants").</p>
+<table class="cmp compact">
+<thead><tr><th>Constant vs variable</th><th>Constant</th><th>Variable</th></tr></thead>
+<tbody>
+<tr><td>Value</td><td>Fixed for the whole run</td><td>Can change at any time</td></tr>
+<tr><td>Example</td><td><code>100</code>, <code>'A'</code>, <code>PI</code></td><td><code>int count;</code></td></tr>
+<tr><td>Can appear on the left of <code>=</code>?</td><td>No</td><td>Yes</td></tr>
+</tbody></table>
+
+<h3 id="m1-datatypes"><span class="num">1.2.9</span>Data Types</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p>A <b>data type</b> tells the compiler <b>what kind of value</b> a variable holds, <b>how much memory</b> to reserve, <b>how the bits are interpreted</b> and <b>which operations</b> are allowed.</p></div>
+<figure><script>
+D.tree({ maxW: 640, size: 11.5, gapX: 12,
+ root: {text:"Data types in ANSI C", kids:[
+  {text:"Primary (fundamental)", c:"sblue", stack:true, kids:[{text:"int"},{text:"char"},{text:"float"},{text:"double"},{text:"void"}]},
+  {text:"Derived", c:"steal", stack:true, kids:[{text:"arrays", c:"teal"},{text:"functions", c:"teal"},{text:"pointers", c:"teal"},{text:"structures", c:"teal"}]},
+  {text:"User-defined", c:"spurple", stack:true, kids:[{text:"typedef", c:"purple"},{text:"enum", c:"purple"}]}
+ ]}});
+</script><figcaption><b>Figure 1.16</b> Classification of data types as given in the textbook (Ch 3, p. 106). Many other books list <code>struct</code> and <code>union</code> under "user-defined".</figcaption></figure>
+<table class="small">
+<thead><tr><th>Type</th><th>Typical size*</th><th>Typical range / precision</th><th>printf</th><th>scanf</th></tr></thead>
+<tbody>
+<tr><td><code>char</code></td><td>1 byte (always)</td><td>−128 to 127 or 0 to 255**</td><td><code>%c</code></td><td><code>%c</code></td></tr>
+<tr><td><code>short int</code></td><td>2 bytes</td><td>−32,768 to 32,767</td><td><code>%hd</code></td><td><code>%hd</code></td></tr>
+<tr><td><code>int</code></td><td>4 bytes</td><td>−2,147,483,648 to 2,147,483,647</td><td><code>%d</code></td><td><code>%d</code></td></tr>
+<tr><td><code>unsigned int</code></td><td>4 bytes</td><td>0 to 4,294,967,295</td><td><code>%u</code></td><td><code>%u</code></td></tr>
+<tr><td><code>long int</code></td><td>4 or 8 bytes</td><td>at least ±2,147,483,647</td><td><code>%ld</code></td><td><code>%ld</code></td></tr>
+<tr><td><code>long long</code></td><td>8 bytes</td><td>about ±9.2 × 10<sup>18</sup></td><td><code>%lld</code></td><td><code>%lld</code></td></tr>
+<tr><td><code>float</code></td><td>4 bytes</td><td>about 6–7 significant digits, ±3.4 × 10<sup>38</sup></td><td><code>%f</code></td><td><code>%f</code></td></tr>
+<tr><td><code>double</code></td><td>8 bytes</td><td>about 15–16 significant digits, ±1.7 × 10<sup>308</sup></td><td><code>%f</code> / <code>%lf</code></td><td><code>%lf</code></td></tr>
+<tr><td><code>long double</code></td><td>8–16 bytes</td><td>at least as precise as <code>double</code></td><td><code>%Lf</code></td><td><code>%Lf</code></td></tr>
+<tr><td><code>void</code></td><td>—</td><td>"no value": used for functions that return nothing</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<div class="box std"><div class="bt">📏 What is actually guaranteed (common exam trap)</div>
+<ul>
+<li>*Sizes are <b>implementation-defined</b>. The textbook's Table 3.7 shows a <b>16-bit</b> machine (<code>int</code> = 2 bytes, range −32768 to 32767). GCC on a modern PC uses 4 bytes. Never say "int is always 4 bytes".</li>
+<li>The standard guarantees only minimums: <code>char</code> ≥ 8 bits, <code>short</code> and <code>int</code> ≥ 16 bits, <code>long</code> ≥ 32 bits, <code>long long</code> ≥ 64 bits, with <code>sizeof(char) == 1</code>.</li>
+<li>**Whether a plain <code>char</code> is signed is implementation-defined.</li>
+<li>To see the size on <i>your</i> machine, use <code>printf("%zu", sizeof(int));</code>.</li>
+</ul></div>
+<div class="cols">
+<div>
+<div class="lbl">⚙️ Type modifiers</div>
+<p><code>signed</code>, <code>unsigned</code>, <code>short</code> and <code>long</code> change the range of <code>int</code> (and <code>char</code>/<code>double</code>). <code>unsigned</code> drops negatives and doubles the positive range. On its own, <code>short</code>, <code>long</code> or <code>unsigned</code> means <code>… int</code>.</p>
+</div>
+<div>
+<div class="lbl">📦 Why does <code>unsigned</code> double the range?</div>
+<script>D.mem({ maxW: 290, cw: 20, ch: 26, vsize: 11,
+ items:[{id:"s", x:62, y:20, name:"signed", cells:[{v:"±",c:"amber"},{v:"b"},{v:"b"},{v:"b"},{v:"b"},{v:"b"},{v:"b"},{v:"b"}]},
+        {id:"u", x:62, y:66, name:"unsigned", cells:[{v:"b"},{v:"b"},{v:"b"},{v:"b"},{v:"b"},{v:"b"},{v:"b"},{v:"b"}]}],
+ notes:[{x:230, y:33, text:"−128…127", anchor:"start", size:10.5, mono:true},{x:230, y:79, text:"0…255", anchor:"start", size:10.5, mono:true}]});</script>
+<p class="small">In an 8-bit <code>char</code>, the signed form spends its top bit on the sign.</p>
+</div></div>
+
+<h3 id="m1-operators"><span class="num">1.2.10</span>Operators and Expressions</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p>An <b>operator</b> is a symbol that tells the compiler to perform a mathematical or logical operation on <b>operands</b>. An <b>expression</b> is a valid combination of operands and operators that produces a value, for example <code>a + b * 2</code>.</p></div>
+<figure><script>
+D.tree({ maxW: 600, size: 11.5, dir:"lr", gapL: 30, gapV: 6, alignLeft: true,
+ root: {text:"Operators\nin C", kids:[
+  {text:"1 Arithmetic", kids:[{text:"+   -   *   /   %", c:"grey"}]},
+  {text:"2 Relational", kids:[{text:"<   <=   >   >=   ==   !=", c:"grey"}]},
+  {text:"3 Logical", kids:[{text:"&&   ||   !", c:"grey"}]},
+  {text:"4 Assignment", kids:[{text:"=   +=   -=   *=   /=   %=", c:"grey"}]},
+  {text:"5 Increment / decrement", kids:[{text:"++   --", c:"grey"}]},
+  {text:"6 Conditional (ternary)", kids:[{text:"exp1 ? exp2 : exp3", c:"grey"}]},
+  {text:"7 Bitwise", kids:[{text:"&   |   ^   ~   <<   >>", c:"grey"}]},
+  {text:"8 Special", kids:[{text:",   sizeof   &   *   .   ->", c:"grey"}]}
+ ]}});
+</script><figcaption><b>Figure 1.17</b> Classification of operators (textbook Ch 4, p. 143). By number of operands there are also <b>unary</b> (<code>-x</code>, <code>!x</code>, <code>++x</code>), <b>binary</b> (<code>a+b</code>) and <b>ternary</b> (<code>?:</code>) operators.</figcaption></figure>
+
+<h4>① Arithmetic operators</h4>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment">int a = 7, b = 2;
+a / b     /* 3   (.5 dropped)  */
+a % b     /* 1   remainder     */
+7.0 / 2   /* 3.5 real operand  */
+-7 / 2    /* -3  toward zero   */
+-7 % 2    /* -1  dividend's sign */</pre></div>
+<div class="box key" style="margin-top:4pt"><div class="bt">⭐ Key rules</div>
+<ul>
+<li><code>int / int</code> gives an <code>int</code>. The fraction is <b>discarded</b>, not rounded.</li>
+<li><code>%</code> works only on <b>integers</b>. <code>7.5 % 2</code> is a compile error (use <code>fmod()</code>).</li>
+<li>Dividing an integer by <code>0</code> is <b>undefined behaviour</b>, which often crashes the program.</li>
+</ul></div></div>
+
+<h4>② Relational and ③ Logical operators</h4>
+<p>A relational expression gives <b>1 (true)</b> or <b>0 (false)</b>. In C, <b>any non-zero value counts as true</b>.</p>
+<div class="cols">
+<table class="compact small">
+<thead><tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th><th>!A</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+</tbody></table>
+<div class="box adv" style="margin-top:0"><div class="bt">⚙️ Short-circuit evaluation</div>
+<p><code>&amp;&amp;</code> stops as soon as the left side is <b>false</b>, and <code>||</code> stops as soon as the left side is <b>true</b>. So <code>(b != 0 &amp;&amp; a / b &gt; 2)</code> never divides by zero.</p></div>
+</div>
+
+<h4>④ Assignment and ⑤ Increment / decrement</h4>
+<p><code>a += 5</code> means <code>a = a + 5</code>. The same pattern works for <code>-= *= /= %=</code>.</p>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment">int x = 5, y;
+y = x++;  /* y = 5, x = 6 */
+y = ++x;  /* x = 7, y = 7 */</pre>
+<table class="cmp compact small">
+<thead><tr><th>Basis</th><th>Prefix <code>++x</code></th><th>Postfix <code>x++</code></th></tr></thead>
+<tbody>
+<tr><td>Order</td><td>Increment, <b>then</b> use</td><td>Use, <b>then</b> increment</td></tr>
+<tr><td>Value of the expression</td><td>New value</td><td>Old value</td></tr>
+</tbody></table></div>
+<div class="box warn" style="margin-top:4pt"><div class="bt">⚠️ Undefined behaviour</div>
+<p>Do not modify the same variable twice in one expression: <code>i = i++ + ++i;</code> or <code>printf("%d %d", i, i++);</code>. The C standard gives <b>no defined result</b>, and different compilers print different answers. Such "predict the output" questions have no correct answer.</p></div>
+</div>
+
+<h4>⑥ Conditional, ⑦ Bitwise and ⑧ Special operators</h4>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment">max = (a &gt; b) ? a : b;
+5 &amp; 3       /* 0101 &amp; 0011 → 1 */
+5 | 3       /* 0101 | 0011 → 7 */
+5 ^ 3       /* 0110 → 6 */
+5 &lt;&lt; 1      /* 1010 → 10 (×2) */
+sizeof(int) /* bytes in an int */</pre></div>
+<div>
+<ul>
+<li><b>Conditional</b> <code>exp1 ? exp2 : exp3</code>: if <code>exp1</code> is true, the result is <code>exp2</code>; otherwise it is <code>exp3</code>.</li>
+<li><b>Bitwise</b> operators work on the individual bits of integers. Note that <code>&amp;</code> differs from <code>&amp;&amp;</code>.</li>
+<li><b>Comma</b>: <code>x = (a = 2, a + 3);</code> evaluates left to right, and the value is the last part (<code>5</code>).</li>
+<li><b>sizeof</b> is a compile-time operator, not a function. It gives a size in bytes.</li>
+</ul></div></div>
+
+<h4>Precedence and associativity</h4>
+<p><b>Precedence</b> decides which operator binds first. <b>Associativity</b> decides the direction when operators have equal precedence.</p>
+<table class="compact small">
+<thead><tr><th style="width:8%">Rank</th><th>Operators</th><th style="width:18%">Associativity</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>()</code> <code>[]</code> <code>-&gt;</code> <code>.</code> postfix <code>++ --</code></td><td>left → right</td></tr>
+<tr><td>2</td><td>unary <code>+ -</code> <code>!</code> <code>~</code> prefix <code>++ --</code> <code>*</code> <code>&amp;</code> <code>(type)</code> <code>sizeof</code></td><td>right → left</td></tr>
+<tr><td>3</td><td><code>* / %</code></td><td>left → right</td></tr>
+<tr><td>4</td><td><code>+ -</code></td><td>left → right</td></tr>
+<tr><td>5</td><td><code>&lt;&lt; &gt;&gt;</code></td><td>left → right</td></tr>
+<tr><td>6</td><td><code>&lt; &lt;= &gt; &gt;=</code></td><td>left → right</td></tr>
+<tr><td>7</td><td><code>== !=</code></td><td>left → right</td></tr>
+<tr><td>8 – 10</td><td><code>&amp;</code> then <code>^</code> then <code>|</code></td><td>left → right</td></tr>
+<tr><td>11 – 12</td><td><code>&amp;&amp;</code> then <code>||</code></td><td>left → right</td></tr>
+<tr><td>13</td><td><code>?:</code></td><td>right → left</td></tr>
+<tr><td>14</td><td><code>= += -= *= /= %=</code> …</td><td>right → left</td></tr>
+<tr><td>15</td><td><code>,</code></td><td>left → right</td></tr>
+</tbody></table>
+<div class="lbl">🔄 Dry run: <code>x = a - b / 3 + c * 2 - 1</code> with <code>a = 9, b = 12, c = 3</code> (textbook Ch 4 example)</div>
+<table class="dry">
+<thead><tr><th>Step</th><th>Rule applied</th><th>Expression becomes</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>/</code> and <code>*</code> first, left to right: <code>12 / 3</code></td><td>9 − 4 + 3 * 2 − 1</td></tr>
+<tr><td>2</td><td><code>3 * 2</code></td><td>9 − 4 + 6 − 1</td></tr>
+<tr><td>3</td><td><code>+</code> and <code>−</code>, left to right: <code>9 − 4</code></td><td>5 + 6 − 1</td></tr>
+<tr><td>4</td><td><code>5 + 6</code></td><td>11 − 1</td></tr>
+<tr><td>5</td><td><code>11 − 1</code></td><td class="hl">x = 10</td></tr>
+</tbody></table>
+<div class="box std"><div class="bt">📏 Precedence is not evaluation order</div>
+<p>Precedence only decides <b>grouping</b>: <code>a + b * c</code> means <code>a + (b * c)</code>. It does <b>not</b> fix which operand is computed first. In <code>f() + g()</code>, C may call <code>g()</code> before <code>f()</code>. Only <code>&amp;&amp;</code>, <code>||</code>, <code>?:</code> and the comma operator guarantee left-to-right evaluation.</p></div>
+
+<h4>Type conversion in expressions</h4>
+<div class="cols">
+<div>
+<div class="lbl">⚙️ Implicit (automatic) conversion</div>
+<p>When operand types differ, the "smaller" type is converted to the "bigger" one before the operation (the <i>usual arithmetic conversions</i>). <code>char</code> and <code>short</code> are first promoted to <code>int</code>.</p>
+<script>D.chain({ maxW: 300, dir:"tb", w: 150, h: 26, gap: 12, size: 10.5, steps:[
+ {text:"long double", c:"purple"},{text:"double", c:"purple"},{text:"float", c:"blue"},{text:"long long / long", c:"blue"},{text:"int  (← char, short)", c:"teal"}]});</script>
+<p class="small">The conversion goes <b>up</b> this ladder (higher rank wins). Converting <b>down</b> on assignment can lose data: <code>int i = 3.9;</code> stores 3 (truncation).</p>
+</div>
+<div>
+<div class="lbl">💻 Explicit conversion (type casting)</div>
+<pre class="c syn" data-label="Syntax">(«type-name») «expression»</pre>
+<pre class="c" data-label="Fragment">int s = 7, n = 2;
+float avg1 = s / n;           /* 3.0 */
+float avg2 = (float)s / n;    /* 3.5 */
+float avg3 = (float)(s / n);  /* 3.0 */</pre>
+<p class="small"><code>avg1</code> is 3.0 because <code>s / n</code> is integer division (= 3), and 3 is then converted to <code>3.0</code>. Cast <b>before</b> dividing, as in <code>avg2</code>.</p>
+</div></div>
+<table class="cmp compact">
+<thead><tr><th>Basis</th><th>Implicit conversion</th><th>Explicit conversion (cast)</th></tr></thead>
+<tbody>
+<tr><td>Done by</td><td>Compiler, automatically</td><td>Programmer, using <code>(type)</code></td></tr>
+<tr><td>Also called</td><td>Type promotion / coercion</td><td>Type casting</td></tr>
+<tr><td>Data loss?</td><td>Possible when converting down on assignment</td><td>Possible, but it is your deliberate choice</td></tr>
+</tbody></table>
+
+<h3 id="m1-io"><span class="num">1.2.11</span>Input-Output Functions</h3>
+<div class="box def"><div class="bt">📖 Definition</div>
+<p>C has no input/output statements of its own. All I/O is done through <b>library functions</b> declared in <code>&lt;stdio.h&gt;</code>. <b>Formatted</b> functions convert between text and typed values using format specifiers. <b>Unformatted</b> functions move characters or strings as they are.</p></div>
+<figure><script>
+D.tree({ maxW: 600, size: 11.5,
+ root: {text:"Console I/O functions", kids:[
+  {text:"Formatted", c:"sblue", kids:[
+    {text:"Input", c:"blue", stack:true, kids:[{text:"scanf()"}]},
+    {text:"Output", c:"blue", stack:true, kids:[{text:"printf()"}]}]},
+  {text:"Unformatted", c:"steal", kids:[
+    {text:"Input", c:"teal", stack:true, kids:[{text:"getchar()"},{text:"gets() ⚠"},{text:"getch(), getche()*"}]},
+    {text:"Output", c:"teal", stack:true, kids:[{text:"putchar()"},{text:"puts()"},{text:"putch()*"}]}]}
+ ]}});
+</script><figcaption><b>Figure 1.18</b> Classification of I/O functions. *From <code>&lt;conio.h&gt;</code>, non-standard (see 1.3.2). ⚠ <code>gets()</code> was removed in C11.</figcaption></figure>
+
+<h4><code>printf()</code>: formatted output</h4>
+<pre class="c syn" data-label="Syntax">printf("«control string»", «arg1», «arg2», ...);</pre>
+<p>The control string holds ordinary text, <b>escape sequences</b> (<code>\n</code>) and <b>format specifiers</b> (<code>%d</code>). There must be one argument for each specifier, of the matching type. <code>printf</code> returns the number of characters printed.</p>
+<div>
+<pre class="c" data-label="Fragment">int roll = 7; float cg = 8.456f; char g = 'A';
+printf("Roll %d, CGPA %.2f, Grade %c\n", roll, cg, g);
+printf("[%5d] [%-5d] [%05d]\n", 42, 42, 42);</pre>
+<div class="out">Roll 7, CGPA 8.46, Grade A
+[   42] [42   ] [00042]</div>
+</div>
+
+<h4><code>scanf()</code>: formatted input</h4>
+<pre class="c syn" data-label="Syntax">scanf("«control string»", &amp;«var1», &amp;«var2», ...);</pre>
+<div class="cols">
+<div>
+<div class="lbl">⚙️ How it works</div>
+<ol>
+<li>Your typing goes into an <b>input buffer</b>, and is sent only when you press Enter.</li>
+<li><code>scanf</code> reads from that buffer according to each specifier. <code>%d</code>, <code>%f</code> and <code>%s</code> skip leading white space.</li>
+<li>It stores each converted value <b>at the address you give</b>. That is why you write <code>&amp;x</code>: scanf needs to know <i>where</i> <code>x</code> lives.</li>
+<li>It returns the <b>number of items successfully read</b>.</li>
+</ol></div>
+<div>
+<pre class="c" data-label="Fragment">int age;
+float h;
+char name[20];
+scanf("%d %f", &amp;age, &amp;h);
+scanf("%19s", name); /* no &amp; */</pre>
+<div class="box warn" style="margin:0"><div class="bt">⚠️ The leftover-newline trap</div>
+<p>After <code>scanf("%d", &amp;n);</code> the Enter key's <code>'\n'</code> stays in the buffer. A following <code>scanf("%c", &amp;ch);</code> reads that <code>'\n'</code>. Fix: <code>scanf(" %c", &amp;ch);</code>. The space skips white space.</p></div>
+</div></div>
+
+<h4>Unformatted character and string I/O</h4>
+<table class="small">
+<thead><tr><th>Function</th><th>Header</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>getchar()</code></td><td>stdio.h</td><td>Reads <b>one character</b> (after Enter). It returns an <code>int</code>, so it can also return <code>EOF</code>.</td></tr>
+<tr><td><code>putchar(c)</code></td><td>stdio.h</td><td>Writes one character.</td></tr>
+<tr><td><code>gets(s)</code></td><td>stdio.h</td><td>Read a whole line. <b>Removed in C11</b>: it cannot limit length, so it overflows buffers. Use <code>fgets(s, size, stdin)</code>.</td></tr>
+<tr><td><code>puts(s)</code></td><td>stdio.h</td><td>Writes a string <b>and adds a newline</b> automatically.</td></tr>
+</tbody></table>
+<table class="cmp compact">
+<thead><tr><th>Basis</th><th>Formatted I/O</th><th>Unformatted I/O</th></tr></thead>
+<tbody>
+<tr><td>Data types</td><td>Any (<code>int</code>, <code>float</code>, <code>char</code>, string)</td><td>Only characters / strings</td></tr>
+<tr><td>Format specifiers</td><td>Required (<code>%d</code>, <code>%f</code> …)</td><td>Not used</td></tr>
+<tr><td>Examples</td><td><code>printf</code>, <code>scanf</code></td><td><code>getchar</code>, <code>putchar</code>, <code>gets</code>, <code>puts</code></td></tr>
+</tbody></table>
+<div class="box warn"><div class="bt">⚠️ Common I/O mistakes</div>
+<ul>
+<li>Forgetting <code>&amp;</code> in <code>scanf("%d", x)</code>. This is undefined behaviour and usually crashes.</li>
+<li>A mismatched specifier: <code>printf("%d", 3.5)</code> or <code>scanf("%f", &amp;d)</code> for a <code>double</code> (use <code>%lf</code>).</li>
+<li>Writing <code>printf("%d")</code> with no argument prints garbage.</li>
+</ul></div>
+</section>
+
+<!-- ================================================================ 1.3 SELF-LEARNING -->
+<section class="topic">
+<span class="part-tag sl">Self-learning · not examined in the end-semester exam (syllabus p. 4)</span>
+<h2 id="m1-self"><span class="num">1.3</span>Self-Learning Topics</h2>
+<p class="syl-line"><b>Syllabus:</b> History and evolution of programming languages · Non-formatted I/O: getchar(), putchar(), getch(), getche(), putch(), gets(), puts() · Formatted output: printf() · <b>Textbook:</b> Ch 2 p. 55, Ch 5 pp. 195–214</p>
+
+<h3 id="m1-history"><span class="num">1.3.1</span>History and Evolution of Programming Languages</h3>
+<figure><script>
+D.flow({ maxW: 650, size: 11,
+ nodes: [
+  {id:"g1", t:"box", x:60, y:30, w:110, h:46, text:"1940s\nMachine code", c:"grey"},
+  {id:"g2", t:"box", x:190, y:30, w:110, h:46, text:"1950s\nAssembly", c:"grey"},
+  {id:"g3", t:"box", x:320, y:30, w:110, h:46, text:"1957–60\nFORTRAN, COBOL", c:"blue"},
+  {id:"g4", t:"box", x:450, y:30, w:110, h:46, text:"1960–70\nALGOL, BCPL, B", c:"blue"},
+  {id:"g5", t:"box", x:580, y:30, w:110, h:46, text:"1972\nC", c:"sblue"},
+  {id:"g6", t:"box", x:580, y:110, w:110, h:46, text:"1983–85\nC++", c:"purple"},
+  {id:"g7", t:"box", x:450, y:110, w:110, h:46, text:"1991–95\nPython, Java", c:"purple"},
+  {id:"g8", t:"box", x:320, y:110, w:110, h:46, text:"2000s\nC#, Go", c:"purple"},
+  {id:"g9", t:"box", x:190, y:110, w:110, h:46, text:"2010s\nRust, Swift", c:"teal"},
+  {id:"g10", t:"box", x:60, y:110, w:110, h:46, text:"Today\nAI tools on C/C++", c:"teal"}
+ ],
+ edges: [{f:"g1",t:"g2"},{f:"g2",t:"g3"},{f:"g3",t:"g4"},{f:"g4",t:"g5"},{f:"g5",t:"g6"},{f:"g6",t:"g7"},{f:"g7",t:"g8"},{f:"g8",t:"g9"},{f:"g9",t:"g10"}]});
+</script><figcaption><b>Figure 1.19</b> A short timeline. Each generation hides more hardware detail from the programmer.</figcaption></figure>
+<table class="compact small">
+<thead><tr><th>Generation</th><th>Idea</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>1GL</td><td>Binary machine instructions</td><td><code>10110000</code></td></tr>
+<tr><td>2GL</td><td>Mnemonics + assembler</td><td><code>ADD R1, R2</code></td></tr>
+<tr><td>3GL</td><td>High-level, procedural / structured</td><td>FORTRAN, <b>C</b>, Pascal</td></tr>
+<tr><td>4GL+</td><td>Closer to the problem than the machine</td><td>SQL, MATLAB; also OOP and scripting languages</td></tr>
+</tbody></table>
+<p class="small">C's descendants dominate modern computing: C++, Java, C#, JavaScript and Go all borrow its syntax (<code>{ }</code>, <code>;</code>, <code>for(;;)</code>).</p>
+
+<h3 id="m1-unformatted"><span class="num">1.3.2</span>Non-Formatted I/O Functions in Practice</h3>
+<table class="small">
+<thead><tr><th>Function</th><th>Reads / writes</th><th>Echo?</th><th>Waits for Enter?</th><th>Standard C?</th></tr></thead>
+<tbody>
+<tr><td><code>getchar()</code></td><td>1 char from keyboard</td><td>Yes</td><td>Yes (line-buffered)</td><td class="st-ok">✅ stdio.h</td></tr>
+<tr><td><code>getch()</code></td><td>1 char</td><td><b>No</b> (hidden)</td><td><b>No</b></td><td class="st-miss">❌ conio.h (Turbo C / Windows)</td></tr>
+<tr><td><code>getche()</code></td><td>1 char</td><td>Yes</td><td><b>No</b></td><td class="st-miss">❌ conio.h</td></tr>
+<tr><td><code>putchar(c)</code></td><td>1 char to screen</td><td>—</td><td>—</td><td class="st-ok">✅ stdio.h</td></tr>
+<tr><td><code>putch(c)</code></td><td>1 char to screen</td><td>—</td><td>—</td><td class="st-miss">❌ conio.h</td></tr>
+<tr><td><code>gets(s)</code></td><td>a line into <code>s</code></td><td>Yes</td><td>Yes</td><td class="st-miss">❌ removed in C11</td></tr>
+<tr><td><code>puts(s)</code></td><td>a string + <code>'\n'</code></td><td>—</td><td>—</td><td class="st-ok">✅ stdio.h</td></tr>
+</tbody></table>
+<div class="cols">
+<pre class="c" data-label="Complete program">#include &lt;stdio.h&gt;
+int main(void)
+{
+    char name[30];
+    int ch;
+    printf("Initial? ");
+    ch = getchar();   /* one char   */
+    getchar();        /* eat '\n'  */
+    printf("Name? ");
+    fgets(name, sizeof name, stdin);
+    putchar(ch);
+    puts(" <- your initial");
+    fputs(name, stdout);
+    return 0;
+}</pre>
+<div>
+<div class="out">Initial? A
+Name? Atharva
+A &lt;- your initial
+Atharva</div>
+<div class="box key"><div class="bt">⭐ Takeaways</div>
+<ul>
+<li>Store <code>getchar()</code>'s result in an <code>int</code>, so that <code>EOF</code> can be detected.</li>
+<li>Use <code>fgets</code> instead of <code>gets</code>. <code>fgets</code> keeps the <code>'\n'</code> in the string.</li>
+<li><code>getch</code>/<code>getche</code>/<code>putch</code> need <code>&lt;conio.h&gt;</code>. They work with Turbo C and some Windows compilers, but not with GCC on Linux. Know them for viva questions; do not rely on them.</li>
+</ul></div></div></div>
+
+<h3 id="m1-printf"><span class="num">1.3.3</span>Formatted Output with printf() in Practice</h3>
+<pre class="c syn" data-label="General form of a specifier">%[«flags»][«width»][.«precision»]«conversion»</pre>
+<table class="small">
+<thead><tr><th>Specifier</th><th>Value</th><th>Output (· marks a space)</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>%6d</code></td><td>42</td><td><code>····42</code></td><td>width 6, right-justified</td></tr>
+<tr><td><code>%-6d|</code></td><td>42</td><td><code>42····|</code></td><td><code>-</code> = left-justify</td></tr>
+<tr><td><code>%06d</code></td><td>42</td><td><code>000042</code></td><td><code>0</code> = pad with zeros</td></tr>
+<tr><td><code>%+d</code></td><td>42</td><td><code>+42</code></td><td>always show the sign</td></tr>
+<tr><td><code>%.3f</code></td><td>3.14159</td><td><code>3.142</code></td><td>3 digits after the point (rounded)</td></tr>
+<tr><td><code>%8.2f</code></td><td>3.14159</td><td><code>····3.14</code></td><td>width 8, 2 decimals</td></tr>
+<tr><td><code>%e</code></td><td>1234.5</td><td><code>1.234500e+03</code></td><td>scientific notation</td></tr>
+<tr><td><code>%.3s</code></td><td>"Terna"</td><td><code>Ter</code></td><td>precision limits string length</td></tr>
+<tr><td><code>%x</code> / <code>%o</code></td><td>255</td><td><code>ff</code> / <code>377</code></td><td>hexadecimal / octal</td></tr>
+<tr><td><code>%%</code></td><td>—</td><td><code>%</code></td><td>prints a percent sign</td></tr>
+</tbody></table>
+</section>
+
+<!-- ================================================================ F. COMPARISONS -->
+<section class="topic">
+<h2 id="m1-compare">📊 Important Comparisons</h2>
+<p class="small">Comparisons already given in the topic sections: compiler vs interpreter (1.0.4) · algorithm vs flowchart vs pseudocode (1.1.5) · keyword vs identifier (1.2.6) · constant vs variable and <code>#define</code> vs <code>const</code> (1.2.8) · prefix vs postfix (1.2.10) · implicit vs explicit conversion (1.2.10) · formatted vs unformatted I/O (1.2.11). Below are the remaining pairs students most often confuse.</p>
+<table class="cmp">
+<thead><tr><th>Pair</th><th>First</th><th>Second</th></tr></thead>
+<tbody>
+<tr><td><code>=</code> vs <code>==</code></td><td><b>Assignment</b>: stores a value. <code>x = 5</code> has the value 5 (true).</td><td><b>Equality test</b>: gives 1 or 0. <code>x == 5</code></td></tr>
+<tr><td><code>'A'</code> vs <code>"A"</code></td><td>Character constant, value 65, type <code>int</code></td><td>String constant: 2 bytes, <code>'A'</code> + <code>'\0'</code></td></tr>
+<tr><td><code>/</code> vs <code>%</code></td><td>Quotient: <code>17 / 5 = 3</code></td><td>Remainder: <code>17 % 5 = 2</code> (integers only)</td></tr>
+<tr><td><code>&amp;</code> vs <code>&amp;&amp;</code></td><td>Bitwise AND on each bit: <code>6 &amp; 3 = 2</code></td><td>Logical AND on truth values: <code>6 &amp;&amp; 3 = 1</code>, with short-circuit</td></tr>
+<tr><td>Declaration vs initialisation</td><td><code>int a;</code> (value indeterminate)</td><td><code>int a = 0;</code> (value set when created)</td></tr>
+<tr><td>Initialisation vs assignment</td><td>Value given <b>while creating</b>: <code>int a = 5;</code></td><td>Value given <b>later</b>: <code>a = 5;</code></td></tr>
+<tr><td><code>float</code> vs <code>double</code></td><td>Typically 4 bytes, about 6–7 digits, <code>%f</code></td><td>Typically 8 bytes, about 15–16 digits, <code>scanf("%lf")</code></td></tr>
+<tr><td>signed vs unsigned</td><td>Stores negative and positive values</td><td>Only ≥ 0, about twice the positive range</td></tr>
+<tr><td><code>printf</code> vs <code>puts</code></td><td>Formats any type, no automatic newline</td><td>Prints only a string, <b>adds a newline</b></td></tr>
+<tr><td><code>getchar</code> vs <code>getch</code></td><td>Standard, echoes, waits for Enter</td><td>conio.h, no echo, no Enter needed</td></tr>
+<tr><td>Source vs object vs executable</td><td><code>.c</code>: text you write</td><td><code>.o</code>/<code>.obj</code>: machine code, not yet linked · <code>.exe</code>: linked, runnable</td></tr>
+<tr><td>Syntax vs logical error</td><td>Breaks the grammar. The compiler refuses to compile.</td><td>The program compiles and runs but gives a <b>wrong answer</b>.</td></tr>
+</tbody></table>
+</section>
+
+<!-- ================================================================ G. COMMON MISTAKES -->
+<section class="topic">
+<h2 id="m1-mistakes">⚠️ Common Mistakes and How to Avoid Them</h2>
+<div class="rw"><div class="bad"><div class="h">❌ Integer division surprise</div>
+<pre class="c">float avg = (a + b) / 2;</pre><p>If <code>a</code> and <code>b</code> are <code>int</code>, the division happens in integers: (3 + 4) / 2 → 3.</p></div>
+<div class="good"><div class="h">✅ Make one operand real</div>
+<pre class="c">float avg = (a + b) / 2.0f;</pre><p>Now the arithmetic is done in floating point: 3.5.</p></div></div>
+<div class="rw"><div class="bad"><div class="h">❌ Missing &amp; in scanf</div>
+<pre class="c">scanf("%d", n);</pre><p>scanf receives the <i>value</i> of <code>n</code> and treats it as an address. This is undefined behaviour.</p></div>
+<div class="good"><div class="h">✅ Pass the address</div>
+<pre class="c">scanf("%d", &amp;n);</pre><p>scanf needs <b>where</b> to store the number.</p></div></div>
+<div class="rw"><div class="bad"><div class="h">❌ Using a variable before giving it a value</div>
+<pre class="c">int sum;
+sum = sum + 10;</pre><p>A local <code>sum</code> starts with garbage.</p></div>
+<div class="good"><div class="h">✅ Initialise</div>
+<pre class="c">int sum = 0;
+sum = sum + 10;</pre><p>Always initialise accumulators and counters.</p></div></div>
+<div class="rw"><div class="bad"><div class="h">❌ Wrong format specifier</div>
+<pre class="c">double d;
+scanf("%f", &amp;d);
+printf("%d", 3.5);</pre><p>The type must match the specifier, or the result is undefined.</p></div>
+<div class="good"><div class="h">✅ Match the types</div>
+<pre class="c">double d;
+scanf("%lf", &amp;d);
+printf("%f", 3.5);</pre><p><code>%lf</code> for <code>double</code> in scanf; <code>%f</code> (or <code>%lf</code>) in printf.</p></div></div>
+<div class="rw"><div class="bad"><div class="h">❌ Semicolon in #define</div>
+<pre class="c">#define MAX 100;
+int a[MAX];   /* int a[100;]; */</pre></div>
+<div class="good"><div class="h">✅ No = and no ;</div>
+<pre class="c">#define MAX 100
+int a[MAX];</pre></div></div>
+<div class="rw"><div class="bad"><div class="h">❌ Overflow</div>
+<pre class="c">int big = 3000000000;</pre><p>The value is larger than <code>INT_MAX</code> on a 32-bit int. Signed overflow during arithmetic is undefined.</p></div>
+<div class="good"><div class="h">✅ Choose a wide enough type</div>
+<pre class="c">long long big = 3000000000LL;</pre><p>Think about the range before choosing a type.</p></div></div>
+<table class="compact small">
+<thead><tr><th>Mistake</th><th>Why it happens</th><th>How to avoid it</th></tr></thead>
+<tbody>
+<tr><td>Writing <code>void main()</code></td><td>Copied from old Turbo C examples</td><td>Use <code>int main(void)</code> and <code>return 0;</code></td></tr>
+<tr><td>Thinking <code>int</code> is always 4 bytes</td><td>It is on most PCs today</td><td>Say "implementation-defined; at least 16 bits"; check with <code>sizeof</code></td></tr>
+<tr><td>Using <code>gets()</code></td><td>Old textbooks use it</td><td><code>fgets(s, sizeof s, stdin)</code></td></tr>
+<tr><td>Expecting <code>printf("%d %d", i, i++)</code> to have a fixed answer</td><td>Believing precedence fixes the order of evaluation</td><td>Never modify and read a variable in the same unsequenced expression</td></tr>
+<tr><td>Writing a keyword in capitals (<code>Int</code>)</td><td>C is case-sensitive</td><td>Keywords are always lowercase</td></tr>
+</tbody></table>
+</section>
+
+<!-- ================================================================ H. EXAM & VIVA -->
+<section class="topic">
+<h2 id="m1-exam">🎓 Examination and Viva Preparation</h2>
+<p class="small">These are practice questions written for this module. They are <b>not</b> previous-year questions. Use the section numbers to find the answers.</p>
+<h3 id="m1-exam-q" data-toc="no">Examination focus</h3>
+<div class="cols">
+<div>
+<div class="lbl">Short-answer (2–5 marks)</div>
+<ol class="small">
+<li>Define algorithm. State its characteristics. <span class="tag sa">1.1.3</span></li>
+<li>Draw and explain any five flowchart symbols. <span class="tag sa">1.1.4</span></li>
+<li>What is a token? List the types of C tokens with examples. <span class="tag sa">1.2.4</span></li>
+<li>State the rules for naming identifiers. Are <code>_x1</code>, <code>1x</code>, <code>int</code> valid? <span class="tag sa">1.2.6</span></li>
+<li>Differentiate between a compiler and an interpreter. <span class="tag sa">1.0.4</span></li>
+<li>Explain the prefix and postfix increment operators with an example. <span class="tag sa">1.2.10</span></li>
+<li>What are escape sequences? Give four. <span class="tag sa">1.2.8</span></li>
+</ol></div>
+<div>
+<div class="lbl">Long-answer (8–10 marks)</div>
+<ol class="small">
+<li>Explain the basic structure of a C program with an example. <span class="tag la">1.2.2</span></li>
+<li>Explain the process of compiling and executing a C program with a neat diagram. <span class="tag la">1.2.3</span></li>
+<li>Explain the data types in C with their size, range and format specifiers. <span class="tag la">1.2.9</span></li>
+<li>Classify the operators in C and explain each with an example. <span class="tag la">1.2.10</span></li>
+<li>Explain formatted and unformatted I/O functions. <span class="tag la">1.2.11</span></li>
+</ol>
+<div class="lbl">Reasoning / application</div>
+<ol class="small">
+<li>Why does <code>5 / 2 * 2.0</code> give 4.0 but <code>5 / 2.0 * 2</code> give 5.0? <span class="tag re">reason</span></li>
+<li>Write an algorithm, flowchart and pseudocode to check whether a year is a leap year. <span class="tag ap">apply</span></li>
+<li>Evaluate <code>x = 10 + 4 % 3 * 2 - 6 / 4</code>. <span class="tag ap">apply</span></li>
+</ol></div></div>
+
+<h3 id="m1-viva" data-toc="no">🎤 Viva questions</h3>
+<div class="cols">
+<div>
+<div class="qa"><div class="q"><span class="n">V1</span>Who developed C, and where?</div><div class="a">Dennis Ritchie, at AT&amp;T Bell Labs, in 1972.</div></div>
+<div class="qa"><div class="q"><span class="n">V2</span>Why is <code>main()</code> special?</div><div class="a">Execution of every hosted C program starts there. It returns an <code>int</code> status to the OS.</div></div>
+<div class="qa"><div class="q"><span class="n">V3</span>What does <code>#include &lt;stdio.h&gt;</code> do?</div><div class="a">The preprocessor pastes in the declarations of the standard I/O functions, such as <code>printf</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V4</span>What is the difference between <code>.c</code>, <code>.o</code> and <code>.exe</code> files?</div><div class="a">The source code, the compiled object code (not yet linked) and the linked runnable program.</div></div>
+<div class="qa"><div class="q"><span class="n">V5</span>What is a variable?</div><div class="a">A named memory location whose value can change during execution.</div></div>
+<div class="qa"><div class="q"><span class="n">V6</span>Why do we write <code>&amp;</code> in <code>scanf</code>?</div><div class="a">scanf must store the value, so it needs the variable's <b>address</b>.</div></div>
+<div class="qa"><div class="q"><span class="n">V7</span>What is the size of <code>int</code>?</div><div class="a">It is implementation-defined: at least 16 bits, and usually 4 bytes on modern PCs. Check with <code>sizeof(int)</code>.</div></div>
+</div>
+<div>
+<div class="qa"><div class="q"><span class="n">V8</span>What does <code>%</code> do? Can it be used on <code>float</code>?</div><div class="a">It gives the remainder of integer division. It cannot be used on <code>float</code>; use <code>fmod()</code> instead.</div></div>
+<div class="qa"><div class="q"><span class="n">V9</span>What is type casting?</div><div class="a">An explicit conversion written as <code>(type) expr</code>, for example <code>(float)a / b</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V10</span>What is the value of <code>7 / 2</code> in C?</div><div class="a"><code>3</code>, because integer division truncates.</div></div>
+<div class="qa"><div class="q"><span class="n">V11</span>What is the difference between a syntax error and a logical error?</div><div class="a">The compiler catches a syntax error. A logical error gives a wrong output and is found by testing.</div></div>
+<div class="qa"><div class="q"><span class="n">V12</span>Why is <code>gets()</code> dangerous?</div><div class="a">It cannot limit the input length, so a long input overflows the array. It was removed in C11.</div></div>
+<div class="qa"><div class="q"><span class="n">V13</span>What is <code>void</code>?</div><div class="a">A type meaning "no value", used for example for functions that return nothing.</div></div>
+<div class="qa"><div class="q"><span class="n">V14</span>What is pseudocode?</div><div class="a">Code-like, English-like steps of an algorithm with no strict syntax.</div></div>
+</div></div>
+
+<h3 id="m1-check" data-toc="no">🧠 Conceptual understanding check</h3>
+<ol class="small">
+<li>A recipe says "add salt to taste" and "stir until done". Which algorithm properties does it break?</li>
+<li>You write the prototype <code>float area(float r);</code> and call it, but forget to write the function body. Which stage reports the problem?</li>
+<li>Why can the same <code>.c</code> file run on Windows and Linux, but the same <code>.exe</code> cannot?</li>
+<li><code>char c = 'A' + 2;</code> What does <code>printf("%c %d", c, c);</code> print, and why?</li>
+<li>Why is <code>int</code> a better choice than <code>float</code> for a counter in a loop?</li>
+<li>What is printed: <code>int a = 5, b = 0; if (b != 0 &amp;&amp; a / b &gt; 1) printf("X"); else printf("Y");</code>?</li>
+</ol>
+
+<h3 id="m1-answers" data-toc="no">Answers</h3>
+<ol class="small">
+<li><b>Definiteness</b> ("to taste" is ambiguous) and <b>finiteness/effectiveness</b> ("until done" gives no clear stopping test).</li>
+<li>The <b>linker</b>. The prototype tells the compiler everything it needs to check the call, so compilation succeeds. Only the linker discovers that no definition of <code>area</code> exists anywhere ("undefined reference"). Note: a <i>misspelled</i> name such as <code>printff</code> with no declaration is already diagnosed by the compiler in C99 and later.</li>
+<li>Source code is portable text. The executable contains <b>machine code and file format specific to one OS and CPU</b>. You must recompile on each platform.</li>
+<li><code>C 67</code>. Characters are stored as integer codes: <code>'A'</code> = 65, + 2 = 67, which is <code>'C'</code>.</li>
+<li>Integers are exact. A <code>float</code> cannot represent many values exactly (for example 0.1), so repeated addition drifts and equality tests fail.</li>
+<li><code>Y</code>. The left operand <code>b != 0</code> is false, so <code>&amp;&amp;</code> short-circuits and <code>a / b</code> is never evaluated. There is no division by zero.</li>
+</ol>
+<p class="small">Reasoning answers: <code>5/2*2.0</code> → <code>2*2.0</code> = 4.0 because the integer division happens first. <code>5/2.0*2</code> → <code>2.5*2</code> = 5.0. Evaluation: <code>10 + 4%3*2 - 6/4</code> = <code>10 + 1*2 - 1</code> = <b>11</b>.</p>
+</section>
+
+<!-- ================================================================ I. QUICK REVISION -->
+<section class="topic">
+<h2 id="m1-revision">⚡ Quick Revision Sheet</h2>
+<div class="rev">
+<div class="rb"><h4>🧩 Problem solving</h4><ul>
+<li>Steps: understand → analyse → design → code → test → document.</li>
+<li>Computational thinking: <b>decomposition, pattern recognition, abstraction, algorithm design</b>.</li>
+<li>Algorithm = finite, unambiguous, correct steps (input, output, definiteness, finiteness, effectiveness).</li>
+<li>Flowchart: oval (start/stop), parallelogram (I/O), rectangle (process), diamond (decision), circle (connector).</li>
+<li>Pseudocode = code-like English, between an algorithm and a program.</li></ul></div>
+<div class="rb"><h4>🖥️ Computer basics</h4><ul>
+<li>Input → CPU (CU + ALU + registers) ↔ memory → output.</li>
+<li>System software (OS, translators, linker, loader) vs application software.</li>
+<li>Compiler: whole program, faster. Interpreter: line by line.</li></ul></div>
+<div class="rb"><h4>🏗️ Program structure (6 sections)</h4><ul>
+<li>Documentation → Link (<code>#include</code>) → Definition (<code>#define</code>) → Global declarations → <b>main()</b> (declarations + statements) → Subprograms.</li>
+<li>Use <code>int main(void)</code> … <code>return 0;</code></li></ul></div>
+<div class="rb"><h4>⚙️ Build pipeline</h4>
+<pre class="syn">.c → preprocess → .i
+   → compile → .s → assemble → .o
+   → link → .exe → load → run</pre>
+<ul><li>Errors: syntax (compiler) · linker · run-time · logical.</li></ul></div>
+<div class="rb"><h4>🔤 Tokens (6)</h4><ul>
+<li>Keywords (32 in C89), identifiers, constants, strings, special symbols, operators.</li>
+<li>Identifier: letter or <code>_</code> first; letters, digits, <code>_</code>; not a keyword; case-sensitive.</li></ul></div>
+<div class="rb"><h4>📦 Types and specifiers</h4><ul>
+<li><code>char %c</code> · <code>int %d</code> · <code>unsigned %u</code> · <code>long %ld</code> · <code>float %f</code> · <code>double %lf</code> (scanf) · string <code>%s</code>.</li>
+<li>Classes: primary (int, char, float, double, void) · derived (array, function, pointer, structure) · user-defined (typedef, enum).</li>
+<li>Sizes are implementation-defined. <code>sizeof(char)</code> = 1 always.</li></ul></div>
+<div class="rb"><h4>➕ Operators</h4><ul>
+<li>8 types: arithmetic, relational, logical, assignment, ++/--, conditional, bitwise, special.</li>
+<li><code>7/2 = 3</code>, <code>7%2 = 1</code>, <code>7.0/2 = 3.5</code>.</li>
+<li>Precedence: <code>()</code> › unary › <code>* / %</code> › <code>+ -</code> › shifts › relational › <code>== !=</code> › <code>&amp; ^ |</code> › <code>&amp;&amp;</code> › <code>||</code> › <code>?:</code> › assignment › comma.</li>
+<li><code>x++</code>: use, then add. <code>++x</code>: add, then use.</li>
+<li><code>&amp;&amp;</code> and <code>||</code> short-circuit.</li></ul></div>
+<div class="rb"><h4>🔄 Conversions</h4><ul>
+<li>Implicit: smaller → larger type (int → float → double).</li>
+<li>Cast: <code>(float)a / b</code>, done <b>before</b> dividing.</li>
+<li>Assigning a float to an int truncates: <code>int i = 3.9;</code> → 3.</li></ul></div>
+<div class="rb"><h4>⌨️ I/O</h4><ul>
+<li><code>printf("%5.2f", x)</code>: width 5, 2 decimals.</li>
+<li><code>scanf("%d", &amp;x)</code> needs an address. It returns the number of items read.</li>
+<li><code>scanf(" %c", &amp;ch)</code>: the space skips a leftover <code>'\n'</code>.</li>
+<li><code>getchar/putchar</code>: one char. <code>puts</code> adds <code>'\n'</code>. Use <code>fgets</code>, never <code>gets</code>.</li></ul></div>
+</div>
+</section>
+
+<!-- ================================================================ J. SELF-ASSESSMENT -->
+<section class="topic">
+<h2 id="m1-self-assess">✅ Self-Assessment Checklist</h2>
+<p class="small">Tick a box only if you can explain the item <b>aloud without notes</b> and give an example.</p>
+<div class="cols">
+<div>
+<div class="check-group">Problem solving (1.0 – 1.1)</div>
+<ul class="check">
+<li>I can name the units of a computer and say what each does.</li>
+<li>I can explain system vs application software and give examples.</li>
+<li>I can compare a compiler and an interpreter on 4 points.</li>
+<li>I can state the 4 pillars of computational thinking with an example.</li>
+<li>I can write an algorithm and draw a flowchart for a simple problem.</li>
+<li>I can convert an algorithm into pseudocode.</li>
+</ul>
+<div class="check-group">Program structure (1.2.1 – 1.2.3)</div>
+<ul class="check">
+<li>I can list 5 features of C.</li>
+<li>I can label all 6 sections in a given program.</li>
+<li>I can draw the compile → link → load pipeline and name each file type.</li>
+<li>I can classify an error as syntax, linker, run-time or logical.</li>
+</ul></div>
+<div>
+<div class="check-group">Building blocks (1.2.4 – 1.2.9)</div>
+<ul class="check">
+<li>I can count the tokens in a statement.</li>
+<li>I can judge whether an identifier is valid and give the reason.</li>
+<li>I can explain declaration, initialisation and assignment.</li>
+<li>I can explain <code>'A'</code> vs <code>"A"</code> using a memory diagram.</li>
+<li>I can state sizes and specifiers <b>and</b> what is (not) guaranteed.</li>
+</ul>
+<div class="check-group">Operators and I/O (1.2.10 – 1.2.11)</div>
+<ul class="check">
+<li>I can evaluate an expression step by step using precedence.</li>
+<li>I can predict <code>x++</code> vs <code>++x</code> results.</li>
+<li>I can explain short-circuit evaluation.</li>
+<li>I can explain why <code>(float)a/b</code> ≠ <code>(float)(a/b)</code>.</li>
+<li>I can write correct <code>printf</code>/<code>scanf</code> calls for every basic type.</li>
+<li>I can explain why <code>&amp;</code> is needed in <code>scanf</code> and why <code>gets</code> is unsafe.</li>
+</ul></div></div>
+</section>
+
+<!-- ================================================================ K. REFERENCES -->
+<section class="topic">
+<h2 id="m1-refs">📚 References</h2>
+<p class="small">Textbook: E Balagurusamy, <i>Programming in ANSI C</i>, 8th Edition, McGraw Hill Education (India), 2019, the e-book copy in this repository. <b>Page numbers are PDF pages of that copy</b>. The calibre e-book conversion has no printed page numbers, so these may not match a printed copy.</p>
+<table class="refs compact small">
+<thead><tr><th>Notes section</th><th>Textbook chapter → section</th><th>PDF pages</th></tr></thead>
+<tbody>
+<tr><td>1.0.1 – 1.0.2</td><td>Ch 1 Introduction to Computing → Components of a Computer; Concept of Hardware and Software</td><td>27 – 35</td></tr>
+<tr><td>1.0.3 – 1.0.4</td><td>Ch 1 → Types of Software (Translators, Linker, Loader)</td><td>33 – 35</td></tr>
+<tr><td>1.0.5, 1.1.3 – 1.1.5</td><td>Ch 1 → Art of Programming through Algorithms and Flowcharts (Algorithm p. 37, Pseudocode p. 42, Flowchart p. 44)</td><td>36 – 50</td></tr>
+<tr><td>1.1.1 – 1.1.2</td><td><i>Not covered in the textbook</i>. Standard computational-thinking model (see source note in 1.1.2).</td><td>—</td></tr>
+<tr><td>1.2.1</td><td>Ch 2 Overview of C → History of C; Importance of C</td><td>55 – 58</td></tr>
+<tr><td>1.2.2</td><td>Ch 2 → Basic Structure of C Programs (Fig. 2.9); Programming Style</td><td>73 – 75</td></tr>
+<tr><td>1.2.3</td><td>Ch 2 → Executing a 'C' Program; UNIX / MS-DOS / Windows System</td><td>76 – 83</td></tr>
+<tr><td>1.2.4 – 1.2.6</td><td>Ch 3 Constants, Variables and Data Types → Character Set; C Tokens; Keywords and Identifiers</td><td>94 – 98</td></tr>
+<tr><td>1.2.7 – 1.2.8</td><td>Ch 3 → Constants; Variables; Declaration of Variables; Defining Symbolic Constants; Declaring a Variable as Constant</td><td>99 – 105, 111, 126 – 129</td></tr>
+<tr><td>1.2.9</td><td>Ch 3 → Data Types (Table 3.7: 16-bit machine); User-Defined Type Declaration</td><td>106 – 115</td></tr>
+<tr><td>1.2.10</td><td>Ch 4 Operators and Expressions → all sections, incl. Type Conversions in Expressions; Operator Precedence and Associativity</td><td>143 – 172</td></tr>
+<tr><td>1.2.11, 1.3.2 – 1.3.3</td><td>Ch 5 Managing Input and Output Operations → Reading/Writing a Character; Formatted Input; Formatted Output</td><td>194 – 214</td></tr>
+<tr><td>1.3.2 (<code>getch</code>, <code>getche</code>, <code>putch</code>)</td><td><i>Not covered in the textbook</i>. Non-standard <code>&lt;conio.h&gt;</code> functions.</td><td>—</td></tr>
+</tbody></table>
+<p class="small"><b>Syllabus:</b> <code>sem1-syllabus.pdf</code>, page 2: Module 0 Prerequisites and Module 1 (1.1, 1.2, self-learning topics, 4 hours, CO_01). Page 4: Note 1 on self-learning topics. <b>Online references (from the syllabus):</b> programiz.com/c-programming · geeksforgeeks.org/c-programming-language. <b>Standard:</b> ISO/IEC 9899:2018 (C17) for the "standard C" notes.</p>
+</section>
+
+</div>

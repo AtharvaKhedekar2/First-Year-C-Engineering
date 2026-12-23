@@ -1,0 +1,398 @@
+<div class="module" data-m="5" data-hb>
+
+<!-- ============================================================ M5 · PAGE 1 -->
+<section class="sheet">
+<div class="mband"><span class="mno">Module 5</span><h1 id="h5-top" data-toc="Module 5 · Pointers and Structure">Pointers and Structure</h1><span class="ref">Ch 11, 12, 14</span></div>
+
+<h2 id="h5-ptr"><span class="num">5.1</span>Pointers <span class="ref">Ch 12 · pp. 625–670</span></h2>
+<div class="cols w60">
+<div>
+<h3 id="h5-basics"><span class="num">5.1.1</span>Basics: Memory and Addresses <span class="ref">pp. 625–628</span></h3>
+<p>Memory is a sequence of bytes, each with a numeric <b>address</b>. A variable occupies <code>sizeof(type)</code> bytes starting at its address.</p>
+<p class="d">A <b>pointer</b> is a variable that stores the <b>address</b> of another variable.</p>
+<pre class="c">int a = 10;
+int *p = &amp;a;   /* p points to a */
+printf("%d", *p);          /* 10 */</pre>
+<p class="small">Uses: call by address, efficient array and string handling, dynamic memory, linked data structures, returning several values.</p>
+</div>
+<figure><script>
+D.mem({ maxW: 280, cw: 74, ch: 34,
+ items:[
+  {id:"q", x:80, y:24, name:"a", cells:[{v:"10",a:"5000"}]},
+  {id:"p", x:80, y:110, name:"p", c:"teal", cells:[{v:"5000",a:"5048"}]}],
+ arrows:[{f:"p", t:"q", fs:"r", ts:"r", bend:0.8, label:"points to"}]});
+</script><figcaption><b>Fig H5.1</b> <code>p</code> holds the address of <code>a</code> (addresses illustrative).</figcaption></figure>
+</div>
+
+<div class="cols">
+<div>
+<h3 id="h5-address"><span class="num">5.1.2</span>The Address Operator <code>&amp;</code> <span class="ref">pp. 629–630</span></h3>
+<dl class="kv">
+<dt>Meaning</dt><dd><code>&amp;x</code> = address of <code>x</code></dd>
+<dt>Valid on</dt><dd>Variables, array elements: <code>&amp;a[2]</code></dd>
+<dt>Invalid on</dt><dd>Constants, expressions, <code>register</code> variables</dd>
+<dt>Print with</dt><dd><code>printf("%p", (void *)&amp;x);</code></dd>
+</dl>
+</div>
+<div>
+<h3 id="h5-declare"><span class="num">5.1.3</span>Declaring and Initialising <span class="ref">pp. 631–635</span></h3>
+<pre class="syn">data_type *pointer_name;</pre>
+<pre class="c">int *ip;  float *fp;  char *cp;
+int x = 5, *p = &amp;x;     /* init */
+int *q = NULL;          /* safe */
+int* a, b;   /* only a is a pointer! */</pre>
+</div>
+</div>
+
+<h3 id="h5-deref"><span class="num">5.1.4</span>Indirection Operator <code>*</code> and Dereferencing <span class="ref">pp. 636–638</span></h3>
+<div class="cols">
+<div>
+<p class="d"><code>*p</code> (value at address <code>p</code>) is the variable <code>p</code> points to: it can be read and assigned. <code>*&amp;x</code> is <code>x</code>.</p>
+<pre class="c">int x = 10, *p = &amp;x;
+*p = 25;      /* x = 25 */
+(*p)++;       /* x = 26 */
+int y = *p;   /* y = 26 */</pre>
+</div>
+<table class="cmp compact">
+<thead><tr><th>With <code>int x = 10, *p = &amp;x;</code></th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>x</code>, <code>*p</code>, <code>*&amp;x</code></td><td>10</td></tr>
+<tr><td><code>&amp;x</code>, <code>p</code></td><td>address of x (e.g. 5000)</td></tr>
+<tr><td><code>&amp;p</code></td><td>address of p itself</td></tr>
+<tr><td><code>sizeof(p)</code></td><td>size of a pointer (commonly 8 on 64-bit)</td></tr>
+</tbody></table>
+</div>
+<p class="rem">⚠️ In a declaration <code>*</code> means "is a pointer"; in an expression it means "value at". Never dereference an uninitialised, <code>NULL</code> or freed pointer.</p>
+</section>
+
+<!-- ============================================================ M5 · PAGE 2 -->
+<section class="sheet">
+<h3 id="h5-arith"><span class="num">5.1.5</span>Pointer Expressions and Pointer Arithmetic <span class="ref">pp. 639–644</span></h3>
+<p class="d"><code>p + i</code> points <code>i</code> <b>elements</b> ahead: the address increases by <code>i × sizeof(*p)</code> bytes (the <b>scale factor</b>).</p>
+<figure><script>
+D.mem({ maxW: 560, cw: 70, ch: 34,
+ items:[{id:"a", x:70, y:40, name:"a", cells:[{v:"10",i:"a[0]",a:"1000"},{v:"20",i:"a[1]",a:"1004"},{v:"30",i:"a[2]",a:"1008",hl:true},{v:"40",i:"a[3]",a:"1012"},{v:"50",i:"a[4]",a:"1016"}]},
+        {id:"p", x:70, y:140, name:"p", c:"teal", cells:[{v:"1000"}]},
+        {id:"q", x:280, y:140, name:"p + 2", c:"teal", nameSide:"right", cells:[{v:"1008"}]}],
+ arrows:[{f:"p", t:"a.0", fs:"t", ts:"b"},{f:"q", t:"a.2", fs:"t", ts:"b"}]});
+</script><figcaption><b>Fig H5.2</b> <code>int *p = a;</code> then <code>*(p + 2)</code> is 30 (4-byte int assumed).</figcaption></figure>
+<div class="cols">
+<table class="cmp compact">
+<thead><tr><th>Operation</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>p + n</code>, <code>p - n</code>, <code>p++</code>, <code>p--</code></td><td>✅ Move by n elements</td></tr>
+<tr><td><code>p2 - p1</code> (same array)</td><td>✅ Elements between them</td></tr>
+<tr><td><code>p1 &lt; p2</code>, <code>p == NULL</code></td><td>✅ Compare positions</td></tr>
+<tr><td><code>p1 + p2</code>, <code>p * 2</code>, <code>p / 2</code></td><td>❌ Not allowed</td></tr>
+</tbody></table>
+<table class="cmp compact">
+<thead><tr><th>Expression</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>*p++</code></td><td>Value at p, then p moves</td></tr>
+<tr><td><code>(*p)++</code></td><td>Increment the pointed value</td></tr>
+<tr><td><code>++*p</code></td><td>Increment value, then use it</td></tr>
+<tr><td><code>*(p + i)</code></td><td>Same as <code>p[i]</code></td></tr>
+</tbody></table>
+</div>
+
+<h3 id="h5-types"><span class="num">5.1.6</span>Types of Pointers <span class="ref">pp. 662–666, 670</span></h3>
+<table class="cmp compact">
+<thead><tr><th>Type</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Null pointer</td><td>Points nowhere; safe to test</td><td><code>int *p = NULL;</code></td></tr>
+<tr><td>Void (generic) pointer</td><td>Holds any object address; cast before dereferencing</td><td><code>void *v = &amp;x; *(int *)v</code></td></tr>
+<tr><td>Wild pointer</td><td>Uninitialised: garbage address ❌</td><td><code>int *w;</code></td></tr>
+<tr><td>Dangling pointer</td><td>Points to freed or out-of-scope memory ❌</td><td>after <code>free(p);</code></td></tr>
+<tr><td>Pointer to pointer</td><td>Holds a pointer's address</td><td><code>int **pp = &amp;p;</code></td></tr>
+<tr><td>Function pointer</td><td>Holds a function's address</td><td><code>int (*f)(int) = sq;</code></td></tr>
+<tr><td>Constant pointer</td><td>The pointer cannot change</td><td><code>int *const cp = &amp;x;</code></td></tr>
+<tr><td>Pointer to constant</td><td>The value cannot change through it</td><td><code>const int *pc = &amp;x;</code></td></tr>
+</tbody></table>
+<p class="small">No single textbook section lists all of these; the terms are standard.</p>
+</section>
+
+<!-- ============================================================ M5 · PAGE 3 -->
+<section class="sheet">
+<div class="cols w60">
+<div>
+<h3 id="h5-ptrptr"><span class="num">5.1.7</span>Pointer to Pointer <span class="ref">p. 638</span></h3>
+<p class="d">A <b>pointer to pointer</b> stores the address of another pointer: <code>int **pp;</code>. Two dereferences reach the value (double indirection).</p>
+<pre class="c">int x = 100, *p = &amp;x, **pp = &amp;p;
+**pp = 200;          /* x = 200 */</pre>
+</div>
+<figure><script>
+D.mem({ maxW: 300, cw: 66, ch: 34,
+ items:[
+  {id:"pp", x:20, y:30, name:"pp", nameSide:"top", c:"purple", cells:[{v:"2000",a:"3000"}]},
+  {id:"p", x:135, y:30, name:"p", nameSide:"top", c:"teal", cells:[{v:"1000",a:"2000"}]},
+  {id:"x", x:250, y:30, name:"x", nameSide:"top", cells:[{v:"200",a:"1000"}]}],
+ arrows:[{f:"pp", t:"p", straight:true},{f:"p", t:"x", straight:true}]});
+</script><figcaption><b>Fig H5.3</b> <code>**pp</code> = <code>*p</code> = <code>x</code>.</figcaption></figure>
+</div>
+
+<h3 id="h5-ptrarr"><span class="num">5.1.8</span>Pointers and Arrays <span class="ref">pp. 644–651</span></h3>
+<p class="d">In most expressions an array name <b>decays</b> to a pointer to its first element: <code>a</code> ≡ <code>&amp;a[0]</code>, and <code>a[i]</code> ≡ <code>*(a + i)</code>.</p>
+<div class="cols">
+<table class="cmp compact">
+<thead><tr><th>With <code>int a[5], *p = a;</code></th><th>Equivalent forms</th></tr></thead>
+<tbody>
+<tr><td>Element i</td><td><code>a[i]</code> · <code>*(a + i)</code> · <code>p[i]</code> · <code>*(p + i)</code></td></tr>
+<tr><td>Address of element i</td><td><code>&amp;a[i]</code> · <code>a + i</code> · <code>p + i</code></td></tr>
+<tr><td>2-D element</td><td><code>m[i][j]</code> ≡ <code>*(*(m + i) + j)</code></td></tr>
+</tbody></table>
+<table class="cmp compact">
+<thead><tr><th>Basis</th><th>Array <code>a</code></th><th>Pointer <code>p</code></th></tr></thead>
+<tbody>
+<tr><td>Is</td><td>Block of elements</td><td>One address variable</td></tr>
+<tr><td><code>sizeof</code></td><td>Whole array</td><td>One pointer</td></tr>
+<tr><td>Assign / <code>++</code></td><td>❌ <code>a = …</code>, <code>a++</code></td><td>✅ <code>p = …</code>, <code>p++</code></td></tr>
+<tr><td><code>&amp;</code> gives</td><td>Pointer to whole array</td><td>Pointer to pointer</td></tr>
+</tbody></table>
+</div>
+<div class="cols">
+<pre class="c">char s[] = "Hi";   /* array: editable */
+char *t  = "Hi";   /* read-only */
+while (*t) putchar(*t++);</pre>
+<pre class="c">char *names[3] =
+      {"Asha", "Ravi", "Neha"};
+/* array of pointers to strings:
+   rows of different lengths,
+   no wasted bytes */</pre>
+</div>
+
+<p><span class="L ex">📝 Dry run</span> <code>int a[3] = {5, 10, 15}, *p = a;</code></p>
+<table class="cmp compact">
+<thead><tr><th>Step</th><th>Statement</th><th><code>p</code> points to</th><th><code>*p</code> after</th><th>Array <code>a</code> after</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>*p += 1;</code></td><td><code>a[0]</code></td><td>6</td><td><code>{6, 10, 15}</code></td></tr>
+<tr><td>2</td><td><code>p++;</code></td><td><code>a[1]</code></td><td>10</td><td><code>{6, 10, 15}</code></td></tr>
+<tr><td>3</td><td><code>*p++ = 0;</code></td><td><code>a[2]</code> (moved after storing)</td><td>15</td><td><code>{6, 0, 15}</code></td></tr>
+<tr><td>4</td><td><code>(*p)++;</code></td><td><code>a[2]</code></td><td>16</td><td><code>{6, 0, 16}</code></td></tr>
+<tr><td>5</td><td><code>p - a</code></td><td>—</td><td>—</td><td>value 2 (elements apart)</td></tr>
+</tbody></table>
+
+<h3 id="h5-callby"><span class="num">5.1.9</span>Call by Value vs Call by Address <span class="ref">pp. 653–661</span></h3>
+<div class="cols">
+<pre class="c">void incV(int n)  { n++; }    /* copy */
+void incA(int *n) { (*n)++; } /* addr */
+incV(x);    /* x unchanged */
+incA(&amp;x);   /* x + 1       */</pre>
+<p>Passing <code>&amp;x</code> lets the function change <code>x</code> through <code>*n</code>. Arrays are always passed as an address. Full table and swap example: <b>4.1.5–4.1.6</b>.</p>
+</div>
+</section>
+
+<!-- ============================================================ M5 · PAGE 4 -->
+<section class="sheet">
+<h3 id="h5-dma"><span class="num">5.1.10</span>Dynamic Memory Allocation <span class="ref">Ch 14 · pp. 728–737</span></h3>
+<p class="d"><b>Dynamic memory allocation</b> obtains memory from the <b>heap</b> at run time with <code>&lt;stdlib.h&gt;</code> functions; it stays allocated until <code>free</code>.</p>
+<table class="cmp compact wrapcode">
+<thead><tr><th>Function</th><th>Syntax</th><th>Behaviour</th><th>Returns</th></tr></thead>
+<tbody>
+<tr><td><code>malloc</code></td><td><code>p = malloc(n * sizeof *p);</code></td><td>One block of n × size bytes, contents indeterminate</td><td><code>void *</code> or <code>NULL</code></td></tr>
+<tr><td><code>calloc</code></td><td><code>p = calloc(n, sizeof *p);</code></td><td>One contiguous block for n elements, all bytes zero</td><td><code>void *</code> or <code>NULL</code></td></tr>
+<tr><td><code>realloc</code></td><td><code>q = realloc(p, m * sizeof *p);</code></td><td>Resizes; may move the block; old contents kept</td><td>New pointer or <code>NULL</code> (old block kept)</td></tr>
+<tr><td><code>free</code></td><td><code>free(p); p = NULL;</code></td><td>Returns the block to the heap</td><td>Nothing</td></tr>
+</tbody></table>
+<div class="cols w40">
+<figure><script>
+D.flow({ maxW: 230, size: 11.5,
+ nodes: [
+  {id:"s", t:"box", x:110, y:25, w:190, h:36, text:"Stack\nlocals, call frames", c:"blue"},
+  {id:"f", t:"note", x:110, y:80, w:190, h:44, text:"free space", dash:true},
+  {id:"h", t:"box", x:110, y:135, w:190, h:36, text:"Heap\nmalloc / calloc", c:"amber"},
+  {id:"g", t:"box", x:110, y:185, w:190, h:36, text:"Static data\nglobals, static", c:"purple"},
+  {id:"c", t:"box", x:110, y:235, w:190, h:36, text:"Code (text)", c:"grey"}
+ ], edges: []});
+</script><figcaption><b>Fig H5.4</b> Typical memory layout (a model, not guaranteed by C).</figcaption></figure>
+<div>
+<pre class="c">int n, *a;
+scanf("%d", &amp;n);
+a = malloc(n * sizeof *a);
+if (a == NULL) {
+    printf("No memory\n");
+    return 1;
+}
+for (int i = 0; i &lt; n; i++)
+    scanf("%d", &amp;a[i]);
+free(a);
+a = NULL;</pre>
+<p class="small">The cast <code>(int *)</code> before <code>malloc</code> is optional in C (needed in C++).</p>
+</div>
+</div>
+<div class="cols">
+<table class="cmp compact">
+<thead><tr><th>Basis</th><th><code>malloc</code></th><th><code>calloc</code></th></tr></thead>
+<tbody>
+<tr><td>Arguments</td><td>1: total bytes</td><td>2: count, size</td></tr>
+<tr><td>Contents</td><td>Garbage</td><td>Zero</td></tr>
+<tr><td>Speed</td><td>Slightly faster</td><td>Slightly slower</td></tr>
+</tbody></table>
+<table class="cmp compact">
+<thead><tr><th>Basis</th><th>Static allocation</th><th>Dynamic allocation</th></tr></thead>
+<tbody>
+<tr><td>When</td><td>Compile time</td><td>Run time</td></tr>
+<tr><td>Size</td><td>Fixed</td><td>Chosen and resizable</td></tr>
+<tr><td>Area</td><td>Stack / static</td><td>Heap</td></tr>
+<tr><td>Release</td><td>Automatic</td><td><code>free()</code></td></tr>
+</tbody></table>
+</div>
+<p class="rem">⚠️ <b>Memory leak</b>: allocated memory never freed. <b>Dangling pointer</b>: using memory after <code>free</code>. Also wrong: freeing twice, freeing non-heap memory, <code>p = realloc(p, …)</code> (loses the block if it fails).</p>
+</section>
+
+<!-- ============================================================ M5 · PAGE 5 -->
+<section class="sheet">
+<h2 id="h5-struct"><span class="num">5.2</span>Structures and Unions <span class="ref">Ch 11 · pp. 571–600</span></h2>
+<h3 id="h5-define"><span class="num">5.2.1</span>Defining a Structure and Declaring Variables <span class="ref">pp. 571–576</span></h3>
+<p class="d">A <b>structure</b> groups related items of <b>different types</b> under one name. The definition is a <b>template</b>; memory is allocated when variables are declared.</p>
+<div class="cols">
+<pre class="c">struct student {          /* template */
+    int   roll;
+    char  name[20];
+    float marks;
+};                        /* ; needed */
+struct student s1, s2;    /* variables */
+struct point { int x, y; } p1, p2;</pre>
+<figure><script>
+D.mem({ maxW: 330, cw: 60, ch: 34,
+ items:[{id:"s", x:20, y:34, name:"s1", nameSide:"top", cells:[{v:"101",i:"roll",w:56},{v:"\"Asha\"",i:"name[20]",w:130,c:"teal"},{v:"88.5",i:"marks",w:66,c:"purple"}]}],
+ spans:[{item:"s", from:0, to:2, text:"sizeof(s1) ≥ 28 bytes (padding possible)", side:"bottom", off:30}]});
+</script><figcaption><b>Fig H5.5</b> Members stored in declaration order.</figcaption></figure>
+</div>
+
+<div class="cols">
+<div>
+<h3 id="h5-access"><span class="num">5.2.2</span>Accessing Members <span class="ref">pp. 577–578, 583</span></h3>
+<pre class="c">s1.roll = 101;
+strcpy(s1.name, "Asha");
+scanf("%f", &amp;s1.marks);</pre>
+<p class="small">Dot operator: <code>variable.member</code>. Through a pointer: <code>ptr-&gt;member</code> (5.3.3).</p>
+</div>
+<div>
+<h3 id="h5-init"><span class="num">5.2.3</span>Initialising Structures <span class="ref">pp. 579–583</span></h3>
+<pre class="c">struct student a = {101, "Asha", 88.5f};
+struct student b = {102};  /* rest 0 */
+struct student c = {.roll = 103};</pre>
+<p class="small">Whole copy <code>b = a;</code> ✅ · compare <code>a == b</code> ❌ (member by member).</p>
+</div>
+</div>
+
+<div class="cols">
+<div>
+<h3 id="h5-nested"><span class="num">5.2.4</span>Nested Structures <span class="ref">pp. 589–591</span></h3>
+<pre class="c">struct date { int d, m, y; };
+struct emp {
+    char name[20];
+    struct date doj;   /* nested */
+} e = {"Meera", {15, 6, 2024}};
+printf("%d", e.doj.y); /* 2024 */</pre>
+</div>
+<div>
+<h3 id="h5-typedef"><span class="num">5.2.5</span><code>typedef</code> <span class="ref">pp. 115, 576</span></h3>
+<p class="d"><code>typedef</code> creates an <b>alias</b> for an existing type.</p>
+<pre class="c">typedef struct {
+    int roll;  float cgpa;
+} Student;
+Student s1;        /* no "struct" */
+typedef unsigned int uint;</pre>
+<p class="small"><code>typedef</code> is handled by the compiler; <code>#define</code> is text replacement by the preprocessor.</p>
+</div>
+</div>
+
+<h3 id="h5-arrstruct"><span class="num">5.2.6</span>Arrays of Structures <span class="ref">pp. 585–589</span></h3>
+<div class="cols">
+<pre class="c">struct student s[3];
+for (i = 0; i &lt; 3; i++)
+    scanf("%d %19s %f", &amp;s[i].roll,
+          s[i].name, &amp;s[i].marks);
+for (i = 0; i &lt; 3; i++)
+    if (s[i].marks &gt;= 75)
+        printf("%s\n", s[i].name);</pre>
+<p><code>s[i]</code> is one record, <code>s[i].marks</code> one member. Typical tasks: read n records, print a table, find the topper, sort by marks (swap whole structures with a temporary <code>struct student t;</code>).</p>
+</div>
+</section>
+
+<!-- ============================================================ M5 · PAGE 6 -->
+<section class="sheet">
+<h2 id="h5-self"><span class="num">5.3</span>Pointers, Structures &amp; Functions; Unions; Enums <span class="sl">self-learning</span></h2>
+<div class="cols">
+<div>
+<h3 id="h5-multi"><span class="num">5.3.1</span>Returning More Than One Value <span class="ref">pp. 653–656</span></h3>
+<pre class="c">void sumdiff(int a, int b,
+             int *s, int *d)
+{ *s = a + b;  *d = a - b; }
+sumdiff(20, 10, &amp;x, &amp;y);  /* 30, 10 */</pre>
+<h3 id="h5-retptr"><span class="num">5.3.2</span>Returning a Pointer <span class="ref">pp. 661–662</span></h3>
+<pre class="c">int *larger(int *x, int *y)
+{ return (*x &gt; *y) ? x : y; }</pre>
+<p class="rem">⚠️ Never return the address of a local (non-static) variable.</p>
+</div>
+<div>
+<h3 id="h5-structptr"><span class="num">5.3.3</span>Structures and Pointers <span class="ref">pp. 666–669</span></h3>
+<pre class="c">struct student *ptr = &amp;s1;
+ptr-&gt;marks = 90;    /* (*ptr).marks */</pre>
+<p class="small"><code>ptr-&gt;m</code> ≡ <code>(*ptr).m</code>; the parentheses are needed because <code>.</code> binds tighter than <code>*</code>.</p>
+<h3 id="h5-structfunc"><span class="num">5.3.4</span>Structures and Functions <span class="ref">pp. 592–596</span></h3>
+<pre class="c">void show(struct student s);
+void bonus(struct student *s);
+struct student make(int r);</pre>
+<p class="small"><code>show</code> gets a copy, <code>bonus</code> an address, <code>make</code> returns a structure. By value copies the whole structure; by address changes the original. Use <code>const struct student *</code> for read-only.</p>
+</div>
+</div>
+
+<h3 id="h5-union"><span class="num">5.3.5</span>Structure vs Union <span class="ref">pp. 597–600</span></h3>
+<div class="cols w40">
+<figure><script>
+D.mem({ maxW: 280, cw: 34, ch: 28, vsize: 12,
+ items:[
+  {id:"s", x:70, y:30, name:"struct", cells:[{v:"i",w:68},{v:"f",w:68,c:"teal"},{v:"c",w:34,c:"purple"},{v:"pad",w:34,c:"grey"}]},
+  {id:"u", x:70, y:100, name:"union", cells:[{v:"i / f / c",w:68,c:"amber"}]}],
+ notes:[{x:160, y:82, text:"separate: 12 bytes", size:11},{x:150, y:118, text:"shared: 4 bytes", size:11, anchor:"start"}]});
+</script><figcaption><b>Fig H5.6</b> <code>{int i; float f; char c;}</code>, typical sizes.</figcaption></figure>
+<table class="cmp compact">
+<thead><tr><th>Basis</th><th>Structure</th><th>Union</th></tr></thead>
+<tbody>
+<tr><td>Memory</td><td>Separate location per member</td><td>All members share one location</td></tr>
+<tr><td>Size</td><td>≥ sum of members</td><td>≥ largest member</td></tr>
+<tr><td>Valid values</td><td>All members at once</td><td>Only the last one written</td></tr>
+<tr><td>Use</td><td>Records</td><td>Saving memory; one field at a time</td></tr>
+</tbody></table>
+</div>
+
+<div class="cols">
+<div>
+<h3 id="h5-enum"><span class="num">5.3.6</span>Enumeration Types <span class="ref">pp. 115–116</span></h3>
+<pre class="c">enum day {SUN, MON, TUE};   /* 0 1 2 */
+enum lvl {LOW = 10, MID};   /* MID 11 */
+enum day d = MON;</pre>
+<p class="small">Named integer constants; make code readable (<code>if (d == MON)</code>).</p>
+</div>
+<div>
+<h3 id="h5-binary"><span class="num">5.3.7</span>Processing Binary Files</h3>
+<pre class="c">fwrite(&amp;s1, sizeof s1, 1, fp); /* "wb" */
+fread(&amp;s1, sizeof s1, 1, fp);  /* "rb" */</pre>
+<p class="small">Writes or reads a whole structure as raw bytes; returns the number of items processed. Not in the textbook; see Module 6.</p>
+</div>
+</div>
+
+<h2 id="h5-review">⚡ Rules and Pitfalls</h2>
+<div class="cols">
+<div class="panel red"><h4>⚠️ Common mistakes</h4>
+<ul class="tight">
+<li>Wild, <code>NULL</code> or dangling pointer dereferenced.</li>
+<li><code>%d</code>/<code>%u</code> for addresses (use <code>%p</code>).</li>
+<li><code>malloc</code> unchecked; memory never freed.</li>
+<li>Missing <code>;</code> after a structure template.</li>
+<li><code>s.name = "Asha";</code> (use <code>strcpy</code>); <code>ptr.roll</code> on a pointer.</li>
+</ul></div>
+<div class="panel amber"><h4>⭐ Exam essentials</h4>
+<ul class="tight">
+<li><code>&amp;</code>, <code>*</code>, pointer arithmetic with diagrams.</li>
+<li>Types of pointers; pointer to pointer; pointers and arrays.</li>
+<li>malloc / calloc / realloc / free; static vs dynamic.</li>
+<li>Structure definition, access, initialisation, typedef, nesting, arrays.</li>
+<li>Structure vs union; <code>-&gt;</code>; enum.</li>
+</ul></div>
+</div>
+</section>
+
+</div>

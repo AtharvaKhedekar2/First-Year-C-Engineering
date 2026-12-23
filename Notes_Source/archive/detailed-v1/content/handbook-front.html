@@ -1,0 +1,71 @@
+<div class="module" data-m="0">
+
+<section class="cover" data-kind="handbook" data-m="1"></section>
+
+<!-- ================================================================ HOW TO USE -->
+<section class="topic" style="break-before:auto">
+<h2 id="hb-howto">📘 How to Use This Handbook</h2>
+<p>This handbook joins the six module PDFs into one book with continuous page numbers. 📌 Syllabus <b>self-learning</b> topics sit in each module's last numbered section; the syllabus says they are not examined in the end-semester exam.</p>
+
+<div class="ov-grid">
+  <div class="card"><h4>🧭 Inside every module</h4>
+    <ol>
+      <li><b>Cover</b> and <b>Overview</b>: what, why, prerequisites, objectives.</li>
+      <li><b>Contents</b> and <b>Roadmap</b>: how the topics connect.</li>
+      <li><b>Detailed notes</b>: one numbered section per syllabus topic.</li>
+      <li><b>Comparisons</b> and <b>Common mistakes</b>.</li>
+      <li><b>Exam and viva</b> questions, with a separate answers section.</li>
+      <li><b>Quick revision</b>, <b>Self-assessment</b> and <b>References</b>.</li>
+    </ol></div>
+  <div class="card"><h4>📖 Suggested way to study</h4>
+    <ol>
+      <li>Read the Overview and Roadmap first.</li>
+      <li>Work through the notes with a compiler open and try each snippet.</li>
+      <li>Answer the <b>🧠 Check</b> questions before you look at the answers.</li>
+      <li>Use the Self-assessment list to find weak topics.</li>
+      <li>Before an exam, read only the Quick revision sheets.</li>
+    </ol></div>
+</div>
+
+<h3 id="hb-legend">Visual language</h3>
+<table class="compact">
+<thead><tr><th>Icon</th><th>Meaning</th><th>Icon</th><th>Meaning</th><th>Icon</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>📖</td><td>Definition</td><td>💡</td><td>Intuition</td><td>🎯</td><td>Purpose</td></tr>
+<tr><td>⚙️</td><td>Internal working</td><td>💻</td><td>Syntax</td><td>📝</td><td>Example</td></tr>
+<tr><td>📦</td><td>Memory representation</td><td>🔄</td><td>Flowchart / dry run</td><td>🗂️</td><td>Classification</td></tr>
+<tr><td>🧩</td><td>Architecture</td><td>📊</td><td>Comparison</td><td>🔍</td><td>Explanation</td></tr>
+<tr><td>✅</td><td>Correct practice</td><td>❌</td><td>Incorrect practice</td><td>⚠️</td><td>Common mistake</td></tr>
+<tr><td>⭐</td><td>Important point</td><td>🎓</td><td>Examination focus</td><td>🎤</td><td>Viva question</td></tr>
+<tr><td>🧠</td><td>Think about it</td><td>🚀</td><td>Beyond the syllabus</td><td>📌</td><td>Remember</td></tr>
+<tr><td>⚡</td><td>Quick revision</td><td>🔗</td><td>Related concept</td><td>📚</td><td>References</td></tr>
+</tbody></table>
+
+<div class="cols">
+  <div class="box def"><div class="bt">📚 References used</div>
+    <p><b>Syllabus:</b> <i>Problem Solving Using C (1111104)</i>, Semester 1. It decides <b>what</b> is covered.</p>
+    <p><b>Textbook:</b> E. Balagurusamy, <i>Programming in ANSI C</i>, 8th Edition, McGraw Hill, 2019. It is the main source for <b>how</b> each idea is explained.</p>
+    <p class="small">The e-book copy has no printed page numbers, so every textbook reference gives the <b>PDF page</b> of that copy.</p></div>
+  <div class="box std"><div class="bt">⭐ About the C standard</div>
+    <p>Examples follow portable ISO C (C17). Where the textbook uses older or compiler-specific conventions (<code>void main()</code>, <code>gets()</code>, <code>%u</code> for addresses, fixed type sizes), the notes say so and give the standard form.</p>
+    <p class="small">Memory addresses in diagrams are illustrative. Real addresses and layouts depend on the compiler and machine.</p></div>
+</div>
+</section>
+
+<!-- ================================================================ MASTER CONTENTS -->
+<section class="topic">
+<h2 id="hb-contents" data-toc="no">📑 Contents</h2>
+<div class="toc" data-scope="all" data-levels="h1,h2" data-skip=".cover[data-kind], .module[data-m='0']"></div>
+</section>
+
+<script>
+/* In the master contents, label each module's cover title as "Module N · Title". */
+window.HOOK_BEFORE_TOC = function () {
+  document.querySelectorAll(".module[data-m]").forEach(function (mod) {
+    var m = mod.dataset.m, h = mod.querySelector("section.cover h1[id]");
+    if (m !== "0" && h) h.dataset.toc = "Module " + m + " · " + META.modules[m].title;
+  });
+};
+</script>
+
+</div>

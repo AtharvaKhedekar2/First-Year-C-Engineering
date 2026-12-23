@@ -1,0 +1,549 @@
+<div class="module" data-m="6">
+
+<section class="cover" data-m="6"></section>
+
+<!-- ================================================================ B. OVERVIEW -->
+<section class="topic" style="break-before:auto">
+<h2 id="m6-overview">📘 Module Overview</h2>
+<div class="ov-grid">
+  <div class="card"><h4>🎯 What this module teaches</h4>
+    <ul>
+      <li>What a <b>file</b> is and how a C program talks to it through a <b><code>FILE *</code></b> pointer.</li>
+      <li>The four basic operations on a text file: <b>open</b> (<code>fopen</code>), <b>write</b> (<code>fprintf</code>), <b>read</b> (<code>fscanf</code>) and <b>close</b> (<code>fclose</code>).</li>
+      <li>How to detect errors and the end of a file.</li>
+      <li>File modes, and the difference between <b>text</b> and <b>binary</b> files.</li>
+    </ul></div>
+  <div class="card"><h4>💡 Why it matters</h4>
+    <ul>
+      <li>Variables live in RAM and vanish when the program ends. Files keep data <b>permanently</b> on disk.</li>
+      <li>Large inputs (thousands of records) cannot be typed at the keyboard each run.</li>
+      <li>Reports, logs, configuration and databases are all files.</li>
+    </ul></div>
+  <div class="card tint"><h4>🧩 Prerequisites</h4>
+    <p>Module 1: <code>printf</code>/<code>scanf</code> and format specifiers (fprintf/fscanf use the same ones). Module 2: loops. Module 5: pointers and structures (<code>FILE *</code> is a pointer to a structure).</p></div>
+  <div class="card tint"><h4>🔗 Connections</h4>
+    <p>Binary files of structures (Module 5, 5.3.7). In later courses: databases, operating-system file systems, and data processing pipelines (Module 4, 4.3.4).</p></div>
+</div>
+<div class="box def"><div class="bt">🎓 Learning objectives · Course Outcome CO_06</div>
+<ol>
+  <li>Open, write, read and close a text file using <code>fopen</code>, <code>fprintf</code>, <code>fscanf</code> and <code>fclose</code>.</li>
+  <li>Check every file operation for failure and stop reading correctly at the end of a file.</li>
+  <li>Choose the correct file mode for a task.</li>
+  <li>Explain the difference between text and binary files.</li>
+</ol></div>
+<p class="small">📌 Your repository has no Module 6 programs yet; those come in Phase 2. Textbook pages are PDF pages of the e-book copy in this repository.</p>
+</section>
+
+<section class="topic">
+<h2 id="m6-contents" data-toc="no">📑 Contents</h2>
+<div class="toc"></div>
+</section>
+
+<!-- ================================================================ D. ROADMAP -->
+<section class="topic">
+<h2 id="m6-roadmap">🗺️ Module Roadmap</h2>
+<figure class="figbox"><script>
+D.chain({ w: 108, h: 58, gap: 24, size: 11.5,
+ steps: [
+  {text:"FILE *fp", sub:"6.1.1", c:"navy"},
+  {text:"fopen", sub:"open · 6.1.2", c:"sblue"},
+  {text:"fprintf", sub:"write · 6.1.3", c:"steal"},
+  {text:"fscanf", sub:"read · 6.1.4", c:"samber"},
+  {text:"fclose", sub:"close · 6.1.5", c:"spurple"}
+ ]});
+</script><figcaption><b>Figure 6.0</b> The life cycle of every file operation. Error checks (6.1.6) surround each step; modes and file types (6.2) decide how <code>fopen</code> is called.</figcaption></figure>
+<div class="box key"><div class="bt">⭐ The big idea of this module</div>
+<p>A file is used exactly like the keyboard and screen, with one extra argument: the <b>file pointer</b>. <code>printf(…)</code> becomes <code>fprintf(fp, …)</code> and <code>scanf(…)</code> becomes <code>fscanf(fp, …)</code>. You only have to <b>open</b> the file first and <b>close</b> it at the end.</p></div>
+</section>
+
+<!-- ================================================================ 6.1 BASIC FILE OPERATIONS -->
+<section class="topic">
+<span class="part-tag">Syllabus 6.1</span>
+<h2 id="m6-basic"><span class="num">6.1</span>Basic File Operations</h2>
+<p class="syl-line"><b>Syllabus:</b> Opening, reading, writing and closing a .txt file using fopen(), fscanf(), fprintf() and fclose() · <b>Textbook:</b> Ch 13 "File Management in C", pp. 689–707</p>
+
+<h3 id="m6-file"><span class="num">6.1.1</span>Files, Streams and the FILE Pointer</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 689–692)</div>
+<p>A <b>file</b> is a named place on disk (secondary storage) where a group of related data is stored. A C program reaches a file through a <b>stream</b> represented by a pointer of type <b><code>FILE *</code></b>. <code>FILE</code> is a structure defined in <code>&lt;stdio.h&gt;</code> that holds everything the library needs to know about the open file.</p></div>
+<figure><script>
+D.flow({ maxW: 620, size: 11,
+ nodes: [
+  {id:"p", t:"box", x:60, y:50, w:110, h:54, text:"Your program\nfprintf / fscanf", c:"sblue"},
+  {id:"f", t:"box", x:200, y:50, w:100, h:54, text:"FILE *fp\n(stream)", c:"steal"},
+  {id:"b", t:"box", x:340, y:50, w:110, h:54, text:"Buffer\nin memory", c:"amber"},
+  {id:"o", t:"box", x:470, y:50, w:90, h:54, text:"Operating\nsystem", c:"grey"},
+  {id:"d", t:"box", x:585, y:50, w:80, h:54, text:"Disk\nmarks.txt", c:"spurple"}
+ ],
+ edges: [ {f:"p",t:"f",both:true}, {f:"f",t:"b",both:true}, {f:"b",t:"o",both:true}, {f:"o",t:"d",both:true} ]});
+</script><figcaption><b>Figure 6.1</b> File handling architecture. Writes collect in a <b>buffer</b> and reach the disk in blocks; <code>fclose</code> (or <code>fflush</code>) pushes out whatever is left.</figcaption></figure>
+<div class="cols">
+<div>
+<div class="lbl">🗂️ Three standard streams (always open)</div>
+<table class="cmp compact small"><thead><tr><th>Stream</th><th>Connected to</th><th>Used by</th></tr></thead><tbody>
+<tr><td><code>stdin</code></td><td>Keyboard</td><td><code>scanf</code>, <code>getchar</code></td></tr>
+<tr><td><code>stdout</code></td><td>Screen</td><td><code>printf</code>, <code>putchar</code></td></tr>
+<tr><td><code>stderr</code></td><td>Screen (errors)</td><td><code>fprintf(stderr, …)</code></td></tr></tbody></table>
+<p class="small"><code>printf(…)</code> is the same as <code>fprintf(stdout, …)</code>. Files are simply more streams.</p>
+</div>
+<div>
+<div class="lbl">⚙️ To use a file, the program must state (textbook p. 691)</div>
+<ol class="small">
+<li><b>Filename</b>: e.g. <code>"marks.txt"</code>, or a path such as <code>"data/marks.txt"</code>.</li>
+<li><b>Data structure</b>: a <code>FILE *</code> variable.</li>
+<li><b>Purpose</b>: read, write or append, given as the <b>mode</b>.</li>
+</ol>
+<p class="small">The basic operations: naming, opening, reading, writing and closing (textbook p. 690).</p>
+</div></div>
+
+<h3 id="m6-fopen"><span class="num">6.1.2</span>Opening a File: fopen()</h3>
+<div class="cols w60">
+<div>
+<pre class="c syn" data-label="Syntax">FILE *«fp»;
+«fp» = fopen("«filename»", "«mode»");</pre>
+<pre class="c" data-label="Fragment">FILE *fp = fopen("marks.txt", "w");
+if (fp == NULL) {
+    printf("Cannot open file\n");
+    return 1;
+}</pre>
+<ul class="small">
+<li><code>fopen</code> returns a pointer to a <code>FILE</code> on success, or <b><code>NULL</code></b> on failure (textbook p. 704).</li>
+<li>Both the name and the mode are <b>strings</b>: <code>"w"</code>, not <code>'w'</code>.</li>
+<li>Always test for <code>NULL</code> before using <code>fp</code>.</li>
+</ul></div>
+<div>
+<table class="cmp compact small"><thead><tr><th>Mode</th><th>File exists</th><th>File missing</th></tr></thead><tbody>
+<tr><td><code>"r"</code> read</td><td>Opened, contents safe</td><td><b>Fails</b> (NULL)</td></tr>
+<tr><td><code>"w"</code> write</td><td>Contents <b>erased</b></td><td>Created</td></tr>
+<tr><td><code>"a"</code> append</td><td>Writes go to the <b>end</b></td><td>Created</td></tr></tbody></table>
+<p class="small">The full mode table (with <code>+</code> and <code>b</code>) is in 6.2.2.</p>
+<div class="box warn"><div class="bt">⚠️ Why fopen fails</div>
+<ul class="small"><li>Mode <code>"r"</code> and the file does not exist (or the name is misspelt).</li>
+<li>The folder does not exist or is read-only.</li>
+<li>No permission, or too many files open.</li></ul></div>
+</div></div>
+
+<h3 id="m6-fprintf"><span class="num">6.1.3</span>Writing to a File: fprintf()</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook p. 700)</div>
+<p><b><code>fprintf</code></b> writes formatted data to a file. It works exactly like <code>printf</code>, except that its <b>first argument is the file pointer</b>. It returns the number of characters written, or a negative value on error.</p></div>
+<div class="cols">
+<div>
+<pre class="c syn" data-label="Syntax">fprintf(«fp», "«control string»",
+        «list»);</pre>
+<pre class="c" data-label="Fragment">int roll = 101;
+float m = 88.5f;
+char name[] = "Asha";
+fprintf(fp, "%d %s %.1f\n",
+        roll, name, m);</pre>
+</div>
+<div>
+<div class="lbl">📦 What the file contains</div>
+<div class="out">101 Asha 88.5</div>
+<ul class="small">
+<li>Numbers are written as <b>characters</b>: 101 becomes the three characters '1', '0', '1'. That is what makes it a <b>text</b> file you can open in any editor.</li>
+<li>Write a separator (space or <code>\n</code>) between values, or they run together and cannot be read back.</li>
+<li>Other writers: <code>fputc(ch, fp)</code> one character, <code>fputs(str, fp)</code> one string.</li>
+</ul></div></div>
+
+<h3 id="m6-fscanf"><span class="num">6.1.4</span>Reading from a File: fscanf()</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 700–701)</div>
+<p><b><code>fscanf</code></b> reads formatted data from a file, like <code>scanf</code> with the file pointer first. It returns the <b>number of items successfully read</b>, or <b><code>EOF</code></b> if the input ends (or fails) before the first item is converted.</p></div>
+<div class="cols">
+<div>
+<pre class="c syn" data-label="Syntax">fscanf(«fp», "«control string»",
+       «addresses»);</pre>
+<pre class="c" data-label="Fragment: read every record">int roll;
+char name[20];
+float m;
+while (fscanf(fp, "%d %19s %f",
+              &amp;roll, name, &amp;m) == 3)
+    printf("%d %s %.1f\n",
+           roll, name, m);</pre>
+</div>
+<div>
+<div class="lbl">⚙️ How the loop works</div>
+<ol class="small">
+<li>Each call reads the next three values from the current file position and moves the position forward.</li>
+<li>It returns <b>3</b> when a full record was read, so the body runs.</li>
+<li>At the end of the file it returns <code>EOF</code> (or less than 3 for a broken record), so the loop stops.</li>
+</ol>
+<div class="box ok"><div class="bt">✅ Rule</div>
+<p class="small">Read with the <b>same format</b> that was used to write (textbook p. 701), pass <b>addresses</b> (<code>&amp;roll</code>, but <code>name</code> without <code>&amp;</code>), and control the loop with the <b>return value</b>.</p></div>
+<p class="small">Other readers: <code>fgetc(fp)</code> one character (returns <code>EOF</code> at the end), <code>fgets(buf, n, fp)</code> one line (returns <code>NULL</code> at the end).</p>
+</div></div>
+
+<h3 id="m6-fclose"><span class="num">6.1.5</span>Closing a File: fclose() and the Complete Cycle</h3>
+<div class="cols">
+<div>
+<div class="box def"><div class="bt">📖 Definition (textbook p. 693)</div>
+<p class="small"><b><code>fclose(fp)</code></b> closes the file: it <b>flushes</b> any data still in the buffer to the disk, releases the resources held by the stream, and breaks the link between <code>fp</code> and the file. It returns 0 on success and <code>EOF</code> on error.</p></div>
+<div class="lbl">🎯 Why close?</div>
+<ul class="small">
+<li>Unflushed data can be <b>lost</b> if the program crashes before the file is closed.</li>
+<li>The number of files open at once is limited.</li>
+<li>To reopen the same file in a different mode (write, then read), close it first.</li>
+<li>Files are closed automatically when the program ends normally, but closing explicitly is good practice (textbook p. 694).</li>
+</ul></div>
+<figure style="margin:0"><script>
+D.flow({ maxW: 280, size: 10.5,
+ nodes: [
+  {id:"s", t:"term", x:130, y:20, w:90, h:30, text:"Start"},
+  {id:"o", t:"proc", x:130, y:72, w:170, h:32, text:"fp = fopen(name, mode)"},
+  {id:"d", t:"dec", x:130, y:140, w:130, h:52, text:"fp == NULL ?"},
+  {id:"e", t:"io", x:270, y:140, w:90, h:32, text:"error msg", size:10},
+  {id:"rw", t:"proc", x:130, y:210, w:170, h:32, text:"fprintf / fscanf loop"},
+  {id:"c", t:"proc", x:130, y:265, w:120, h:32, text:"fclose(fp)"},
+  {id:"t", t:"term", x:130, y:318, w:90, h:30, text:"End"}
+ ],
+ edges: [ {f:"s",t:"o"}, {f:"o",t:"d"}, {f:"d",t:"e",label:"True"}, {f:"d",t:"rw",label:"False"},
+  {f:"rw",t:"c"}, {f:"c",t:"t"}, {f:"e",t:"t",fs:"b",ts:"r",via:[[270,318]]} ]});
+</script><figcaption><b>Figure 6.2</b> Flowchart of every file operation.</figcaption></figure>
+</div>
+<pre class="c" data-label="Complete program: write records to a text file, then read them back">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    FILE *fp;
+    int roll, i;
+    char name[20];
+    float m;
+
+    fp = fopen("marks.txt", "w");          /* 1. open for writing      */
+    if (fp == NULL) { printf("Cannot create file\n"); return 1; }
+    for (i = 1; i &lt;= 3; i++) {
+        printf("Roll, name, marks: ");
+        scanf("%d %19s %f", &amp;roll, name, &amp;m);       /* keyboard    */
+        fprintf(fp, "%d %s %.1f\n", roll, name, m); /* 2. to file  */
+    }
+    fclose(fp);                            /* 3. flush and close       */
+
+    fp = fopen("marks.txt", "r");          /* 4. reopen for reading    */
+    if (fp == NULL) { printf("Cannot open file\n"); return 1; }
+    while (fscanf(fp, "%d %19s %f", &amp;roll, name, &amp;m) == 3) /* 5.  */
+        printf("%d %-10s %5.1f\n", roll, name, m);
+    fclose(fp);                            /* 6. close again           */
+    return 0;
+}</pre>
+<div class="cols">
+<div><div class="lbl">📦 marks.txt after the run</div>
+<div class="out">101 Asha 88.5
+102 Ravi 72.0
+103 Neha 91.0</div></div>
+<div><div class="lbl">🖥️ Screen output (reading part)</div>
+<div class="out">101 Asha        88.5
+102 Ravi        72.0
+103 Neha        91.0</div></div></div>
+
+<h3 id="m6-errors"><span class="num">6.1.6</span>Error Handling and End of File</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 703–704)</div>
+<p>File operations can fail: a missing file, a full disk, reading past the end, writing to a file opened for reading. C reports these through <b>return values</b> and two status functions: <b><code>feof(fp)</code></b> is non-zero once a read has hit the end of the file, and <b><code>ferror(fp)</code></b> is non-zero if an error has occurred on the stream.</p></div>
+<div class="rw"><div class="bad"><div class="h">❌ Loop controlled by feof</div><pre class="c">while (!feof(fp)) {
+    fscanf(fp, "%d", &amp;x);
+    printf("%d\n", x);
+}</pre><p><code>feof</code> becomes true only <b>after</b> a read fails, so the last value is usually printed <b>twice</b>.</p></div>
+<div class="good"><div class="h">✅ Loop controlled by the read</div><pre class="c">while (fscanf(fp, "%d", &amp;x) == 1)
+    printf("%d\n", x);
+if (ferror(fp))
+    printf("Read error\n");</pre><p>Stop when a read fails; then use <code>feof</code>/<code>ferror</code> to find out why.</p></div></div>
+<table class="cmp compact">
+<thead><tr><th>Function</th><th>Success</th><th>Failure / end</th></tr></thead>
+<tbody>
+<tr><td><code>fopen</code></td><td>A <code>FILE *</code></td><td><code>NULL</code></td></tr>
+<tr><td><code>fprintf</code></td><td>Characters written</td><td>Negative value</td></tr>
+<tr><td><code>fscanf</code></td><td>Items read</td><td>Fewer items, or <code>EOF</code></td></tr>
+<tr><td><code>fgetc</code> / <code>getc</code></td><td>The character (as <code>int</code>)</td><td><code>EOF</code></td></tr>
+<tr><td><code>fgets</code></td><td>The buffer</td><td><code>NULL</code></td></tr>
+<tr><td><code>fclose</code></td><td>0</td><td><code>EOF</code></td></tr>
+</tbody></table>
+<p class="small">📏 Store the result of <code>fgetc</code> in an <b><code>int</code></b>, not a <code>char</code>, so that <code>EOF</code> (a negative int) can be told apart from every real character.</p>
+</section>
+
+<!-- ================================================================ 6.2 SELF-LEARNING -->
+<section class="topic">
+<span class="part-tag sl">Self-learning · not examined in the end-semester exam (syllabus p. 4)</span>
+<h2 id="m6-self"><span class="num">6.2</span>Purpose, File Modes and File Types</h2>
+<p class="syl-line"><b>Syllabus:</b> Purpose of file handling in C, difference between text and binary files, file modes · <b>Textbook:</b> Ch 13 pp. 689–693 (text vs binary files are not in the textbook)</p>
+
+<h3 id="m6-purpose"><span class="num">6.2.1</span>Purpose of File Handling</h3>
+<div class="cols">
+<div>
+<p class="small">Console I/O (<code>scanf</code>/<code>printf</code>) has two problems (textbook p. 689):</p>
+<ol class="small">
+<li>Handling <b>large volumes</b> of data through the keyboard and screen is slow and error-prone.</li>
+<li>All data is <b>lost</b> when the program ends or the computer is switched off.</li>
+</ol>
+<p class="small">Files solve both: data is stored <b>permanently</b> on disk and can be read again any number of times, by this program or another.</p>
+</div>
+<table class="cmp compact small">
+<thead><tr><th>Basis</th><th>Variables (RAM)</th><th>Files (disk)</th></tr></thead>
+<tbody>
+<tr><td>Lifetime</td><td>Until the program ends</td><td>Permanent, until deleted</td></tr>
+<tr><td>Capacity</td><td>Limited by RAM</td><td>Large</td></tr>
+<tr><td>Speed</td><td>Very fast</td><td>Slower (disk access)</td></tr>
+<tr><td>Sharing</td><td>Only within the program</td><td>Between programs and runs</td></tr>
+</tbody></table></div>
+
+<h3 id="m6-modes"><span class="num">6.2.2</span>File Modes</h3>
+<table class="cmp">
+<thead><tr><th>Mode</th><th>Purpose</th><th>If the file exists</th><th>If the file does not exist</th><th>Position</th></tr></thead>
+<tbody>
+<tr><td><code>"r"</code></td><td>Read only</td><td>Opened, unchanged</td><td>Error: returns <code>NULL</code></td><td>Start</td></tr>
+<tr><td><code>"w"</code></td><td>Write only</td><td><b>Erased</b> (truncated to zero length)</td><td>Created</td><td>Start</td></tr>
+<tr><td><code>"a"</code></td><td>Append only</td><td>Kept; every write goes to the end</td><td>Created</td><td>End</td></tr>
+<tr><td><code>"r+"</code></td><td>Read and write</td><td>Opened, unchanged</td><td>Error: returns <code>NULL</code></td><td>Start</td></tr>
+<tr><td><code>"w+"</code></td><td>Write and read</td><td><b>Erased</b></td><td>Created</td><td>Start</td></tr>
+<tr><td><code>"a+"</code></td><td>Read and append</td><td>Kept; writes go to the end</td><td>Created</td><td>Reading may start anywhere; writes at end</td></tr>
+</tbody></table>
+<div class="cols">
+<div>
+<ul class="small">
+<li>Adding <b><code>b</code></b> opens the file in <b>binary</b> mode: <code>"rb"</code>, <code>"wb"</code>, <code>"ab"</code>, <code>"r+b"</code> (or <code>"rb+"</code>), <code>"w+b"</code>, <code>"a+b"</code>.</li>
+<li>C11 adds <b><code>x</code></b>: <code>"wx"</code> fails if the file already exists, protecting it from being erased.</li>
+<li>With a <code>+</code> mode, call <code>fflush</code> or <code>fseek</code> between switching from writing to reading (and the reverse).</li>
+</ul></div>
+<figure style="margin:0"><script>
+D.tree({ maxW: 300, size: 10.5, gapX: 6, gapY: 30,
+ root: {text:"Which mode?", c:"navy", kids:[
+  {text:"only read\n\"r\"", c:"sblue"},
+  {text:"new content\n\"w\"", c:"sred"},
+  {text:"add to end\n\"a\"", c:"steal"},
+  {text:"update\n\"r+\"", c:"spurple"}
+ ]}});
+</script><figcaption><b>Figure 6.3</b> Choosing a mode. Red = destroys old content.</figcaption></figure>
+</div>
+
+<h3 id="m6-textbin" style="break-before:page"><span class="num">6.2.3</span>Text Files vs Binary Files</h3>
+<p class="small">Not in the textbook. Binary file I/O with <code>fread</code>/<code>fwrite</code> is shown in Module 5, 5.3.7.</p>
+<div class="cols">
+<figure style="margin:0"><script>
+D.mem({ maxW: 300, cw: 30, ch: 28, vsize: 11,
+ items:[
+  {id:"t", x:70, y:30, name:"text", cells:[{v:"'1'"},{v:"'2'"},{v:"'3'"},{v:"'4'"},{v:"'5'"},{v:"\\n",c:"grey"}]},
+  {id:"b", x:70, y:100, name:"binary", c:"purple", cells:[{v:"39",w:30},{v:"30",w:30},{v:"00",w:30},{v:"00",w:30}]}],
+ notes:[{x:160, y:76, text:"fprintf: 6 characters, readable", size:10},
+        {x:130, y:146, text:"fwrite: 4 raw bytes (hex)", size:10}]});
+</script><figcaption><b>Figure 6.4</b> The int 12345 stored both ways (4-byte, little-endian int assumed for the binary row).</figcaption></figure>
+<div>
+<div class="box def"><div class="bt">📖 Definitions</div>
+<p class="small">A <b>text file</b> stores data as readable characters, organised in lines ending with a newline. A <b>binary file</b> stores data as the raw bytes of its in-memory representation, with no conversion.</p></div>
+<div class="classification">
+<p class="small">🗂️ Files can also be classified by <b>access</b>: <b>sequential</b> (read in order from start to end, as with <code>fscanf</code>) and <b>random</b> (jump to any position with <code>fseek</code>; textbook p. 707).</p></div>
+</div></div>
+<table class="cmp">
+<thead><tr><th>Basis</th><th>Text file</th><th>Binary file</th></tr></thead>
+<tbody>
+<tr><td>Content</td><td>Characters (digits, letters, <code>\n</code>)</td><td>Raw bytes, exactly as in memory</td></tr>
+<tr><td>Readable in an editor</td><td>Yes</td><td>No</td></tr>
+<tr><td>Typical functions</td><td><code>fprintf</code>, <code>fscanf</code>, <code>fgets</code>, <code>fputs</code></td><td><code>fwrite</code>, <code>fread</code></td></tr>
+<tr><td>Mode</td><td><code>"r"</code>, <code>"w"</code>, <code>"a"</code></td><td><code>"rb"</code>, <code>"wb"</code>, <code>"ab"</code></td></tr>
+<tr><td>Size of the number 12345</td><td>5 characters (+ separator)</td><td><code>sizeof(int)</code> bytes, whatever the value</td></tr>
+<tr><td>Newline handling</td><td>May be translated (e.g. <code>\n</code> ↔ CR LF on Windows)</td><td>No translation</td></tr>
+<tr><td>Speed and size</td><td>Slower (conversion), often larger</td><td>Faster, compact</td></tr>
+<tr><td>Portability</td><td>High: any program or machine can read it</td><td>Low: depends on type sizes, padding and byte order</td></tr>
+<tr><td>Examples</td><td><code>.txt</code>, <code>.c</code>, <code>.csv</code></td><td><code>.exe</code>, <code>.jpg</code>, <code>.dat</code> record files</td></tr>
+</tbody></table>
+
+<h3 id="m6-more"><span class="num">6.2.4</span>Other File Functions</h3>
+<p class="small">🔵 Additional understanding, beyond the syllabus list but in the textbook.</p>
+<table class="cmp compact">
+<thead><tr><th>Function</th><th>Purpose</th><th>Textbook</th></tr></thead>
+<tbody>
+<tr><td><code>getc(fp)</code> / <code>putc(c, fp)</code></td><td>Read / write one character (same as <code>fgetc</code>/<code>fputc</code>)</td><td>p. 694</td></tr>
+<tr><td><code>getw(fp)</code> / <code>putw(n, fp)</code></td><td>Read / write one int. <b>Not standard C</b> (old UNIX); use <code>fscanf</code>/<code>fprintf</code> or <code>fread</code>/<code>fwrite</code> instead</td><td>p. 697</td></tr>
+<tr><td><code>ftell(fp)</code></td><td>Current position in bytes from the start (<code>long</code>)</td><td>p. 707</td></tr>
+<tr><td><code>fseek(fp, offset, origin)</code></td><td>Move the position; origin = <code>SEEK_SET</code>, <code>SEEK_CUR</code> or <code>SEEK_END</code></td><td>p. 708</td></tr>
+<tr><td><code>rewind(fp)</code></td><td>Go back to the start of the file</td><td>p. 707</td></tr>
+<tr><td><code>fflush(fp)</code></td><td>Write the buffer of an output stream to the file now</td><td>–</td></tr>
+</tbody></table>
+</section>
+
+<!-- ================================================================ F. COMPARISONS -->
+<section class="topic">
+<h2 id="m6-compare">📊 Important Comparisons</h2>
+<p class="small">Already covered in the topic sections: variables vs files (6.2.1) · file modes (6.2.2) · text vs binary files (6.2.3).</p>
+<table class="cmp">
+<thead><tr><th>Pair</th><th>First</th><th>Second</th></tr></thead>
+<tbody>
+<tr><td><code>printf</code> vs <code>fprintf</code></td><td>Writes to the screen (<code>stdout</code>)</td><td>Writes to any stream; file pointer is the first argument</td></tr>
+<tr><td><code>scanf</code> vs <code>fscanf</code></td><td>Reads from the keyboard (<code>stdin</code>)</td><td>Reads from any stream; file pointer is the first argument</td></tr>
+<tr><td><code>"w"</code> vs <code>"a"</code></td><td>Erases the old content, writes from the start</td><td>Keeps the old content, writes at the end</td></tr>
+<tr><td><code>"r"</code> vs <code>"r+"</code></td><td>Read only</td><td>Read and write, file must exist</td></tr>
+<tr><td><code>fscanf</code> vs <code>fgets</code></td><td>Reads formatted values; <code>%s</code> stops at whitespace</td><td>Reads a whole line (with spaces) into a string</td></tr>
+<tr><td><code>feof</code> vs <code>ferror</code></td><td>True after a read reached the end of file</td><td>True after a read/write error</td></tr>
+<tr><td><code>EOF</code> vs <code>NULL</code></td><td>An <code>int</code> constant (negative) returned by character/format reads at end or error</td><td>A null pointer returned by <code>fopen</code>, <code>fgets</code> on failure</td></tr>
+<tr><td>Sequential vs random access</td><td>Read in order from the start</td><td>Jump to a position with <code>fseek</code></td></tr>
+</tbody></table>
+</section>
+
+<!-- ================================================================ G. MISTAKES -->
+<section class="topic">
+<h2 id="m6-mistakes">⚠️ Common Mistakes and How to Avoid Them</h2>
+<div class="rw"><div class="bad"><div class="h">❌ Not checking fopen</div><pre class="c">FILE *fp = fopen("data.txt", "r");
+fscanf(fp, "%d", &amp;n);</pre><p>If the file is missing, <code>fp</code> is <code>NULL</code> and the program crashes.</p></div>
+<div class="good"><div class="h">✅ Check, then use</div><pre class="c">FILE *fp = fopen("data.txt", "r");
+if (fp == NULL) {
+    printf("Cannot open\n");
+    return 1;
+}</pre></div></div>
+<div class="rw"><div class="bad"><div class="h">❌ Opening with "w" to add data</div><pre class="c">fp = fopen("log.txt", "w");
+fprintf(fp, "new entry\n");</pre><p>Every run <b>erases</b> the earlier log.</p></div>
+<div class="good"><div class="h">✅ Use "a" to append</div><pre class="c">fp = fopen("log.txt", "a");
+fprintf(fp, "new entry\n");</pre></div></div>
+<table class="compact small">
+<thead><tr><th>Mistake</th><th>Why it happens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Forgetting the file pointer: <code>fprintf("%d", x)</code></td><td>Habit from <code>printf</code></td><td><code>fprintf(fp, "%d", x)</code></td></tr>
+<tr><td>Mode as a character: <code>fopen("a.txt", 'r')</code></td><td>Confusing char and string</td><td>Use double quotes: <code>"r"</code></td></tr>
+<tr><td><code>while (!feof(fp))</code> as the read loop</td><td>Expecting feof to look ahead</td><td>Loop on the read's return value</td></tr>
+<tr><td>Not closing a file before reopening or ending</td><td>Assuming data is already on disk</td><td>Always <code>fclose(fp)</code></td></tr>
+<tr><td>Writing values with no separator</td><td><code>fprintf(fp, "%d%d", a, b)</code> gives "1223"</td><td>Write spaces or newlines between values</td></tr>
+<tr><td>Reading with a different format than writing</td><td>Changing one side only</td><td>Use matching format strings</td></tr>
+<tr><td>Backslashes in a Windows path: <code>"C:\new\data.txt"</code></td><td><code>\n</code> is an escape sequence</td><td>Write <code>"C:\\new\\data.txt"</code> or <code>"C:/new/data.txt"</code></td></tr>
+<tr><td>Using <code>fp</code> after <code>fclose(fp)</code></td><td>Thinking the pointer still works</td><td>Reopen the file first</td></tr>
+</tbody></table>
+</section>
+
+<!-- ================================================================ H. EXAM & VIVA -->
+<section class="topic">
+<h2 id="m6-exam">🎓 Examination and Viva Preparation</h2>
+<p class="small">Practice questions written for this module. They are <b>not</b> previous-year questions.</p>
+<div class="cols">
+<div>
+<div class="lbl">Short-answer (2–5 marks)</div>
+<ol class="small">
+<li>What is a file? Why is file handling needed? <span class="tag sa">6.1.1</span></li>
+<li>Explain <code>fopen</code> with its syntax and return value. <span class="tag sa">6.1.2</span></li>
+<li>Differentiate between <code>fprintf</code> and <code>printf</code>. <span class="tag sa">6.1.3</span></li>
+<li>What does <code>fscanf</code> return? How is it used to detect the end of a file? <span class="tag sa">6.1.4</span></li>
+<li>Why should a file be closed? <span class="tag sa">6.1.5</span></li>
+</ol>
+<div class="lbl">Long-answer (8–10 marks)</div>
+<ol class="small">
+<li>Explain the steps of file handling in C with a program that writes and reads student records. <span class="tag la">6.1</span></li>
+<li>Explain error handling during file operations. <span class="tag la">6.1.6</span></li>
+</ol></div>
+<div>
+<div class="lbl">Reasoning / application</div>
+<ol class="small">
+<li>A program opens a file with <code>"w"</code> each time it runs. Why does the file contain only the last run's data? <span class="tag re">reason</span></li>
+<li>Why does a <code>while (!feof(fp))</code> loop print the last value twice? <span class="tag re">reason</span></li>
+<li>Write the numbers 1 to 10 to a file, then read them back and print their sum. <span class="tag ap">apply</span></li>
+<li>Copy the contents of one text file to another. <span class="tag ap">apply</span></li>
+<li>Count the characters, words and lines in a text file. <span class="tag ap">apply</span></li>
+</ol></div></div>
+<h3 id="m6-viva" data-toc="no">🎤 Viva questions</h3>
+<div class="cols">
+<div>
+<div class="qa"><div class="q"><span class="n">V1</span>Which header declares the file functions?</div><div class="a"><code>&lt;stdio.h&gt;</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V2</span>What is <code>FILE</code>?</div><div class="a">A structure type in stdio.h that describes an open stream.</div></div>
+<div class="qa"><div class="q"><span class="n">V3</span>What does <code>fopen</code> return on failure?</div><div class="a"><code>NULL</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V4</span>What happens if a file opened with <code>"r"</code> does not exist?</div><div class="a"><code>fopen</code> fails and returns <code>NULL</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V5</span>What happens to an existing file opened with <code>"w"</code>?</div><div class="a">Its contents are erased.</div></div>
+<div class="qa"><div class="q"><span class="n">V6</span>What is <code>EOF</code>?</div><div class="a">A negative int constant meaning end of file (or error).</div></div>
+</div>
+<div>
+<div class="qa"><div class="q"><span class="n">V7</span>Name the three standard streams.</div><div class="a"><code>stdin</code>, <code>stdout</code>, <code>stderr</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V8</span>What does <code>fclose</code> do?</div><div class="a">Flushes the buffer and closes the file.</div></div>
+<div class="qa"><div class="q"><span class="n">V9</span>What does <code>"a"</code> mode do?</div><div class="a">Adds data at the end, keeping old content; creates the file if needed.</div></div>
+<div class="qa"><div class="q"><span class="n">V10</span>Text or binary: which is human-readable?</div><div class="a">Text.</div></div>
+<div class="qa"><div class="q"><span class="n">V11</span>How do you open a file in binary mode?</div><div class="a">Add <code>b</code> to the mode: <code>"rb"</code>, <code>"wb"</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V12</span>Which function moves to any position in a file?</div><div class="a"><code>fseek</code>.</div></div>
+</div></div>
+<div class="cols">
+<div>
+<h3 id="m6-check" data-toc="no">🧠 Conceptual understanding check</h3>
+<ol class="small">
+<li>A file contains <code>10 20 abc 30</code>. How many times does <code>while (fscanf(fp, "%d", &amp;x) == 1)</code> run, and why does it stop?</li>
+<li>A program writes data with <code>fprintf</code> but crashes before <code>fclose</code>. Why might the file be empty or incomplete?</li>
+<li>Why should the result of <code>fgetc</code> be stored in an <code>int</code>?</li>
+</ol>
+</div>
+<div>
+<h3 id="m6-answers" data-toc="no">Answers</h3>
+<ol class="small">
+<li><b>Twice</b> (10, 20). At <code>abc</code>, <code>%d</code> cannot convert, so <code>fscanf</code> returns 0 and the loop stops (30 is never read).</li>
+<li>The data was still in the <b>buffer</b> in memory. Only <code>fclose</code> (or <code>fflush</code>, or a normal program exit) writes it to the disk.</li>
+<li><code>EOF</code> is a negative <code>int</code>; a <code>char</code> cannot hold all 256 character values <b>and</b> <code>EOF</code>.</li>
+</ol>
+</div></div>
+</section>
+
+<!-- ================================================================ I. QUICK REVISION -->
+<section class="topic">
+<h2 id="m6-revision">⚡ Quick Revision Sheet</h2>
+<div class="rev">
+<div class="rb"><h4>📂 The cycle</h4>
+<pre class="c">FILE *fp = fopen("f.txt", "w");
+if (fp == NULL) { /* error */ }
+fprintf(fp, "%d %s\n", n, s);
+fclose(fp);</pre>
+<ul><li>Open → check NULL → read/write → close.</li></ul></div>
+<div class="rb"><h4>📖 Reading</h4>
+<pre class="c">fp = fopen("f.txt", "r");
+while (fscanf(fp, "%d", &amp;x) == 1)
+    sum += x;
+fclose(fp);</pre>
+<ul><li>Loop on the return value, not on <code>feof</code>.</li>
+<li>Same format as used for writing.</li></ul></div>
+<div class="rb"><h4>🔑 Modes</h4><ul>
+<li><code>r</code> read (must exist) · <code>w</code> write (erases) · <code>a</code> append.</li>
+<li><code>+</code> adds the other direction: <code>r+</code>, <code>w+</code>, <code>a+</code>.</li>
+<li><code>b</code> = binary: <code>rb</code>, <code>wb</code>, <code>ab</code>.</li></ul></div>
+<div class="rb"><h4>⚠️ Return values</h4><ul>
+<li><code>fopen</code>: <code>NULL</code> on failure.</li>
+<li><code>fscanf</code>: items read, or <code>EOF</code>.</li>
+<li><code>fgetc</code>: <code>EOF</code> at end (store in <code>int</code>).</li>
+<li><code>fgets</code>: <code>NULL</code> at end. <code>fclose</code>: 0 or <code>EOF</code>.</li></ul></div>
+<div class="rb"><h4>📄 Text vs binary</h4><ul>
+<li>Text: characters, readable, portable, <code>fprintf</code>/<code>fscanf</code>.</li>
+<li>Binary: raw bytes, compact, fast, <code>fwrite</code>/<code>fread</code>.</li></ul></div>
+<div class="rb"><h4>🧰 Extras</h4><ul>
+<li><code>fgetc/fputc</code>, <code>fgets/fputs</code>.</li>
+<li><code>ftell</code>, <code>fseek</code>, <code>rewind</code> for random access.</li>
+<li><code>feof</code>, <code>ferror</code> to find out why a read stopped.</li></ul></div>
+</div>
+</section>
+
+<!-- ================================================================ J. SELF-ASSESSMENT -->
+<section class="topic">
+<h2 id="m6-self-assess">✅ Self-Assessment Checklist</h2>
+<div class="cols">
+<div>
+<div class="check-group">Basic operations (6.1)</div>
+<ul class="check">
+<li>I can explain what <code>FILE *</code> is and draw the file handling architecture.</li>
+<li>I can open a file and handle a <code>NULL</code> return.</li>
+<li>I can write formatted records with <code>fprintf</code>.</li>
+<li>I can read all records with an <code>fscanf</code> loop that stops correctly.</li>
+<li>I can explain why and when to call <code>fclose</code>.</li>
+<li>I can explain why <code>while (!feof(fp))</code> is wrong.</li>
+</ul></div>
+<div>
+<div class="check-group">Self-learning (6.2)</div>
+<ul class="check">
+<li>I can state two reasons for using files.</li>
+<li>I can fill in the mode table from memory, including what happens to existing files.</li>
+<li>I can compare text and binary files on five points.</li>
+<li>I can name the functions for random access.</li>
+</ul></div></div>
+</section>
+
+<!-- ================================================================ K. REFERENCES -->
+<section class="topic">
+<h2 id="m6-refs">📚 References</h2>
+<p class="small">Textbook: E Balagurusamy, <i>Programming in ANSI C</i>, 8th Edition, McGraw Hill Education (India), 2019. Page numbers are <b>PDF pages</b> of the e-book copy in this repository, which has no printed page numbers.</p>
+<table class="refs compact small">
+<thead><tr><th>Notes section</th><th>Textbook chapter → section</th><th>PDF pages</th></tr></thead>
+<tbody>
+<tr><td>6.1.1</td><td>Ch 13 File Management in C → Introduction; Defining and Opening a File</td><td>689 – 692</td></tr>
+<tr><td>6.1.2</td><td>Ch 13 → Defining and Opening a File</td><td>690 – 693</td></tr>
+<tr><td>6.1.3 – 6.1.4</td><td>Ch 13 → Input/Output Operations on Files: The fprintf and fscanf Functions (Fig. 13.3)</td><td>700 – 703</td></tr>
+<tr><td>6.1.5</td><td>Ch 13 → Closing a File</td><td>693 – 694</td></tr>
+<tr><td>6.1.6</td><td>Ch 13 → Error Handling During I/O Operations (Fig. 13.4)</td><td>703 – 707</td></tr>
+<tr><td>6.2.1</td><td>Ch 13 → Introduction</td><td>689 – 690</td></tr>
+<tr><td>6.2.2</td><td>Ch 13 → Defining and Opening a File (modes r, w, a, r+, w+, a+)</td><td>692 – 693</td></tr>
+<tr><td>6.2.3</td><td>Not in the textbook (text vs binary files)</td><td>–</td></tr>
+<tr><td>6.2.4</td><td>Ch 13 → getc and putc; getw and putw; Random Access to Files</td><td>694 – 698, 707 – 712</td></tr>
+</tbody></table>
+<p class="small"><b>Syllabus:</b> <code>sem1-syllabus.pdf</code> p. 4, Module 6 (6.1, self-learning topics, 3 hours, CO_06). <b>Online references (from the syllabus):</b> programiz.com/c-programming/c-file-input-output · geeksforgeeks.org/basics-file-handling-c. <b>Standard-C notes:</b> <code>getw</code>/<code>putw</code> are not standard C; <code>fscanf</code> returns <code>EOF</code> only when input ends before the first conversion; binary mode <code>b</code> and <code>x</code> (C11) are not in the textbook.</p>
+</section>
+</div>

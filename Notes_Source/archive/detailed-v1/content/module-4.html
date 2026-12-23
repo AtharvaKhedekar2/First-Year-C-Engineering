@@ -1,0 +1,855 @@
+<div class="module" data-m="4">
+
+<section class="cover" data-m="4"></section>
+
+<!-- ================================================================ B. OVERVIEW -->
+<section class="topic" style="break-before:auto">
+<h2 id="m4-overview">📘 Module Overview</h2>
+<div class="ov-grid">
+  <div class="card"><h4>🎯 What this module teaches</h4>
+    <ul>
+      <li>How to break a program into <b>functions</b>: define, declare (prototype) and call them.</li>
+      <li>How data travels into and out of a function: <b>arguments</b>, <b>return values</b>, <b>call by value</b> and <b>call by reference</b> (by address).</li>
+      <li>How a function can call <b>itself</b>: <b>recursion</b>, and what happens on the call stack.</li>
+      <li>Where variables live and how long: the <b>storage classes</b> <code>auto</code>, <code>static</code>, <code>register</code>, <code>extern</code>.</li>
+    </ul></div>
+  <div class="card"><h4>💡 Why it matters</h4>
+    <ul>
+      <li>Real programs have thousands of lines. Functions make them readable, testable and reusable.</li>
+      <li>Every library you will ever use (<code>printf</code>, <code>strlen</code>, <code>sqrt</code>) is a function.</li>
+      <li>Recursion is the basis of many algorithms in Data Structures (trees, sorting, searching).</li>
+    </ul></div>
+  <div class="card tint"><h4>🧩 Prerequisites</h4>
+    <p>Module 1: data types, variables and <code>return 0;</code> in <code>main</code>. Module 2: <code>if</code> and loops. Module 3: arrays (passing arrays, 3.3.4).</p></div>
+  <div class="card tint"><h4>🔗 Connections</h4>
+    <p>Call by reference needs <b>pointers</b> (Module 5). Structures are passed to functions (Module 5). File operations are wrapped in functions (Module 6).</p></div>
+</div>
+<div class="box def"><div class="bt">🎓 Learning objectives · Course Outcome CO_04</div>
+<ol>
+  <li>Define, declare and call user-defined functions, and trace the flow of control between them.</li>
+  <li>Pass arguments by value and by address, and predict their effect on the caller's variables.</li>
+  <li>Design recursive solutions with a correct base case and trace them on the call stack.</li>
+  <li>Choose the right storage class by comparing scope, lifetime, default value and storage.</li>
+</ol></div>
+<p class="small">📌 Your repository has no Module 4 programs yet; those come in Phase 2. Textbook pages are PDF pages of the e-book copy in this repository.</p>
+</section>
+
+<section class="topic">
+<h2 id="m4-contents" data-toc="no">📑 Contents</h2>
+<div class="toc"></div>
+</section>
+
+<!-- ================================================================ D. ROADMAP -->
+<section class="topic">
+<h2 id="m4-roadmap">🗺️ Module Roadmap</h2>
+<figure class="figbox"><script>
+D.tree({ maxW: 640, size: 11.5, gapX: 12,
+ root: {text:"Modular Programming with Functions", kids:[
+  {text:"Function basics\n4.1.1–4.1.3", c:"sblue", stack:true, kids:[{text:"why functions"},{text:"definition"},{text:"prototype"},{text:"call & return"}]},
+  {text:"Passing data\n4.1.4–4.1.6", c:"steal", stack:true, kids:[{text:"actual / formal", c:"teal"},{text:"5 categories", c:"teal"},{text:"call by value", c:"teal"},{text:"call by reference", c:"teal"}]},
+  {text:"Recursion\n4.1.7, 4.3", c:"samber", stack:true, kids:[{text:"base case", c:"amber"},{text:"call stack", c:"amber"},{text:"Fibonacci", c:"amber"},{text:"Tower of Hanoi", c:"amber"}]},
+  {text:"Storage classes\n4.2", c:"spurple", stack:true, kids:[{text:"auto", c:"purple"},{text:"static", c:"purple"},{text:"register", c:"purple"},{text:"extern", c:"purple"}]}
+ ]}});
+</script><figcaption><b>Figure 4.0</b> Module 4 at a glance.</figcaption></figure>
+<div class="box key"><div class="bt">⭐ The big idea of this module</div>
+<p>A function is a <b>named, self-contained block</b> that does one task. The caller only needs to know <b>what goes in</b> (arguments) and <b>what comes out</b> (the return value). How the work is done stays hidden inside: the function is a <b>black box</b> (textbook p. 479).</p></div>
+</section>
+
+<!-- ================================================================ 4.1 FUNCTIONS -->
+<section class="topic">
+<span class="part-tag">Syllabus 4.1</span>
+<h2 id="m4-func"><span class="num">4.1</span>Functions</h2>
+<p class="syl-line"><b>Syllabus:</b> Defining a function, accessing a function, passing arguments to a function, call by value, call by reference, recursion · <b>Textbook:</b> Ch 10 "User-Defined Functions", pp. 477–516; Ch 12 pp. 653–656</p>
+
+<h3 id="m4-need"><span class="num">4.1.1</span>Need for Functions and Modular Programming</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 479, 482)</div>
+<p>A <b>function</b> is a self-contained block of statements that performs a particular task and can be called by name whenever that task is needed. <b>Modular programming</b> organises a large program into small, independent, separately named modules; in C each module is a function.</p></div>
+<div class="cols">
+<div>
+<div class="lbl">🎯 Why use functions? (textbook p. 479)</div>
+<ul>
+<li><b>Divide and conquer</b>: solve the overall problem first (top-down), then each part.</li>
+<li><b>No repetition</b>: write the code once, call it many times. The program becomes shorter.</li>
+<li><b>Easier debugging</b>: a faulty function can be located and tested on its own.</li>
+<li><b>Reuse</b>: a good function can be used in many programs or put in a library.</li>
+</ul>
+<div class="lbl">🗂️ Classification</div>
+<ul><li><b>Library functions</b>: already written and declared in headers (<code>printf</code>, <code>sqrt</code>, <code>strlen</code>).</li>
+<li><b>User-defined functions</b>: written by the programmer. <code>main</code> itself is one.</li></ul>
+</div>
+<figure style="margin:0"><script>
+D.tree({ maxW: 310, size: 11, gapX: 8, gapY: 34,
+ root: {text:"main()\nstudent report", c:"navy", kids:[
+  {text:"read\nmarks()", c:"sblue"},
+  {text:"compute\ngrade()", c:"sblue", kids:[{text:"average()", c:"blue"},{text:"max()", c:"blue"}]},
+  {text:"print\nreport()", c:"sblue"}
+ ]}});
+</script><figcaption><b>Figure 4.1</b> Top-down modular design: <code>main</code> coordinates, each function does one job.</figcaption></figure>
+</div>
+
+<h3 id="m4-elements"><span class="num">4.1.2</span>Defining and Declaring a Function</h3>
+<p>Using a user-defined function needs <b>three elements</b> (textbook p. 484): the <b>definition</b> (the code), the <b>declaration</b> or <b>prototype</b> (its interface), and the <b>call</b> (its use).</p>
+<pre class="c" data-label="Complete program: the three elements">#include &lt;stdio.h&gt;
+
+int square(int n);         /* 1. DECLARATION (prototype): types only    */
+
+int main(void)
+{
+    int r = square(5);     /* 3. CALL: 5 is the actual argument          */
+    printf("%d\n", r);     /*    prints 25                               */
+    return 0;
+}
+
+int square(int n)          /* 2. DEFINITION header; n = formal parameter */
+{                          /*    body                                    */
+    return n * n;          /*    return sends ONE value back             */
+}</pre>
+<div class="cols">
+<div>
+<pre class="c syn" data-label="Syntax: definition">«return-type» «name»(«parameter list»)
+{
+    «local declarations»;
+    «statements»;
+    return «expression»;
+}</pre>
+<ul class="small">
+<li><b>Header</b> = return type + name + parameter list. No <code>;</code> after it.</li>
+<li>Each parameter needs its own type: <code>int sum(int a, int b)</code>. <code>int sum(int a, b)</code> is illegal (p. 487).</li>
+<li>No parameters: write <code>(void)</code>. Returns nothing: return type <code>void</code>.</li>
+<li>A function <b>cannot</b> be defined inside another function.</li>
+</ul></div>
+<div>
+<pre class="c syn" data-label="Syntax: prototype">«return-type» «name»(«parameter types»);</pre>
+<pre class="c" data-label="Fragment">int mul(int m, int n);
+int mul(int, int);   /* also OK */
+void display(void);</pre>
+<ul class="small">
+<li>The prototype tells the compiler the return type and the number and types of parameters, so it can <b>check every call</b>.</li>
+<li>Put prototypes before <code>main</code> (global prototypes), or define the function above <code>main</code>.</li>
+</ul></div></div>
+<div class="cols">
+<div class="box def"><div class="bt">🔙 The return statement (textbook pp. 488–490)</div>
+<ul class="small">
+<li><code>return expression;</code> ends the function and sends <b>one</b> value back. <code>return;</code> ends a <code>void</code> function.</li>
+<li>A function may have several <code>return</code>s, but only one runs per call.</li>
+<li>The value is converted to the return type: a function declared <code>int</code> that returns 7.5 gives back 7.</li>
+</ul></div>
+<div class="box std"><div class="bt">📏 Standard C notes</div>
+<ul class="small">
+<li>The textbook says a missing return type means <code>int</code>. That "implicit int" rule was <b>removed in C99</b>: always write the type.</li>
+<li>Calling a function with no visible declaration is an error since C99. Always provide a prototype.</li>
+<li>In C17, <code>f()</code> means "parameters not specified"; <code>f(void)</code> means "no parameters". Prefer <code>(void)</code>.</li>
+</ul></div></div>
+
+<h3 id="m4-call"><span class="num">4.1.3</span>Accessing (Calling) a Function</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook p. 490)</div>
+<p>A <b>function call</b> invokes a function by writing its name followed by the <b>actual arguments</b> in parentheses. Control jumps to the function, its body runs, and at <code>return</code> control comes back to the point of the call, carrying the returned value.</p></div>
+<div class="cols">
+<figure style="margin:0"><script>
+D.flow({ maxW: 320, size: 11,
+ nodes: [
+  {id:"m1", t:"proc", x:70, y:30, w:130, h:30, text:"main: statements"},
+  {id:"m2", t:"proc", x:70, y:95, w:130, h:30, text:"r = square(5);"},
+  {id:"m3", t:"proc", x:70, y:185, w:130, h:30, text:"printf(r)"},
+  {id:"f1", t:"box", x:250, y:95, w:120, h:30, text:"n = 5", c:"teal"},
+  {id:"f2", t:"box", x:250, y:150, w:120, h:30, text:"return n * n;", c:"teal"}
+ ],
+ edges: [ {f:"m1",t:"m2"}, {f:"m2",t:"f1",label:"① call"}, {f:"f1",t:"f2"},
+  {f:"f2",t:"m3",fs:"b",ts:"r",via:[[250,185]],label:"② return 25",lpos:[-62,33]} ],
+ regions: [{x:-5, y:-8, w:150, h:218, label:"caller"},{x:180, y:56, w:140, h:117, label:"square()", lc:"#0D9488"}]});
+</script><figcaption><b>Figure 4.2</b> Flow of control: call, execute, return to the same point.</figcaption></figure>
+<div>
+<div class="lbl">⚙️ What happens internally</div>
+<ol class="small">
+<li>The actual arguments are evaluated (the order among them is unspecified).</li>
+<li>A new <b>stack frame</b> is created for the function, holding its parameters and local variables.</li>
+<li>The argument <b>values are copied</b> into the parameters.</li>
+<li>The body runs until <code>return</code> (or the closing brace).</li>
+<li>The frame is destroyed. The return value replaces the call expression in the caller.</li>
+</ol>
+<div class="lbl">📝 Ways to call (textbook pp. 491–492)</div>
+<pre class="c">square(5);          /* ignored */
+r = square(a + 1);  /* expr    */
+p = mul(mul(5,2),6);/* 60      */
+if (isPrime(n)) ... </pre>
+</div></div>
+<p class="small"><b>Nesting of functions</b> (textbook p. 511): <code>main</code> may call <code>f1</code>, which calls <code>f2</code>, and so on, with no fixed limit. Nesting means calls inside calls, never a definition inside a definition.</p>
+
+<h3 id="m4-args"><span class="num">4.1.4</span>Passing Arguments: Actual and Formal Parameters</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook p. 495)</div>
+<p><b>Actual parameters</b> (arguments) are the values or expressions written in the <b>call</b>. <b>Formal parameters</b> are the variables declared in the function <b>header</b> that receive them. They must match in <b>number, order and type</b>.</p></div>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment">float area(float l, float b)
+{
+    return l * b;
+}
+...
+a = area(4.0f, w);   /* actual */</pre>
+<p class="small">The first actual goes to the first formal, the second to the second, and so on. If the types differ, the value is converted as if by assignment (because the prototype is visible).</p>
+</div>
+<table class="cmp compact small">
+<thead><tr><th>Basis</th><th>Actual</th><th>Formal</th></tr></thead>
+<tbody>
+<tr><td>Where</td><td>In the function call</td><td>In the function header</td></tr>
+<tr><td>Form</td><td>Constants, variables, expressions</td><td>Variable declarations only</td></tr>
+<tr><td>Memory</td><td>Belongs to the caller</td><td>Created when the function is called, destroyed on return</td></tr>
+<tr><td>Also called</td><td>Arguments</td><td>Parameters</td></tr>
+</tbody></table></div>
+<div class="lbl">🗂️ Categories of functions (textbook p. 496)</div>
+<table class="cmp compact">
+<thead><tr><th>Category</th><th>Data in?</th><th>Data out?</th><th>Example prototype</th></tr></thead>
+<tbody>
+<tr><td>1. No arguments, no return value</td><td>No</td><td>No</td><td><code>void printline(void);</code></td></tr>
+<tr><td>2. Arguments, no return value</td><td>Yes</td><td>No</td><td><code>void printTable(int n);</code></td></tr>
+<tr><td>3. Arguments and one return value</td><td>Yes</td><td>One value</td><td><code>int max(int a, int b);</code></td></tr>
+<tr><td>4. No arguments, returns a value</td><td>No</td><td>One value</td><td><code>int getchar(void);</code></td></tr>
+<tr><td>5. Returns multiple values</td><td>Yes</td><td>Several, through pointer parameters</td><td><code>void sumdiff(int a, int b, int *s, int *d);</code></td></tr>
+</tbody></table>
+
+<h3 id="m4-byvalue"><span class="num">4.1.5</span>Call by Value</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook p. 655)</div>
+<p>In <b>call by value</b>, the <b>values</b> of the actual arguments are <b>copied</b> into the formal parameters. The function works on its own copies, so changes inside the function <b>do not affect</b> the caller's variables. This is how C passes every argument.</p></div>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment: a swap that fails">void swap(int a, int b)
+{
+    int t = a;
+    a = b;
+    b = t;     /* swaps the copies */
+}
+...
+int x = 10, y = 20;
+swap(x, y);
+printf("%d %d", x, y);</pre>
+<div class="out">10 20</div>
+</div>
+<figure style="margin:0"><script>
+D.mem({ maxW: 300, cw: 60, ch: 32,
+ items:[
+  {id:"x", x:70, y:30, name:"x", cells:[{v:"10",a:"main"}]},
+  {id:"y", x:200, y:30, name:"y", cells:[{v:"20",a:"main"}]},
+  {id:"a", x:70, y:130, name:"a", c:"teal", cells:[{v:"20",a:"swap"}]},
+  {id:"b", x:200, y:130, name:"b", c:"teal", cells:[{v:"10",a:"swap"}]}],
+ arrows:[{f:"x", t:"a", label:"copy", dash:true},{f:"y", t:"b", label:"copy", dash:true}],
+ notes:[{x:165, y:200, text:"a and b are swapped; x and y are untouched", size:10.5, fill:"#B91C1C"}]});
+</script><figcaption><b>Figure 4.3</b> Call by value: separate copies.</figcaption></figure>
+</div>
+<div class="box key"><div class="bt">⭐ Key takeaways</div>
+<ul><li>Safe: the function cannot change the caller's data by accident.</li>
+<li>Only one result can come back, through <code>return</code>.</li>
+<li>Arrays are the apparent exception: what is copied is the <b>address</b> of element 0 (Module 3, 3.3.4).</li></ul></div>
+
+<h3 id="m4-byref"><span class="num">4.1.6</span>Call by Reference (Call by Address)</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 653–656)</div>
+<p>In <b>call by reference</b>, also called <b>call by address</b> or pass by pointers, the <b>addresses</b> of the actual arguments are passed. The formal parameters are <b>pointers</b>, and through <code>*</code> the function reads and changes the <b>caller's original variables</b>.</p></div>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment: a swap that works">void swap(int *a, int *b)
+{
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+...
+int x = 10, y = 20;
+swap(&amp;x, &amp;y);
+printf("%d %d", x, y);</pre>
+<div class="out">20 10</div>
+</div>
+<figure style="margin:0"><script>
+D.mem({ maxW: 300, cw: 60, ch: 32,
+ items:[
+  {id:"x", x:70, y:30, name:"x", cells:[{v:"20",a:"1000"}]},
+  {id:"y", x:200, y:30, name:"y", cells:[{v:"10",a:"1004"}]},
+  {id:"a", x:70, y:140, name:"a", c:"teal", cells:[{v:"1000",a:"swap"}]},
+  {id:"b", x:200, y:140, name:"b", c:"teal", cells:[{v:"1004",a:"swap"}]}],
+ arrows:[{f:"a", t:"x", label:"*a"},{f:"b", t:"y", label:"*b"}],
+ notes:[{x:165, y:212, text:"a and b hold addresses; *a IS x, *b IS y", size:10.5, fill:"#15803D"}]});
+</script><figcaption><b>Figure 4.4</b> Call by address: the function reaches the originals.</figcaption></figure>
+</div>
+<div class="cols">
+<div class="box def"><div class="bt">⚙️ Rules (textbook p. 655)</div>
+<ol class="small">
+<li>The call passes addresses: <code>swap(&amp;x, &amp;y)</code>.</li>
+<li>The formal parameters are pointers: <code>int *a</code>.</li>
+<li>The prototype shows the pointers: <code>void swap(int *, int *);</code></li>
+<li>Inside, use <code>*a</code> to reach the value.</li>
+</ol>
+<p class="small">Pointers are explained fully in Module 5.</p></div>
+<div class="box std"><div class="bt">📏 What C really does</div>
+<p class="small">C has <b>only call by value</b>. In "call by reference" the value that is copied happens to be an <b>address</b>, and the function uses it to reach the original. True references (as in C++ <code>int &amp;a</code>) do not exist in C. Use the syllabus term in exams, but know this distinction for viva.</p></div>
+</div>
+<table class="cmp compact">
+<thead><tr><th>Basis</th><th>Call by value</th><th>Call by reference (address)</th></tr></thead>
+<tbody>
+<tr><td>What is passed</td><td>A copy of the value</td><td>The address of the variable</td></tr>
+<tr><td>Formal parameter</td><td>Ordinary variable: <code>int a</code></td><td>Pointer: <code>int *a</code></td></tr>
+<tr><td>Call</td><td><code>swap(x, y)</code></td><td><code>swap(&amp;x, &amp;y)</code></td></tr>
+<tr><td>Changes inside the function</td><td>Do not affect the caller</td><td>Change the caller's variables</td></tr>
+<tr><td>Results returned</td><td>At most one (by <code>return</code>)</td><td>Many (through pointer parameters)</td></tr>
+<tr><td>Use when</td><td>The function only needs to read the data</td><td>The function must modify data or return several values</td></tr>
+</tbody></table>
+
+<h3 id="m4-recursion"><span class="num">4.1.7</span>Recursion</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook p. 513)</div>
+<p><b>Recursion</b> is the process in which a function <b>calls itself</b>, directly or through another function. Every recursive function needs a <b>base case</b> that stops the recursion and a <b>recursive case</b> that moves the problem closer to the base case.</p></div>
+<div class="cols">
+<div>
+<pre class="c" data-label="Fragment: factorial">long fact(int n)
+{
+    if (n &lt;= 1)     /* base case */
+        return 1;
+    return n * fact(n - 1);
+}</pre>
+<div class="lbl">💡 Simple understanding</div>
+<p class="small">"To find 4!, I need 3!; to find 3!, I need 2! …" until a question you can answer directly (1! = 1). Then the answers flow back: 1 → 2 → 6 → 24.</p>
+</div>
+<div>
+<div class="lbl">🔄 Dry run: fact(4)</div>
+<table class="dry compact"><thead><tr><th>Phase</th><th>Call</th><th>Waits for / returns</th></tr></thead><tbody>
+<tr><td>winding</td><td><code>fact(4)</code></td><td>4 × fact(3)</td></tr>
+<tr><td>winding</td><td><code>fact(3)</code></td><td>3 × fact(2)</td></tr>
+<tr><td>winding</td><td><code>fact(2)</code></td><td>2 × fact(1)</td></tr>
+<tr><td>base</td><td><code>fact(1)</code></td><td class="hl">returns 1</td></tr>
+<tr><td>unwinding</td><td><code>fact(2)</code></td><td>returns 2 × 1 = 2</td></tr>
+<tr><td>unwinding</td><td><code>fact(3)</code></td><td>returns 3 × 2 = 6</td></tr>
+<tr><td>unwinding</td><td><code>fact(4)</code></td><td class="hl">returns 4 × 6 = 24</td></tr>
+</tbody></table></div></div>
+<div class="lbl">📦 The call stack during fact(3)</div>
+<figure><script>
+D.stack({ fw: 112, gap: 18,
+ snaps: [
+  {label:"1. main calls", sub:"fact(3)", frames:[{title:"fact(3)", vars:[["n","3"]], c:"blue"},{title:"main", vars:[["r","?"]]}]},
+  {label:"2. fact(3) calls", sub:"fact(2)", frames:[{title:"fact(2)", vars:[["n","2"]], c:"blue"},{title:"fact(3)", vars:[["n","3"]]},{title:"main", vars:[["r","?"]]}]},
+  {label:"3. base case", sub:"fact(1) returns 1", frames:[{title:"fact(1)", vars:[["n","1"]], c:"amber"},{title:"fact(2)", vars:[["n","2"]]},{title:"fact(3)", vars:[["n","3"]]},{title:"main", vars:[["r","?"]]}]},
+  {label:"4. unwinding", sub:"fact(2) returns 2", frames:[{title:"fact(2)", vars:[["n","2"]], c:"teal"},{title:"fact(3)", vars:[["n","3"]]},{title:"main", vars:[["r","?"]]}]},
+  {label:"5. done", sub:"r = 6", frames:[{title:"main", vars:[["r","6"]], c:"green"}]}
+ ]});
+</script><figcaption><b>Figure 4.5</b> Each call gets its <b>own frame</b> with its own <code>n</code>. Frames are pushed while winding and popped while unwinding. (Conceptual model; the standard does not prescribe a stack layout.)</figcaption></figure>
+<div class="cols">
+<div class="box warn"><div class="bt">⚠️ Common mistakes</div>
+<ul class="small">
+<li><b>No base case</b>, or a recursive call that never reaches it (<code>fact(n)</code> instead of <code>fact(n - 1)</code>). The calls never stop and the stack runs out: a <b>stack overflow</b> crash (textbook p. 513).</li>
+<li>Forgetting to <code>return</code> the recursive result: <code>n * fact(n-1);</code> without <code>return</code>.</li>
+<li>Large results: 13! does not fit in a 32-bit <code>int</code>. Use <code>long long</code> for bigger values.</li>
+</ul></div>
+<div class="box key"><div class="bt">⭐ Key takeaways</div>
+<ul class="small">
+<li>Base case + progress toward it = termination.</li>
+<li>Each active call has its own copy of parameters and locals.</li>
+<li>Results are combined while unwinding, in reverse order of the calls.</li>
+<li>Recursion suits problems defined in terms of smaller versions of themselves: factorial, Fibonacci, Tower of Hanoi, GCD.</li>
+</ul></div></div>
+</section>
+
+<!-- ================================================================ 4.2 STORAGE CLASSES -->
+<section class="topic">
+<span class="part-tag">Syllabus 4.2</span>
+<h2 id="m4-storage"><span class="num">4.2</span>Storage Classes</h2>
+<p class="syl-line"><b>Syllabus:</b> auto, static, register, extern · <b>Textbook:</b> Ch 10 "The Scope, Visibility and Lifetime of Variables", pp. 530–546</p>
+
+<h3 id="m4-scope"><span class="num">4.2.1</span>Scope, Lifetime and the Four Storage Classes</h3>
+<div class="box def"><div class="bt">📖 Definitions (textbook p. 531)</div>
+<p>A <b>storage class</b> decides <b>where</b> a variable is stored, its <b>default initial value</b>, its <b>scope</b> and its <b>lifetime</b>.</p>
+<ul class="small" style="margin:2pt 0 0">
+<li><b>Scope</b>: the region of the program where the name can be used ("active").</li>
+<li><b>Lifetime</b> (longevity): how long the variable keeps existing and holding its value ("alive").</li>
+<li><b>Visibility</b>: whether the variable can be accessed at a point; an inner variable with the same name <b>hides</b> an outer one.</li>
+</ul></div>
+<table class="cmp">
+<thead><tr><th>Storage class</th><th>Declared</th><th>Stored in</th><th>Default value</th><th>Scope</th><th>Lifetime</th></tr></thead>
+<tbody>
+<tr><td><code>auto</code></td><td>Inside a block (default for locals)</td><td>Memory (stack)</td><td>Garbage</td><td>The block</td><td>Until the block ends</td></tr>
+<tr><td><code>register</code></td><td>Inside a block</td><td>A CPU register, <b>if available</b></td><td>Garbage</td><td>The block</td><td>Until the block ends</td></tr>
+<tr><td><code>static</code> (local)</td><td>Inside a block</td><td>Memory (static area)</td><td><b>0</b></td><td>The block</td><td><b>Whole program</b></td></tr>
+<tr><td><code>static</code> (global)</td><td>Outside all functions</td><td>Memory (static area)</td><td>0</td><td>The file only</td><td>Whole program</td></tr>
+<tr><td><code>extern</code> (global)</td><td>Outside all functions; <code>extern</code> declares it elsewhere</td><td>Memory (static area)</td><td>0</td><td>The file, and other files via <code>extern</code></td><td>Whole program</td></tr>
+</tbody></table>
+<div class="cols">
+<figure style="margin:0"><script>
+D.flow({ maxW: 300, size: 10.5,
+ nodes: [
+  {id:"g", t:"box", x:140, y:25, w:250, h:34, text:"global / static: alive for the whole run", c:"purple"},
+  {id:"f", t:"box", x:140, y:93, w:200, h:34, text:"f(): auto locals live here", c:"blue"},
+  {id:"b", t:"box", x:140, y:148, w:150, h:34, text:"{ inner block }", c:"teal"}
+ ],
+ edges: [],
+ regions: [{x:-15, y:-12, w:310, h:200, label:"program"},{x:25, y:58, w:230, h:120, label:"function", lc:"#2563EB"}]});
+</script><figcaption><b>Figure 4.6</b> Nested scopes: inner code can see outer names; outer code cannot see inner names.</figcaption></figure>
+<div>
+<pre class="c" data-label="Fragment: hiding (textbook p. 544)">int a = 20, b = 10;
+{
+    int a = 0;     /* hides outer a */
+    int c = a + b; /* 0 + 10 = 10   */
+}
+/* outer a is visible again: 20 */</pre>
+<p class="small">The same name in an inner block creates a <b>new</b> variable that hides the outer one until the block ends.</p>
+</div></div>
+
+<h3 id="m4-auto"><span class="num">4.2.2</span>auto: Automatic Variables</h3>
+<div class="cols">
+<div>
+<div class="box def"><div class="bt">📖 Definition (textbook p. 532)</div>
+<p class="small">An <b>automatic</b> variable is declared inside a function or block. It is <b>created</b> when the block is entered and <b>destroyed</b> when it is left. Every local variable without a storage class is <code>auto</code>, so the keyword is rarely written.</p></div>
+<pre class="c" data-label="Fragment">void f(void)
+{
+    auto int m = 10; /* = int m */
+    int k;           /* garbage */
+}</pre></div>
+<div>
+<ul class="small">
+<li>Private to its block: the same name can be used in different functions without conflict (textbook Fig. 10.14: <code>m</code> = 10, 100 and 1000 in three functions, each independent).</li>
+<li>Not initialised automatically: always give it a value before use.</li>
+<li>In recursion, each call gets fresh auto variables.</li>
+</ul>
+<div class="box std"><div class="bt">📏 C23 note</div>
+<p class="small">C23 reuses <code>auto</code> for type inference (<code>auto x = 5;</code>). In C17 and the textbook, it only means "automatic storage".</p></div>
+</div></div>
+
+<h3 id="m4-static"><span class="num">4.2.3</span>static: Static Variables</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 540–543)</div>
+<p>A <b>static</b> variable keeps its value for the <b>whole run</b> of the program. A <b>local static</b> variable is initialised <b>only once</b> and <b>retains its value between calls</b>. A <b>global static</b> variable (or function) is visible only inside its own source file.</p></div>
+<div class="cols">
+<div>
+<pre class="c" data-label="Complete program">#include &lt;stdio.h&gt;
+
+void stat(void)
+{
+    static int x = 0;  /* once */
+    x++;
+    printf("x = %d\n", x);
+}
+
+int main(void)
+{
+    stat(); stat(); stat();
+    return 0;
+}</pre></div>
+<div>
+<div class="out">x = 1
+x = 2
+x = 3</div>
+<table class="dry compact"><thead><tr><th>Call</th><th><code>static int x</code></th><th><code>int x</code> (auto)</th></tr></thead><tbody>
+<tr><td>1st</td><td>0 → 1</td><td>0 → 1</td></tr>
+<tr><td>2nd</td><td>1 → 2</td><td>0 → 1</td></tr>
+<tr><td>3rd</td><td class="hl">2 → 3</td><td>0 → 1</td></tr></tbody></table>
+<p class="small">Uses: counting how many times a function was called, remembering state between calls, hiding helper functions or globals inside one file.</p>
+<p class="small">📏 The initialiser of a static variable must be a constant expression. It is applied before the program starts, not each time the function runs.</p>
+</div></div>
+
+<h3 id="m4-register"><span class="num">4.2.4</span>register: Register Variables</h3>
+<div class="cols">
+<div>
+<div class="box def"><div class="bt">📖 Definition (textbook p. 543)</div>
+<p class="small">A <b>register</b> variable is a local variable that the programmer <b>requests</b> to be kept in a CPU register for faster access, typically a heavily used loop counter.</p></div>
+<pre class="c" data-label="Fragment">register int i;
+for (i = 0; i &lt; 1000000; i++)
+    sum += i;</pre></div>
+<div>
+<ul class="small">
+<li>It is only a <b>request</b>. If no register is free, the variable is treated as <code>auto</code> (textbook p. 543).</li>
+<li>The address of a register variable cannot be taken: <code>&amp;i</code> is an error, so <code>scanf("%d", &amp;i)</code> is not allowed.</li>
+<li>Scope, lifetime and default value are the same as <code>auto</code>.</li>
+<li>📏 Modern compilers choose registers better than programmers, and largely ignore the hint. Know it for exams; you will rarely need it.</li>
+</ul></div></div>
+
+<h3 id="m4-extern"><span class="num">4.2.5</span>extern: External (Global) Variables</h3>
+<div class="box def"><div class="bt">📖 Definition (textbook pp. 534–540)</div>
+<p>An <b>external</b> (global) variable is <b>defined outside all functions</b>. It is alive for the whole program and can be used by every function after its definition. The keyword <code>extern</code> <b>declares</b> a variable that is <b>defined elsewhere</b> (later in the file or in another file), without creating storage.</p></div>
+<div class="cols">
+<div>
+<pre class="c" data-label="Two source files">/* file1.c */
+int count = 5;      /* definition  */
+
+/* file2.c */
+extern int count;   /* declaration */
+void show(void)
+{
+    printf("%d", count);   /* 5 */
+}</pre>
+<p class="small">Build both together: <code>gcc file1.c file2.c</code>. Exactly one file may define <code>count</code>; any number may declare it with <code>extern</code>.</p>
+</div>
+<div>
+<table class="cmp compact small"><thead><tr><th>Basis</th><th>Definition</th><th><code>extern</code> declaration</th></tr></thead><tbody>
+<tr><td>Storage</td><td>Allocated</td><td>Not allocated</td></tr>
+<tr><td>How many</td><td>Exactly one</td><td>Any number</td></tr>
+<tr><td>Initialiser</td><td>Allowed</td><td>Not used</td></tr></tbody></table>
+<div class="box warn"><div class="bt">⚠️ Why limit globals (textbook p. 538)</div>
+<ul class="small"><li>Any function can change them, so bugs are hard to trace.</li>
+<li>Functions that use them are no longer independent or reusable.</li>
+<li>A local with the same name hides the global inside that function.</li></ul>
+<p class="small">Prefer passing arguments and returning values.</p></div>
+</div></div>
+<p class="small">Functions are <code>extern</code> by default: <code>void print_out(void);</code> is the same as <code>extern void print_out(void);</code> (textbook p. 540).</p>
+</section>
+
+<!-- ================================================================ 4.3 SELF-LEARNING -->
+<section class="topic">
+<span class="part-tag sl">Self-learning · not examined in the end-semester exam (syllabus p. 4)</span>
+<h2 id="m4-self"><span class="num">4.3</span>Recursive Solutions and Applications</h2>
+<p class="syl-line"><b>Syllabus:</b> Recursive solutions (Fibonacci, Tower of Hanoi), comparison of recursion and iteration, industry application of arrays/strings in data processing · <b>Textbook:</b> Ch 10 Recursion, pp. 513–516 (Tower of Hanoi is not in the textbook)</p>
+
+<h3 id="m4-fib"><span class="num">4.3.1</span>Recursive Fibonacci</h3>
+<div class="cols">
+<div>
+<p>Fibonacci series: 0, 1, 1, 2, 3, 5, 8, 13, … Each term is the sum of the two before it: <b>F(n) = F(n − 1) + F(n − 2)</b>, with F(0) = 0 and F(1) = 1. (The textbook, p. 515, starts from F1 = F2 = 1; both conventions are common.)</p>
+<pre class="c" data-label="Fragment">int fib(int n)
+{
+    if (n &lt;= 1)     /* base */
+        return n;
+    return fib(n - 1) + fib(n - 2);
+}</pre>
+<p class="small">The function calls itself <b>twice</b> per call (textbook p. 515), so the calls form a <b>tree</b>.</p>
+</div>
+<figure style="margin:0"><script>
+D.tree({ maxW: 320, size: 10.5, gapX: 6, gapY: 30, minW: 46,
+ root: {text:"fib(4)", c:"navy", kids:[
+  {text:"fib(3)", c:"sblue", kids:[
+    {text:"fib(2)", c:"amber", kids:[{text:"fib(1)", c:"green"},{text:"fib(0)", c:"green"}]},
+    {text:"fib(1)", c:"green"}]},
+  {text:"fib(2)", c:"amber", kids:[{text:"fib(1)", c:"green"},{text:"fib(0)", c:"green"}]}
+ ]}});
+</script><figcaption><b>Figure 4.7</b> 9 calls for fib(4). <code>fib(2)</code> (amber) is computed <b>twice</b>; green calls are base cases.</figcaption></figure>
+</div>
+<div class="box adv"><div class="bt">🚀 Additional understanding</div>
+<p class="small">The repeated work grows very fast: the number of calls roughly multiplies by 1.6 for each increase of n, so <code>fib(40)</code> makes over 300 million calls. An iterative loop that keeps the last two terms needs only n − 1 additions. Recursion here is elegant but inefficient.</p></div>
+
+<h3 id="m4-hanoi"><span class="num">4.3.2</span>Tower of Hanoi</h3>
+<div class="box def"><div class="bt">📖 The problem (not in the textbook)</div>
+<p>Move <b>n</b> disks from peg <b>A</b> (source) to peg <b>C</b> (destination) using peg <b>B</b> (auxiliary). Rules: move <b>one disk at a time</b>, only the <b>top</b> disk of a peg can move, and a larger disk may <b>never</b> be placed on a smaller one.</p></div>
+<figure><script>
+D.flow({ maxW: 520, size: 10.5,
+ nodes: [
+  {id:"base", t:"box", x:250, y:160, w:480, h:8, text:"", c:"grey"},
+  {id:"pA", t:"proc", x:90, y:101, w:8, h:110, text:"", c:"grey"},
+  {id:"pB", t:"proc", x:250, y:101, w:8, h:110, text:"", c:"grey"},
+  {id:"pC", t:"proc", x:410, y:101, w:8, h:110, text:"", c:"grey"},
+  {id:"d3", t:"pill", x:90, y:143, w:120, h:22, text:"3", c:"sblue"},
+  {id:"d2", t:"pill", x:90, y:119, w:90, h:22, text:"2", c:"steal"},
+  {id:"d1", t:"pill", x:90, y:95, w:60, h:22, text:"1", c:"samber"}
+ ],
+ edges: [ {f:"pA",t:"pC",fs:"t",ts:"t",via:[[90,26],[410,26]],label:"goal: move all 3 disks",dash:true} ],
+ texts: [{x:90, y:185, text:"A (source)"},{x:250, y:185, text:"B (auxiliary)"},{x:410, y:185, text:"C (destination)"}]});
+</script><figcaption><b>Figure 4.8</b> Starting position for n = 3.</figcaption></figure>
+<div class="cols">
+<div>
+<div class="lbl">💡 The recursive idea</div>
+<ol class="small">
+<li>Move the top <b>n − 1</b> disks from A to <b>B</b> (using C).</li>
+<li>Move the largest disk from A to <b>C</b>.</li>
+<li>Move the <b>n − 1</b> disks from B to <b>C</b> (using A).</li>
+</ol>
+<p class="small">Base case: with 1 disk, just move it. Steps 1 and 3 are the same problem with one disk fewer, so the function calls itself.</p>
+<pre class="c" data-label="Fragment">void hanoi(int n, char from,
+           char to, char via)
+{
+    if (n == 1) {
+        printf("%c -&gt; %c\n", from, to);
+        return;
+    }
+    hanoi(n - 1, from, via, to);
+    printf("%c -&gt; %c\n", from, to);
+    hanoi(n - 1, via, to, from);
+}
+/* call: hanoi(3, 'A', 'C', 'B'); */</pre>
+</div>
+<div>
+<table class="dry compact"><thead><tr><th>Move</th><th>Disk</th><th>From → To</th><th>Comes from</th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td>A → C</td><td rowspan="3">step 1: move 2 disks A → B</td></tr>
+<tr><td>2</td><td>2</td><td>A → B</td></tr>
+<tr><td>3</td><td>1</td><td>C → B</td></tr>
+<tr><td>4</td><td>3</td><td class="hl">A → C</td><td>step 2: largest disk</td></tr>
+<tr><td>5</td><td>1</td><td>B → A</td><td rowspan="3">step 3: move 2 disks B → C</td></tr>
+<tr><td>6</td><td>2</td><td>B → C</td></tr>
+<tr><td>7</td><td>1</td><td>A → C</td></tr>
+</tbody></table>
+<div class="box key"><div class="bt">⭐ Number of moves</div>
+<p class="small">M(n) = 2·M(n − 1) + 1 with M(1) = 1, so <b>M(n) = 2ⁿ − 1</b>. For 3 disks: 7 moves. For 64 disks: about 1.8 × 10¹⁹ moves. No faster solution exists.</p></div>
+</div></div>
+
+<h3 id="m4-reciter"><span class="num">4.3.3</span>Recursion vs Iteration</h3>
+<div class="cols">
+<pre class="c" data-label="Recursive">long fact(int n)
+{
+    if (n &lt;= 1) return 1;
+    return n * fact(n - 1);
+}</pre>
+<pre class="c" data-label="Iterative">long fact(int n)
+{
+    long f = 1;
+    for (int i = 2; i &lt;= n; i++)
+        f *= i;
+    return f;
+}</pre>
+</div>
+<table class="cmp">
+<thead><tr><th>Basis</th><th>Recursion</th><th>Iteration</th></tr></thead>
+<tbody>
+<tr><td>Mechanism</td><td>A function calls itself</td><td>A loop repeats a block</td></tr>
+<tr><td>Termination</td><td>Base case</td><td>Loop condition becomes false</td></tr>
+<tr><td>Memory</td><td>A new stack frame per call: grows with depth</td><td>Fixed: the same variables are reused</td></tr>
+<tr><td>Speed</td><td>Slower: call and return overhead</td><td>Faster</td></tr>
+<tr><td>If termination fails</td><td>Stack overflow (crash)</td><td>Infinite loop</td></tr>
+<tr><td>Code</td><td>Short, close to the mathematical definition</td><td>Can be longer, but direct</td></tr>
+<tr><td>Best for</td><td>Naturally recursive problems: Tower of Hanoi, tree traversal, divide-and-conquer sorting</td><td>Simple repetition: sums, counting, factorial, Fibonacci</td></tr>
+</tbody></table>
+<p class="small">Any recursive algorithm can be rewritten iteratively (if needed with an explicit stack), and any loop can be written recursively. Choose the form that is clearer and fast enough.</p>
+
+<h3 id="m4-industry"><span class="num">4.3.4</span>Industry Application: Arrays and Strings in Data Processing</h3>
+<p>Most real software is data processing: read raw records, store them, compute, and report. The tools of Modules 3 and 4 are exactly this pipeline: <b>arrays</b> hold the records, <b>strings</b> hold text fields, and each step is a <b>function</b>.</p>
+<figure><script>
+D.chain({ w: 118, h: 56, gap: 30, size: 11,
+ steps: [
+  {text:"Raw data", sub:"CSV, sensor, logs", c:"grey"},
+  {text:"Parse & store", sub:"arrays, strings", c:"blue"},
+  {text:"Process", sub:"filter, count, sort", c:"teal"},
+  {text:"Search", sub:"lookup, match", c:"amber"},
+  {text:"Report", sub:"print, save file", c:"green"}
+ ]});
+</script><figcaption><b>Figure 4.9</b> A data-processing pipeline. Each box is one function.</figcaption></figure>
+<table class="cmp compact">
+<thead><tr><th>Domain</th><th>Data in arrays / strings</th><th>Typical processing</th></tr></thead>
+<tbody>
+<tr><td>Banking</td><td>Transaction amounts, account IDs</td><td>Totals, flag amounts above a limit, sort by date</td></tr>
+<tr><td>IoT / sensors</td><td>Temperature readings per minute</td><td>Average, maximum, count readings out of range</td></tr>
+<tr><td>Education (ERP)</td><td>Marks of each student, names</td><td>Grades, frequency of grades, rank list (sorting)</td></tr>
+<tr><td>Text and logs</td><td>Lines of text, words</td><td>Count words, search for "ERROR", replace text</td></tr>
+<tr><td>E-commerce</td><td>Product names, prices, stock</td><td>Search a product, sort by price, low-stock alert</td></tr>
+</tbody></table>
+<pre class="c" data-label="Fragment: a reusable processing function">int countAbove(const float r[], int n, float limit)
+{
+    int i, c = 0;
+    for (i = 0; i &lt; n; i++)
+        if (r[i] &gt; limit)
+            c++;
+    return c;             /* e.g. readings above 40.0 degrees */
+}</pre>
+<p class="small"><code>const</code> promises that the function only reads the array. The same function works for 10 readings or 10 million, which is the point of combining arrays with functions.</p>
+</section>
+
+<!-- ================================================================ F. COMPARISONS -->
+<section class="topic">
+<h2 id="m4-compare">📊 Important Comparisons</h2>
+<p class="small">Already covered in the topic sections: actual vs formal parameters (4.1.4) · call by value vs call by reference (4.1.6) · storage classes (4.2.1) · definition vs <code>extern</code> declaration (4.2.5) · recursion vs iteration (4.3.3).</p>
+<table class="cmp">
+<thead><tr><th>Pair</th><th>First</th><th>Second</th></tr></thead>
+<tbody>
+<tr><td>Library vs user-defined function</td><td>Pre-written, declared in a header (<code>sqrt</code> in <code>&lt;math.h&gt;</code>)</td><td>Written by the programmer for the program</td></tr>
+<tr><td>Function declaration vs definition</td><td>Prototype: header + <code>;</code>, no body, no code generated</td><td>Header + body: the actual code</td></tr>
+<tr><td>Calling vs called function</td><td>The function that makes the call (e.g. <code>main</code>)</td><td>The function that is invoked</td></tr>
+<tr><td><code>void</code> vs non-void function</td><td>Returns nothing; used as a statement</td><td>Returns a value; can be used in expressions</td></tr>
+<tr><td><code>return</code> vs <code>exit()</code></td><td>Leaves the current function</td><td>Ends the whole program</td></tr>
+<tr><td>Local vs global variable</td><td>Inside a block; auto; garbage by default</td><td>Outside all functions; whole program; 0 by default</td></tr>
+<tr><td><code>static</code> local vs <code>auto</code> local</td><td>Initialised once, keeps its value between calls</td><td>Re-created (and re-initialised) on every call</td></tr>
+<tr><td>Direct vs indirect recursion</td><td><code>f</code> calls <code>f</code></td><td><code>f</code> calls <code>g</code>, which calls <code>f</code></td></tr>
+</tbody></table>
+</section>
+
+<!-- ================================================================ G. MISTAKES -->
+<section class="topic">
+<h2 id="m4-mistakes">⚠️ Common Mistakes and How to Avoid Them</h2>
+<div class="rw"><div class="bad"><div class="h">❌ Semicolon after the header</div><pre class="c">int sq(int n);
+{
+    return n * n;
+}</pre><p>The <code>;</code> turns the header into a prototype, and the block that follows is a syntax error.</p></div>
+<div class="good"><div class="h">✅ No ; in a definition</div><pre class="c">int sq(int n)
+{
+    return n * n;
+}</pre><p>A <code>;</code> belongs only after a prototype.</p></div></div>
+<div class="rw"><div class="bad"><div class="h">❌ Expecting call by value to change x</div><pre class="c">void addTen(int n) { n += 10; }
+...
+addTen(x);   /* x unchanged */</pre></div>
+<div class="good"><div class="h">✅ Return it, or pass the address</div><pre class="c">int addTen(int n) { return n + 10; }
+x = addTen(x);</pre></div></div>
+<div class="rw"><div class="bad"><div class="h">❌ Recursion with no progress</div><pre class="c">int sum(int n)
+{
+    if (n == 0) return 0;
+    return n + sum(n);
+}</pre><p><code>n</code> never decreases: stack overflow.</p></div>
+<div class="good"><div class="h">✅ Move toward the base case</div><pre class="c">int sum(int n)
+{
+    if (n == 0) return 0;
+    return n + sum(n - 1);
+}</pre></div></div>
+<table class="compact small">
+<thead><tr><th>Mistake</th><th>Why it happens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Calling a function before declaring it</td><td>Defining it below <code>main</code> with no prototype</td><td>Add a prototype above <code>main</code></td></tr>
+<tr><td><code>int f(int a, b)</code></td><td>Copying variable-declaration style</td><td>Give every parameter its own type</td></tr>
+<tr><td>Arguments in the wrong order or of the wrong type</td><td>Not checking the prototype</td><td>Match number, order and type</td></tr>
+<tr><td>Missing <code>return</code> in a non-void function</td><td>Forgetting one path, e.g. the else branch</td><td>Every path must return a value; compile with <code>-Wall</code></td></tr>
+<tr><td>Returning the address of a local variable</td><td>The local is destroyed on return</td><td>Return the value, or use static or caller-provided storage (Module 5)</td></tr>
+<tr><td>Using <code>&amp;</code> on a <code>register</code> variable</td><td>Not knowing the restriction</td><td>Remove <code>register</code></td></tr>
+<tr><td>Defining the same global in two files</td><td>Confusing definition with declaration</td><td>Define once; use <code>extern</code> elsewhere</td></tr>
+</tbody></table>
+</section>
+
+<!-- ================================================================ H. EXAM & VIVA -->
+<section class="topic">
+<h2 id="m4-exam">🎓 Examination and Viva Preparation</h2>
+<p class="small">Practice questions written for this module. They are <b>not</b> previous-year questions.</p>
+<div class="cols">
+<div>
+<div class="lbl">Short-answer (2–5 marks)</div>
+<ol class="small">
+<li>What is a function? State four advantages of functions. <span class="tag sa">4.1.1</span></li>
+<li>Explain the three elements of a user-defined function. <span class="tag sa">4.1.2</span></li>
+<li>What is a function prototype? Why is it needed? <span class="tag sa">4.1.2</span></li>
+<li>Differentiate between actual and formal parameters. <span class="tag sa">4.1.4</span></li>
+<li>What is recursion? Why is a base case essential? <span class="tag sa">4.1.7</span></li>
+<li>Explain <code>static</code> variables with an example. <span class="tag sa">4.2.3</span></li>
+</ol>
+<div class="lbl">Long-answer (8–10 marks)</div>
+<ol class="small">
+<li>Explain call by value and call by reference with a swap program and memory diagrams. <span class="tag la">4.1.5–4.1.6</span></li>
+<li>Explain the categories of functions with examples. <span class="tag la">4.1.4</span></li>
+<li>Explain the four storage classes, comparing storage, default value, scope and lifetime. <span class="tag la">4.2</span></li>
+</ol></div>
+<div>
+<div class="lbl">Reasoning / application</div>
+<ol class="small">
+<li>Why can a function return only one value with <code>return</code>? How can it give back more? <span class="tag re">reason</span></li>
+<li>Trace <code>fact(5)</code> showing winding and unwinding. <span class="tag re">reason</span></li>
+<li>Why does a <code>static</code> counter inside a function not reset? <span class="tag re">reason</span></li>
+<li>Write a function that returns the largest element of an array. <span class="tag ap">apply</span></li>
+<li>Write a recursive function for the sum of digits of a number. <span class="tag ap">apply</span></li>
+<li>Write a function that returns both the sum and the average of an array through pointer parameters. <span class="tag ap">apply</span></li>
+</ol></div></div>
+<h3 id="m4-viva" data-toc="no">🎤 Viva questions</h3>
+<div class="cols">
+<div>
+<div class="qa"><div class="q"><span class="n">V1</span>Which function runs first in every C program?</div><div class="a"><code>main</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V2</span>Can a function be defined inside another?</div><div class="a">No. Functions can only be called inside others.</div></div>
+<div class="qa"><div class="q"><span class="n">V3</span>How many values can <code>return</code> send back?</div><div class="a">One. More results need pointer parameters (or a structure).</div></div>
+<div class="qa"><div class="q"><span class="n">V4</span>What is a <code>void</code> function?</div><div class="a">A function that returns no value.</div></div>
+<div class="qa"><div class="q"><span class="n">V5</span>Are parameter names required in a prototype?</div><div class="a">No, only the types: <code>int mul(int, int);</code></div></div>
+<div class="qa"><div class="q"><span class="n">V6</span>Does C truly support call by reference?</div><div class="a">No. It passes everything by value; passing an address simulates it.</div></div>
+<div class="qa"><div class="q"><span class="n">V7</span>What happens if recursion has no base case?</div><div class="a">The calls never end and the program crashes with a stack overflow.</div></div>
+</div>
+<div>
+<div class="qa"><div class="q"><span class="n">V8</span>What is the default storage class of a local variable?</div><div class="a"><code>auto</code>.</div></div>
+<div class="qa"><div class="q"><span class="n">V9</span>Default value of a static or global variable?</div><div class="a">Zero.</div></div>
+<div class="qa"><div class="q"><span class="n">V10</span>Can we use <code>&amp;</code> with a register variable?</div><div class="a">No. It may have no memory address.</div></div>
+<div class="qa"><div class="q"><span class="n">V11</span>Does <code>extern int x;</code> allocate memory?</div><div class="a">No. It only declares <code>x</code>, which is defined elsewhere.</div></div>
+<div class="qa"><div class="q"><span class="n">V12</span>What does <code>static</code> do to a global variable?</div><div class="a">Limits its visibility to its own source file.</div></div>
+<div class="qa"><div class="q"><span class="n">V13</span>How many moves does Tower of Hanoi need for n disks?</div><div class="a">2ⁿ − 1.</div></div>
+<div class="qa"><div class="q"><span class="n">V14</span>Which is faster, recursion or iteration?</div><div class="a">Usually iteration: no function-call overhead or extra stack frames.</div></div>
+</div></div>
+<h3 id="m4-check" data-toc="no">🧠 Conceptual understanding check</h3>
+<ol class="small">
+<li>What is printed? <code>void f(int a) { a = a * 2; } … int x = 5; f(x); printf("%d", x);</code></li>
+<li>What does <code>int g(int n) { if (n == 0) return 0; return n % 10 + g(n / 10); }</code> return for <code>g(472)</code>?</li>
+<li>A function contains <code>static int c = 0; c += 5; return c;</code>. What does the 4th call return?</li>
+<li>How many times is <code>fib</code> called in total to compute <code>fib(5)</code> with the code in 4.3.1?</li>
+<li>Why must the column size be given when a 2-D array is a parameter, but a <code>static</code> variable's initialiser must be a constant? (Two separate questions: answer each.)</li>
+</ol>
+<h3 id="m4-answers" data-toc="no">Answers</h3>
+<ol class="small">
+<li><b>5</b>. <code>f</code> doubles its own copy only (call by value).</li>
+<li><b>13</b> (2 + 7 + 4): the sum of digits.</li>
+<li><b>20</b>. The value persists: 5, 10, 15, 20.</li>
+<li><b>15</b> calls: calls(n) = calls(n − 1) + calls(n − 2) + 1, giving 1, 1, 3, 5, 9, 15 for n = 0…5.</li>
+<li>The column size is needed to compute the row-major position of <code>m[i][j]</code> (Module 3). A static variable is initialised before the program starts running, so its initial value must be known at compile time.</li>
+</ol>
+</section>
+
+<!-- ================================================================ I. QUICK REVISION -->
+<section class="topic">
+<h2 id="m4-revision">⚡ Quick Revision Sheet</h2>
+<div class="rev">
+<div class="rb"><h4>🧱 Three elements</h4>
+<pre class="c">int sq(int n);          /* prototype  */
+r = sq(5);              /* call       */
+int sq(int n)           /* definition */
+{ return n * n; }</pre>
+<ul><li>Header has no <code>;</code>. Prototype ends with <code>;</code>.</li>
+<li>No params: <code>(void)</code>. No result: <code>void</code>.</li></ul></div>
+<div class="rb"><h4>🔁 Call mechanism</h4><ul>
+<li>Arguments evaluated → frame created → values copied → body runs → frame destroyed → value returned.</li>
+<li>Actual (call) ↔ formal (header): same number, order, type.</li>
+<li>5 categories: none/none, args/none, args/one, none/one, multiple (pointers).</li></ul></div>
+<div class="rb"><h4>📤 Value vs reference</h4><ul>
+<li>By value: copy; caller unchanged; <code>swap(x, y)</code> fails.</li>
+<li>By address: <code>swap(&amp;x, &amp;y)</code> with <code>int *a</code>; caller changed.</li>
+<li>C is always by value; addresses simulate reference.</li>
+<li>Arrays: the address of element 0 is passed.</li></ul></div>
+<div class="rb"><h4>🌀 Recursion</h4><ul>
+<li>Base case + recursive case moving toward it.</li>
+<li>Each call: own frame. Wind down, unwind up.</li>
+<li><code>fact(n) = n * fact(n-1)</code>, <code>fact(1) = 1</code>.</li>
+<li>Fibonacci: two calls per call, repeated work.</li>
+<li>Hanoi: n−1 to aux, largest to dest, n−1 to dest; 2ⁿ − 1 moves.</li></ul></div>
+<div class="rb"><h4>🗄️ Storage classes</h4>
+<table class="compact small"><thead><tr><th></th><th>Default</th><th>Scope</th><th>Life</th></tr></thead><tbody>
+<tr><td><code>auto</code></td><td>garbage</td><td>block</td><td>block</td></tr>
+<tr><td><code>register</code></td><td>garbage</td><td>block</td><td>block</td></tr>
+<tr><td><code>static</code></td><td>0</td><td>block / file</td><td>program</td></tr>
+<tr><td><code>extern</code></td><td>0</td><td>global</td><td>program</td></tr></tbody></table></div>
+<div class="rb"><h4>📌 Remember</h4><ul>
+<li>Static local: initialised once, keeps value between calls.</li>
+<li>No <code>&amp;</code> on register variables.</li>
+<li><code>extern</code> declares, does not allocate. Define once.</li>
+<li>Inner names hide outer names.</li>
+<li>Implicit <code>int</code> return type is not allowed since C99.</li></ul></div>
+</div>
+</section>
+
+<!-- ================================================================ J. SELF-ASSESSMENT -->
+<section class="topic">
+<h2 id="m4-self-assess">✅ Self-Assessment Checklist</h2>
+<div class="cols">
+<div>
+<div class="check-group">Functions (4.1)</div>
+<ul class="check">
+<li>I can write the prototype, call and definition of a function and label each part.</li>
+<li>I can explain what happens step by step when a function is called.</li>
+<li>I can match actual and formal parameters and spot mismatches.</li>
+<li>I can classify any function into one of the five categories.</li>
+<li>I can explain why <code>swap(x, y)</code> fails and <code>swap(&amp;x, &amp;y)</code> works, with diagrams.</li>
+<li>I can write a recursive function with a correct base case.</li>
+<li>I can draw the call stack for <code>fact(3)</code>.</li>
+</ul></div>
+<div>
+<div class="check-group">Storage classes (4.2)</div>
+<ul class="check">
+<li>I can define scope, lifetime and visibility.</li>
+<li>I can fill in the storage-class table from memory.</li>
+<li>I can predict the output of a function with a <code>static</code> counter.</li>
+<li>I can explain the difference between a definition and an <code>extern</code> declaration.</li>
+</ul>
+<div class="check-group">Self-learning (4.3)</div>
+<ul class="check">
+<li>I can draw the recursion tree for <code>fib(4)</code>.</li>
+<li>I can list the 7 moves of Tower of Hanoi for 3 disks.</li>
+<li>I can compare recursion and iteration on five points.</li>
+<li>I can give real examples of arrays and strings in data processing.</li>
+</ul></div></div>
+</section>
+
+<!-- ================================================================ K. REFERENCES -->
+<section class="topic">
+<h2 id="m4-refs">📚 References</h2>
+<p class="small">Textbook: E Balagurusamy, <i>Programming in ANSI C</i>, 8th Edition, McGraw Hill Education (India), 2019. Page numbers are <b>PDF pages</b> of the e-book copy in this repository, which has no printed page numbers.</p>
+<table class="refs compact small">
+<thead><tr><th>Notes section</th><th>Textbook chapter → section</th><th>PDF pages</th></tr></thead>
+<tbody>
+<tr><td>4.1.1</td><td>Ch 10 User-Defined Functions → Introduction; Need for User-Defined Functions; A Multi-Function Program; Modular Programming</td><td>477 – 483</td></tr>
+<tr><td>4.1.2</td><td>Ch 10 → Elements of User-Defined Functions; Definition of Functions; Return Values and Their Types; Function Declaration</td><td>483 – 495</td></tr>
+<tr><td>4.1.3</td><td>Ch 10 → Function Calls; Nesting of Functions</td><td>490 – 493, 511 – 513</td></tr>
+<tr><td>4.1.4</td><td>Ch 10 → Parameters Everywhere!; Category of Functions</td><td>495 – 511</td></tr>
+<tr><td>4.1.5 – 4.1.6</td><td>Ch 12 Pointers → Functions that Return Multiple Values; Rules for Pass by Pointers; Pass by Value versus Pass by Pointers</td><td>653 – 656</td></tr>
+<tr><td>4.1.7</td><td>Ch 10 → Recursion</td><td>513 – 516</td></tr>
+<tr><td>4.2.1</td><td>Ch 10 → The Scope, Visibility and Lifetime of Variables; Nested Blocks; Scope Rules; Table 10.1</td><td>530 – 531, 543 – 546</td></tr>
+<tr><td>4.2.2</td><td>Ch 10 → Automatic Variables (Fig. 10.14)</td><td>531 – 534</td></tr>
+<tr><td>4.2.3</td><td>Ch 10 → Static Variables (Fig. 10.16)</td><td>540 – 543</td></tr>
+<tr><td>4.2.4</td><td>Ch 10 → Register Variables</td><td>543</td></tr>
+<tr><td>4.2.5</td><td>Ch 10 → External Variables; Global Variables as Parameters; External Declaration</td><td>534 – 540</td></tr>
+<tr><td>4.3.1</td><td>Ch 10 → Recursion (Fibonacci)</td><td>515 – 516</td></tr>
+<tr><td>4.3.2</td><td>Not in the textbook (standard recursive algorithm)</td><td>–</td></tr>
+<tr><td>4.3.3</td><td>Ch 10 → Recursion (general discussion); comparison written for these notes</td><td>513 – 516</td></tr>
+<tr><td>4.3.4</td><td>Ch 10 → Passing Arrays to Functions; Passing Strings to Functions (application written for these notes)</td><td>516 – 530</td></tr>
+</tbody></table>
+<p class="small"><b>Syllabus:</b> <code>sem1-syllabus.pdf</code> p. 3, Module 4 (4.1, 4.2, self-learning topics, 6 hours, CO_04). <b>Online reference (from the syllabus):</b> geeksforgeeks.org/functions-in-c. <b>Standard-C corrections:</b> implicit <code>int</code> return type (p. 485–486, 494) removed in C99; "call by reference" in C is pass-by-value of an address; <code>register</code> forbids <code>&amp;</code>. <b>Not in the textbook:</b> Tower of Hanoi; the industry application is written for these notes.</p>
+</section>
+</div>

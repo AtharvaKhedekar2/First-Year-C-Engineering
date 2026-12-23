@@ -1,0 +1,234 @@
+<div class="module" data-m="0" data-hb>
+
+<!-- ============================================================ REF · PAGE 1 -->
+<section class="sheet">
+<div class="mband"><span class="mno">Appendix</span><h1 id="hb-ref" data-toc="Appendix · C Quick Reference and Glossary">C Quick Reference</h1><span class="ref">all modules</span></div>
+
+<h2 id="hb-libs">Standard Library at a Glance</h2>
+<div class="cols">
+<div>
+<table class="compact">
+<thead><tr><th><code>&lt;stdio.h&gt;</code></th><th>Input / output</th></tr></thead>
+<tbody>
+<tr><td><code>printf scanf</code></td><td>Formatted console I/O (1.2.11)</td></tr>
+<tr><td><code>getchar putchar puts fgets</code></td><td>Character / line I/O (1.3.2)</td></tr>
+<tr><td><code>fopen fclose</code></td><td>Open / close a file (6.1)</td></tr>
+<tr><td><code>fprintf fscanf</code></td><td>Formatted file I/O</td></tr>
+<tr><td><code>fgetc fputc fgets fputs</code></td><td>Character / line file I/O</td></tr>
+<tr><td><code>fread fwrite</code></td><td>Binary blocks</td></tr>
+<tr><td><code>fseek ftell rewind feof ferror</code></td><td>Position and status</td></tr>
+</tbody></table>
+<table class="compact">
+<thead><tr><th><code>&lt;string.h&gt;</code></th><th>Strings (3.2.4)</th></tr></thead>
+<tbody>
+<tr><td><code>strlen strcpy strncpy</code></td><td>Length, copy</td></tr>
+<tr><td><code>strcat strncat</code></td><td>Join</td></tr>
+<tr><td><code>strcmp strncmp</code></td><td>Compare (sign of result)</td></tr>
+<tr><td><code>strchr strstr</code></td><td>Search; <code>NULL</code> if absent</td></tr>
+</tbody></table>
+</div>
+<div>
+<table class="compact">
+<thead><tr><th><code>&lt;stdlib.h&gt;</code></th><th>Utilities</th></tr></thead>
+<tbody>
+<tr><td><code>malloc calloc realloc free</code></td><td>Dynamic memory (5.1.10)</td></tr>
+<tr><td><code>abs</code></td><td>Absolute value of an <code>int</code></td></tr>
+<tr><td><code>atoi atof</code></td><td>String → number</td></tr>
+<tr><td><code>rand srand</code></td><td>Pseudo-random numbers</td></tr>
+<tr><td><code>exit(status)</code></td><td>End the program</td></tr>
+</tbody></table>
+<table class="compact">
+<thead><tr><th><code>&lt;math.h&gt;</code></th><th>Mathematics (double)</th></tr></thead>
+<tbody>
+<tr><td><code>sqrt(x) pow(x, y)</code></td><td>√x, x<sup>y</sup></td></tr>
+<tr><td><code>fabs ceil floor</code></td><td>|x|, round up / down</td></tr>
+<tr><td><code>sin cos tan log log10 exp</code></td><td>Radians; natural / base-10 log</td></tr>
+</tbody></table>
+<table class="compact">
+<thead><tr><th><code>&lt;ctype.h&gt;</code></th><th>Characters</th></tr></thead>
+<tbody>
+<tr><td><code>isalpha isdigit isalnum</code></td><td>Letter, digit, either</td></tr>
+<tr><td><code>isupper islower isspace</code></td><td>Case, white space</td></tr>
+<tr><td><code>toupper tolower</code></td><td>Convert case</td></tr>
+</tbody></table>
+<p class="small">gcc: link the maths library with <code>-lm</code>: <code>gcc prog.c -o prog -lm</code>.</p>
+</div>
+</div>
+
+<h2 id="hb-spec">Format Specifiers and Escape Sequences</h2>
+<div class="cols">
+<table class="compact">
+<thead><tr><th>Type</th><th><code>printf</code></th><th><code>scanf</code></th></tr></thead>
+<tbody>
+<tr><td><code>int</code> / <code>short</code> / <code>long</code> / <code>long long</code></td><td><code>%d %hd %ld %lld</code></td><td>same</td></tr>
+<tr><td><code>unsigned</code></td><td><code>%u</code> (<code>%x %o</code> hex/octal)</td><td>same</td></tr>
+<tr><td><code>float</code></td><td><code>%f %e %g</code></td><td><code>%f</code></td></tr>
+<tr><td><code>double</code></td><td><code>%f</code> (or <code>%lf</code>)</td><td><code>%lf</code></td></tr>
+<tr><td><code>char</code> / string</td><td><code>%c</code> / <code>%s</code></td><td><code>" %c"</code> / <code>%19s</code></td></tr>
+<tr><td>pointer / <code>size_t</code></td><td><code>%p</code> / <code>%zu</code></td><td>—</td></tr>
+</tbody></table>
+<div>
+<table class="compact">
+<thead><tr><th>Escape</th><th>Meaning</th><th>Escape</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>\n</code></td><td>Newline</td><td><code>\0</code></td><td>Null character</td></tr>
+<tr><td><code>\t</code></td><td>Tab</td><td><code>\\</code></td><td>Backslash</td></tr>
+<tr><td><code>\'</code> <code>\"</code></td><td>Quotes</td><td><code>\a</code> <code>\b</code></td><td>Alert, backspace</td></tr>
+</tbody></table>
+<p class="small"><code>" %c"</code>: the space skips the newline left by the previous <code>scanf</code>. Field width and precision: <code>%8.2f</code>, <code>%-10s</code>, <code>%05d</code> (1.3.3).</p>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ REF · PAGE 2 -->
+<section class="sheet">
+<h2 id="hb-syntax">Syntax at a Glance</h2>
+<table class="cmp compact wrapcode">
+<thead><tr><th>Construct</th><th>General form</th><th>§</th></tr></thead>
+<tbody>
+<tr><td>Program skeleton</td><td><code>#include &lt;stdio.h&gt;  int main(void) { … return 0; }</code></td><td>1.2.2</td></tr>
+<tr><td>Variable / constant</td><td><code>int x = 0;  const double PI = 3.14159;  #define MAX 100</code></td><td>1.2.7–8</td></tr>
+<tr><td>Cast</td><td><code>(type) expression</code> e.g. <code>(float)sum / n</code></td><td>1.2.10</td></tr>
+<tr><td><code>if-else</code> / ladder</td><td><code>if (c1) { … } else if (c2) { … } else { … }</code></td><td>2.1.2–3</td></tr>
+<tr><td><code>switch</code></td><td><code>switch (e) { case K1: …; break; default: …; }</code></td><td>2.1.4</td></tr>
+<tr><td>Conditional</td><td><code>var = cond ? value1 : value2;</code></td><td>2.1.5</td></tr>
+<tr><td><code>while</code> / <code>do-while</code></td><td><code>while (c) { … }</code> · <code>do { … } while (c);</code></td><td>2.2.2–3</td></tr>
+<tr><td><code>for</code></td><td><code>for (init; condition; update) { … }</code></td><td>2.2.4</td></tr>
+<tr><td>1-D / 2-D array</td><td><code>int a[N] = {…};  int m[R][C];  a[i]  m[i][j]</code></td><td>3.1</td></tr>
+<tr><td>String</td><td><code>char s[N] = "text";</code> (needs room for <code>'\0'</code>)</td><td>3.2.1</td></tr>
+<tr><td>Function</td><td><code>type name(type p1, type p2);</code> prototype · definition with body · <code>name(a1, a2)</code></td><td>4.1.2</td></tr>
+<tr><td>Array parameter</td><td><code>void f(int a[], int n);  void g(int m[][C], int r);</code></td><td>3.3.4</td></tr>
+<tr><td>Storage class</td><td><code>auto int a;  register int i;  static int c;  extern int g;</code></td><td>4.2</td></tr>
+<tr><td>Pointer</td><td><code>type *p = &amp;var;  *p  p + i  int **pp = &amp;p;</code></td><td>5.1</td></tr>
+<tr><td>Dynamic array</td><td><code>int *a = malloc(n * sizeof *a);  …  free(a);</code></td><td>5.1.10</td></tr>
+<tr><td>Structure</td><td><code>struct tag { type m1; type m2; };  struct tag v;  v.m1  p-&gt;m1</code></td><td>5.2</td></tr>
+<tr><td><code>typedef</code> / <code>union</code> / <code>enum</code></td><td><code>typedef struct {…} Name;  union u {…};  enum e {A, B, C};</code></td><td>5.2.5, 5.3</td></tr>
+<tr><td>File</td><td><code>FILE *fp = fopen("f.txt", "r");  if (!fp) …;  fclose(fp);</code></td><td>6.1</td></tr>
+</tbody></table>
+
+<h2 id="hb-errors">Compiler Messages and Run-time Symptoms</h2>
+<table class="cmp compact wrapcode">
+<thead><tr><th>Message or symptom (gcc wording varies)</th><th>Usual cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><code>expected ';' before …</code></td><td>Missing semicolon on the previous line</td><td>Add <code>;</code></td></tr>
+<tr><td><code>'x' undeclared</code></td><td>Variable not declared, or misspelt (case matters)</td><td>Declare it before use</td></tr>
+<tr><td><code>implicit declaration of function</code></td><td>Missing <code>#include</code> or prototype</td><td>Include the header / add a prototype</td></tr>
+<tr><td><code>undefined reference to 'main'</code> / <code>'sqrt'</code></td><td>Linker: no <code>main</code>, or maths library not linked</td><td>Spell <code>main</code>; add <code>-lm</code></td></tr>
+<tr><td><code>format '%d' expects … 'int *'</code></td><td>Missing <code>&amp;</code> in <code>scanf</code>, or wrong specifier</td><td>Pass the address; match types</td></tr>
+<tr><td><code>Segmentation fault</code></td><td>Bad pointer, <code>NULL</code> <code>fp</code>, index out of bounds, missing <code>&amp;</code></td><td>Check pointers, bounds and <code>fopen</code></td></tr>
+<tr><td>Program waits forever</td><td>Infinite loop; <code>scanf</code> waiting for input</td><td>Check the update and condition</td></tr>
+<tr><td>Garbage values printed</td><td>Uninitialised variable; wrong specifier</td><td>Initialise; match <code>%</code> codes</td></tr>
+<tr><td>Last value printed twice</td><td><code>while (!feof(fp))</code></td><td>Loop on the read's return value</td></tr>
+<tr><td>Average always whole number</td><td>Integer division</td><td>Cast: <code>(float)sum / n</code></td></tr>
+<tr><td><code>scanf("%c")</code> skips input</td><td>Leftover newline in the buffer</td><td>Use <code>" %c"</code></td></tr>
+</tbody></table>
+</section>
+
+<!-- ============================================================ REF · PAGE 3 -->
+<section class="sheet">
+<h2 id="hb-glossary">Glossary A–Z <span class="ref">term → section</span></h2>
+<div class="glossary">
+<p><b>Actual parameter</b> value passed in a call · 4.1.4</p>
+<p><b>Algorithm</b> finite ordered unambiguous steps · 1.1.3</p>
+<p><b>Array</b> same-type elements, contiguous, indexed from 0 · 3.1.1</p>
+<p><b>Array of strings</b> 2-D <code>char</code> array · 3.2.5</p>
+<p><b>Array of structures</b> one record per element · 5.2.6</p>
+<p><b>Arrow operator <code>-&gt;</code></b> member through a pointer · 5.3.3</p>
+<p><b>Assembler</b> assembly → machine code · 1.0.4</p>
+<p><b>Associativity</b> grouping of equal-precedence operators · 1.2.10</p>
+<p><b><code>auto</code></b> default local storage class · 4.2.2</p>
+<p><b>Base case</b> stops recursion · 4.1.7</p>
+<p><b>Binary file</b> raw bytes · 6.2.3</p>
+<p><b>Binary search</b> halves a sorted range · 3.3.2</p>
+<p><b><code>break</code></b> leaves loop / switch · 2.2.6</p>
+<p><b>Bubble sort</b> swap adjacent pairs · 3.3.1</p>
+<p><b>Buffer</b> memory between program and file · 6.1.1</p>
+<p><b>Call by address</b> pass <code>&amp;x</code>, change via <code>*</code> · 4.1.6, 5.1.9</p>
+<p><b>Call by value</b> pass a copy · 4.1.5</p>
+<p><b><code>calloc</code></b> zeroed block for n elements · 5.1.10</p>
+<p><b>Cast</b> explicit type conversion · 1.2.10</p>
+<p><b>Compiler</b> translates the whole program · 1.0.4, 1.2.3</p>
+<p><b>Computational thinking</b> decomposition, patterns, abstraction, algorithms · 1.1.2</p>
+<p><b>Constant</b> fixed value · 1.2.8</p>
+<p><b><code>continue</code></b> skips to the next pass · 2.2.6</p>
+<p><b>CPU</b> ALU + CU + registers · 1.0.1</p>
+<p><b>Dangling pointer</b> points to freed memory · 5.1.6</p>
+<p><b>Data type</b> kind, size, operations of a value · 1.2.9</p>
+<p><b>Declaration vs definition</b> announce vs allocate · 4.1.2</p>
+<p><b>Dereference <code>*</code></b> value at an address · 5.1.4</p>
+<p><b><code>do-while</code></b> exit-controlled loop · 2.2.3</p>
+<p><b>Dynamic memory</b> heap, run time · 5.1.10</p>
+<p><b>else-if ladder</b> multi-way <code>if</code> · 2.1.3</p>
+<p><b>Entry / exit-controlled</b> test before / after body · 2.2.1</p>
+<p><b><code>enum</code></b> named integer constants · 5.3.6</p>
+<p><b><code>EOF</code></b> end-of-file value (negative int) · 6.1.6</p>
+<p><b>Escape sequence</b> <code>\n</code>, <code>\t</code>, <code>\0</code> · 1.2.8</p>
+<p><b>Expression</b> operands + operators → value · 1.2.10</p>
+<p><b><code>extern</code></b> declares a global from elsewhere · 4.2.5</p>
+<p><b><code>fclose</code></b> flush and close · 6.1.5</p>
+<p><b><code>feof</code> / <code>ferror</code></b> end / error flags · 6.1.6</p>
+<p><b><code>fgets</code></b> safe line input · 3.2.2</p>
+<p><b>File</b> named data on disk · 6.1.1</p>
+<p><b>File mode</b> <code>"r" "w" "a"</code> … · 6.2.2</p>
+<p><b><code>FILE *</code></b> stream pointer · 6.1.1</p>
+<p><b>Flowchart</b> diagram of an algorithm · 1.1.4</p>
+<p><b><code>fopen</code></b> open a file; <code>NULL</code> on failure · 6.1.2</p>
+<p><b><code>for</code></b> counted loop · 2.2.4</p>
+<p><b>Format specifier</b> <code>%d %f %s</code> … · 1.2.11</p>
+<p><b>Formal parameter</b> variable in the definition · 4.1.4</p>
+<p><b><code>fprintf</code> / <code>fscanf</code></b> formatted file I/O · 6.1.3–4</p>
+<p><b><code>free</code></b> release heap memory · 5.1.10</p>
+<p><b>Function</b> named reusable block · 4.1.1</p>
+<p><b><code>gets</code></b> removed in C11 · 1.3.2</p>
+<p><b><code>goto</code></b> jump to a label · 2.1.5</p>
+<p><b>Heap</b> area for dynamic memory · 5.1.10</p>
+<p><b>Identifier</b> programmer-chosen name · 1.2.6</p>
+<p><b>Infinite loop</b> condition never false · 2.2.1</p>
+<p><b>Interpreter</b> translates line by line · 1.0.4</p>
+<p><b>Keyword</b> reserved word · 1.2.5</p>
+<p><b>Linear search</b> check one by one · 3.3.2</p>
+<p><b>Linker</b> joins object code and libraries · 1.2.3</p>
+<p><b><code>malloc</code></b> uninitialised heap block · 5.1.10</p>
+<p><b>Memory leak</b> allocated, never freed · 5.1.10</p>
+<p><b>Menu-driven program</b> loop + switch · 2.2.7</p>
+<p><b>Nested loop</b> loop inside a loop · 2.2.5</p>
+<p><b>Nested structure</b> structure member · 5.2.4</p>
+<p><b>Null character <code>'\0'</code></b> ends a string · 3.2.1</p>
+<p><b><code>NULL</code></b> null pointer · 5.1.6</p>
+<p><b>Operator precedence</b> grouping order · 1.2.10</p>
+<p><b>Pointer</b> variable holding an address · 5.1.1</p>
+<p><b>Pointer arithmetic</b> moves by elements · 5.1.5</p>
+<p><b>Pointer to pointer</b> <code>int **pp</code> · 5.1.7</p>
+<p><b>Preprocessor</b> handles <code>#include</code>, <code>#define</code> · 1.2.3</p>
+<p><b>Prototype</b> function declaration · 4.1.2</p>
+<p><b>Pseudocode</b> structured English · 1.1.5</p>
+<p><b><code>realloc</code></b> resize a block · 5.1.10</p>
+<p><b>Recursion</b> function calls itself · 4.1.7</p>
+<p><b><code>register</code></b> request a CPU register · 4.2.3</p>
+<p><b><code>return</code></b> leave a function with a value · 4.1.3</p>
+<p><b>Row-major order</b> 2-D storage, row by row · 3.1.6</p>
+<p><b>Scope / lifetime</b> where / how long a name lives · 4.2.1</p>
+<p><b>Selection sort</b> pick minimum, swap · 3.3.1</p>
+<p><b><code>sizeof</code></b> size in bytes · 1.2.9</p>
+<p><b>Stack frame</b> a call's locals and parameters · 4.1.3</p>
+<p><b><code>static</code></b> keeps value between calls · 4.2.4</p>
+<p><b>Storage class</b> place, default, scope, lifetime · 4.2.1</p>
+<p><b>String</b> <code>char</code> array ending in <code>'\0'</code> · 3.2.1</p>
+<p><b><code>strcmp</code></b> compare strings · 3.2.4</p>
+<p><b>Structure</b> group of mixed-type members · 5.2.1</p>
+<p><b><code>switch</code></b> multi-way branch on an integer · 2.1.4</p>
+<p><b>Ternary <code>?:</code></b> conditional expression · 2.1.5</p>
+<p><b>Text file</b> readable characters · 6.2.3</p>
+<p><b>Token</b> smallest unit of a program · 1.2.4</p>
+<p><b>Tower of Hanoi</b> 2ⁿ − 1 moves · 4.3.2</p>
+<p><b>Type conversion</b> implicit / explicit · 1.2.10</p>
+<p><b><code>typedef</code></b> type alias · 5.2.5</p>
+<p><b>Union</b> members share memory · 5.3.5</p>
+<p><b>Variable</b> named changeable storage · 1.2.7</p>
+<p><b>Void pointer</b> generic <code>void *</code> · 5.1.6</p>
+<p><b><code>while</code></b> entry-controlled loop · 2.2.2</p>
+<p><b>Wild pointer</b> uninitialised pointer · 5.1.6</p>
+</div>
+</section>
+
+</div>

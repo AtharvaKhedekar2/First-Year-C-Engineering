@@ -1,0 +1,360 @@
+<div class="module" data-m="3" data-hb>
+
+<!-- ============================================================ M3 · PAGE 1 -->
+<section class="sheet">
+<div class="mband"><span class="mno">Module 3</span><h1 id="h3-top" data-toc="Module 3 · Arrays and Strings">Arrays and Strings</h1><span class="ref">Ch 8–9</span></div>
+
+<h2 id="h3-arrays"><span class="num">3.1</span>Introduction to Arrays <span class="ref">Ch 8 · pp. 360–396</span></h2>
+<div class="cols w60">
+<div>
+<h3 id="h3-intro"><span class="num">3.1.1</span>Need for Arrays and Definition</h3>
+<p class="d">An <b>array</b> is a fixed-size collection of elements of the <b>same type</b>, stored in <b>contiguous</b> memory and accessed by a common name and an <b>index</b>.</p>
+<ul class="tight">
+<li><b>Why</b>: 100 marks need 100 separate variables without an array; with one, a single name and a loop.</li>
+<li>Index starts at <b>0</b>; the last index is <code>size − 1</code>.</li>
+<li>Size is fixed when the array is created.</li>
+</ul>
+</div>
+<figure><script>
+D.tree({ maxW: 280, size: 12, gapX: 8, gapY: 28,
+ root: {text:"Arrays", c:"navy", kids:[
+  {text:"1-D\nint a[5]", c:"sblue"}, {text:"2-D\nint m[3][4]", c:"steal"}, {text:"Multi-D\nint t[2][3][4]", c:"spurple"}
+ ]}});
+</script><figcaption><b>Fig H3.1</b> Types of arrays.</figcaption></figure>
+</div>
+
+<h3 id="h3-declare"><span class="num">3.1.2</span>Declaring and Defining a 1-D Array <span class="ref">pp. 363–367</span></h3>
+<div class="cols">
+<div>
+<pre class="syn">data_type array_name[size];</pre>
+<pre class="c">int marks[5];          /* 5 ints        */
+float price[50];
+#define N 100
+char name[N];          /* constant size */</pre>
+<p class="small">Size must be a positive integer constant (C99 also allows variable-length arrays for local arrays). Memory used = <code>size × sizeof(type)</code>.</p>
+</div>
+<figure><script>
+D.mem({ maxW: 340, cw: 58, ch: 32,
+ items:[{id:"a", x:40, y:34, name:"a", cells:[{v:"10",i:"a[0]",a:"1000"},{v:"20",i:"a[1]",a:"1004"},{v:"30",i:"a[2]",a:"1008"},{v:"40",i:"a[3]",a:"1012"},{v:"50",i:"a[4]",a:"1016"}]}]});
+</script><figcaption><b>Fig H3.2</b> <code>int a[5]</code> in contiguous memory (4-byte int, addresses illustrative). Address of <code>a[i]</code> = base + i × sizeof(int).</figcaption></figure>
+</div>
+
+<h3 id="h3-init"><span class="num">3.1.3</span>Initialising a 1-D Array <span class="ref">pp. 368–370</span></h3>
+<table class="cmp compact">
+<thead><tr><th>Form</th><th>Example</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>All values</td><td><code>int a[5] = {10, 20, 30, 40, 50};</code></td><td>Every element set</td></tr>
+<tr><td>Partial</td><td><code>int a[5] = {1, 2};</code></td><td><code>1 2 0 0 0</code>: the rest become 0</td></tr>
+<tr><td>Size omitted</td><td><code>int a[] = {4, 5, 6};</code></td><td>Size taken as 3</td></tr>
+<tr><td>All zero</td><td><code>int a[100] = {0};</code></td><td>Every element 0</td></tr>
+<tr><td>Designated (C99)</td><td><code>int a[5] = {[2] = 7};</code></td><td><code>0 0 7 0 0</code></td></tr>
+<tr><td>Run time</td><td><code>for (i = 0; i &lt; n; i++) scanf("%d", &amp;a[i]);</code></td><td>Values read from input</td></tr>
+</tbody></table>
+<p class="rem">⚠️ An uninitialised local array holds garbage. Too many initialisers is an error. Arrays cannot be assigned as a whole: <code>b = a;</code> ❌ (copy element by element).</p>
+</section>
+
+<!-- ============================================================ M3 · PAGE 2 -->
+<section class="sheet">
+<div class="cols">
+<div>
+<h3 id="h3-access"><span class="num">3.1.4</span>Accessing Elements and Traversal <span class="ref">pp. 364–367</span></h3>
+<p class="d">An element is accessed as <code>array_name[index]</code>. <b>Traversal</b> visits every element once, usually with a <code>for</code> loop.</p>
+<pre class="c">int a[5], i, sum = 0;
+for (i = 0; i &lt; 5; i++)
+    scanf("%d", &amp;a[i]);    /* read  */
+for (i = 0; i &lt; 5; i++)
+    sum += a[i];            /* sum   */
+printf("Avg %.2f", sum / 5.0);</pre>
+<p class="rem">⚠️ C does <b>no bounds checking</b>: <code>a[5]</code> or <code>a[-1]</code> compiles but is undefined behaviour.</p>
+</div>
+<div>
+<h3 id="h3-counting"><span class="num">3.1.5</span>Array Counting <span class="ref">pp. 370–372</span></h3>
+<p class="d">Counting problems scan the array and increase a counter (or a <b>frequency array</b>) when a condition holds.</p>
+<pre class="c">int even = 0, odd = 0;
+for (i = 0; i &lt; n; i++)
+    if (a[i] % 2 == 0) even++;
+    else               odd++;
+
+int freq[10] = {0};   /* 0..9  */
+for (i = 0; i &lt; n; i++)
+    freq[a[i]]++;     /* count */</pre>
+<p class="small">Also: count positives / negatives / zeros, count occurrences of a key, find max and min.</p>
+</div>
+</div>
+
+<h3 id="h3-2d"><span class="num">3.1.6</span>Two-Dimensional Arrays <span class="ref">pp. 375–386</span></h3>
+<p class="d">A <b>2-D array</b> is an array of arrays, used as a table of <b>rows</b> and <b>columns</b>. C stores it in <b>row-major order</b>: row 0 first, then row 1, …</p>
+<div class="cols">
+<div>
+<pre class="syn">data_type name[rows][columns];</pre>
+<pre class="c">int m[2][3] = { {1, 2, 3},
+                {4, 5, 6} };
+int z[][3] = {1, 2, 3, 4, 5, 6};
+          /* rows may be omitted,
+             columns may not     */
+for (i = 0; i &lt; 2; i++) {
+    for (j = 0; j &lt; 3; j++)
+        printf("%d ", m[i][j]);
+    printf("\n");
+}</pre>
+</div>
+<div>
+<figure><script>
+D.grid({ maxW: 260, rows: 2, cols: 3, v: [["1","2","3"],["4","5","6"]], cw: 50, ch: 32, hl: [[1,2]], name:"m[2][3]" });
+</script><figcaption><b>Fig H3.3</b> Logical view; <code>m[1][2]</code> = 6.</figcaption></figure>
+<figure><script>
+D.mem({ maxW: 330, cw: 44, ch: 28, vsize: 11.5, isize: 9.5,
+ items:[{id:"r", x:10, y:30, cells:[{v:"1",i:"[0][0]"},{v:"2",i:"[0][1]"},{v:"3",i:"[0][2]"},{v:"4",i:"[1][0]",c:"teal"},{v:"5",i:"[1][1]",c:"teal"},{v:"6",i:"[1][2]",c:"teal"}]}],
+ spans:[{item:"r", from:0, to:2, text:"row 0", side:"bottom", off:14},{item:"r", from:3, to:5, text:"row 1", side:"bottom", off:14}]});
+</script><figcaption><b>Fig H3.4</b> Row-major memory: element <code>[i][j]</code> is at position <code>i × cols + j</code>.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ M3 · PAGE 3 -->
+<section class="sheet">
+<h3 id="h3-matrix"><span class="num">3.1.7</span>Matrix Operations <span class="ref">pp. 389–391</span></h3>
+<table class="cmp compact wrapcode">
+<thead><tr><th>Operation</th><th>Condition</th><th>Core statement (inside <code>for i</code>, <code>for j</code>)</th></tr></thead>
+<tbody>
+<tr><td>Addition</td><td>Same order r × c</td><td><code>c[i][j] = a[i][j] + b[i][j];</code></td></tr>
+<tr><td>Subtraction</td><td>Same order</td><td><code>c[i][j] = a[i][j] - b[i][j];</code></td></tr>
+<tr><td>Transpose</td><td>Any r × c → c × r</td><td><code>t[j][i] = a[i][j];</code></td></tr>
+<tr><td>Multiplication</td><td>Columns of A = rows of B; (r × n)(n × c) → r × c</td><td><code>c[i][j] = 0; for k: c[i][j] += a[i][k] * b[k][j];</code></td></tr>
+<tr><td>Diagonal sum</td><td>Square matrix</td><td><code>if (i == j) sum += a[i][j];</code> (secondary: <code>i + j == n - 1</code>)</td></tr>
+<tr><td>Symmetric test</td><td>Square matrix</td><td>Symmetric if <code>a[i][j] == a[j][i]</code> for all i, j</td></tr>
+</tbody></table>
+<div class="cols">
+<pre class="c">for (i = 0; i &lt; r; i++)   /* C = A x B */
+    for (j = 0; j &lt; c; j++) {
+        C[i][j] = 0;
+        for (k = 0; k &lt; n; k++)
+            C[i][j] += A[i][k]*B[k][j];
+    }</pre>
+<p class="small">Multiplication needs <b>three</b> nested loops: row i of A meets column j of B, and k walks along both. Check the order condition before multiplying.</p>
+</div>
+
+<h2 id="h3-strings"><span class="num">3.2</span>Strings <span class="ref">Ch 9 · pp. 424–457</span></h2>
+<h3 id="h3-strdecl"><span class="num">3.2.1</span>Declaring and Initialising Strings <span class="ref">pp. 424–427</span></h3>
+<p class="d">A <b>string</b> is a sequence of characters terminated by the <b>null character</b> <code>'\0'</code>. C has no string type: a string is stored in a <code>char</code> array.</p>
+<div class="cols">
+<div>
+<pre class="c">char name[10] = "WELL DONE";
+char s[]  = "Hi";        /* size 3  */
+char t[6] = {'H','e','l','l','o','\0'};
+char *p = "Hello";       /* literal */</pre>
+<ul class="tight">
+<li>Size must be at least characters + 1 for <code>'\0'</code>.</li>
+<li><code>'\0'</code> (value 0) ends a string; <code>NULL</code> is a null <b>pointer</b>: different things.</li>
+<li>Assign later with <code>strcpy</code>, not <code>=</code>: <code>name = "Ravi";</code> ❌</li>
+</ul>
+</div>
+<figure><script>
+D.mem({ maxW: 340, cw: 30, ch: 30, vsize: 11.5, isize: 9,
+ items:[{id:"s", x:10, y:30, cells:[{v:"W",i:"0"},{v:"E",i:"1"},{v:"L",i:"2"},{v:"L",i:"3"},{v:"␣",i:"4"},{v:"D",i:"5"},{v:"O",i:"6"},{v:"N",i:"7"},{v:"E",i:"8"},{v:"\\0",i:"9",hl:true}]}]});
+</script><figcaption><b>Fig H3.5</b> <code>char name[10] = "WELL DONE";</code> 9 characters, <code>'\0'</code> in <code>name[9]</code>.</figcaption></figure>
+</div>
+<table class="cmp compact">
+<thead><tr><th>Basis</th><th>Character array</th><th>String</th></tr></thead>
+<tbody>
+<tr><td>Meaning</td><td>Any array of <code>char</code></td><td>A <code>char</code> array whose data ends with <code>'\0'</code></td></tr>
+<tr><td>Terminator</td><td>Not required</td><td>Required: string functions stop at it</td></tr>
+<tr><td>Use with <code>%s</code>, <code>strlen</code></td><td>Unsafe without <code>'\0'</code></td><td>Correct</td></tr>
+</tbody></table>
+</section>
+
+<!-- ============================================================ M3 · PAGE 4 -->
+<section class="sheet">
+<h3 id="h3-strio"><span class="num">3.2.2</span>Reading and Writing Strings <span class="ref">pp. 427–441</span></h3>
+<table class="cmp compact">
+<thead><tr><th>Function</th><th>Behaviour</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td><code>scanf("%19s", s)</code></td><td>Reads one <b>word</b>: stops at space, tab, newline</td><td>No <code>&amp;</code>; width limit prevents overflow</td></tr>
+<tr><td><code>scanf("%[^\n]", s)</code></td><td>Reads up to newline (scan set)</td><td>Add a width: <code>%99[^\n]</code></td></tr>
+<tr><td><code>fgets(s, n, stdin)</code></td><td>Reads a <b>line</b> with spaces, at most n − 1 chars</td><td>Keeps <code>'\n'</code>; safe</td></tr>
+<tr><td><code>getchar()</code> loop</td><td>Reads character by character</td><td>Add <code>'\0'</code> yourself</td></tr>
+<tr><td><code>printf("%s", s)</code></td><td>Prints up to <code>'\0'</code></td><td><code>%-10s</code>, <code>%.3s</code> format it</td></tr>
+<tr><td><code>puts(s)</code></td><td>Prints the string + newline</td><td>Simplest output</td></tr>
+<tr><td><code>gets(s)</code></td><td>Reads a line with <b>no size limit</b></td><td>❌ Removed in C11: never use</td></tr>
+</tbody></table>
+
+<div class="cols">
+<div>
+<h3 id="h3-strops"><span class="num">3.2.3</span>String Operations Without the Library <span class="ref">pp. 433–446</span></h3>
+<p>Every hand-written string routine walks the array until <code>'\0'</code>.</p>
+<pre class="c">int len = 0;               /* length */
+while (s[len] != '\0') len++;
+
+for (i = 0; s[i] != '\0'; i++)
+    t[i] = s[i];           /* copy   */
+t[i] = '\0';               /* end it */
+
+/* reverse in place */
+for (i = 0, j = len-1; i &lt; j; i++, j--)
+{ c = s[i]; s[i] = s[j]; s[j] = c; }</pre>
+<p class="small">Case change: <code>s[i] - 'a' + 'A'</code> or <code>toupper</code> from <code>&lt;ctype.h&gt;</code>. Palindrome: compare <code>s[i]</code> with <code>s[len-1-i]</code>.</p>
+</div>
+<div>
+<h3 id="h3-stringh"><span class="num">3.2.4</span>String-Handling Functions <span class="ref">pp. 447–454</span></h3>
+<table class="compact">
+<thead><tr><th><code>&lt;string.h&gt;</code></th><th>Returns / does</th></tr></thead>
+<tbody>
+<tr><td><code>strlen(s)</code></td><td>Length, not counting <code>'\0'</code></td></tr>
+<tr><td><code>strcpy(d, s)</code></td><td>Copies s into d (d must be big enough)</td></tr>
+<tr><td><code>strncpy(d, s, n)</code></td><td>Copies at most n chars; may <b>not</b> add <code>'\0'</code></td></tr>
+<tr><td><code>strcat(d, s)</code></td><td>Appends s to the end of d</td></tr>
+<tr><td><code>strncat(d, s, n)</code></td><td>Appends at most n chars, then <code>'\0'</code></td></tr>
+<tr><td><code>strcmp(a, b)</code></td><td>0 if equal; &lt; 0 if a comes first; &gt; 0 if after (only the <b>sign</b> is guaranteed)</td></tr>
+<tr><td><code>strncmp(a, b, n)</code></td><td>Compares the first n chars</td></tr>
+<tr><td><code>strchr(s, c)</code> / <code>strstr(s, t)</code></td><td>Pointer to first <code>c</code> / substring t, or <code>NULL</code></td></tr>
+</tbody></table>
+<p class="small"><code>strrev</code>, <code>strupr</code>, <code>strlwr</code> are <b>not standard C</b> (Turbo C, MSVC only).</p>
+</div>
+</div>
+<figure><script>
+D.mem({ maxW: 560, cw: 30, ch: 28, vsize: 11.5, isize: 9,
+ items:[
+  {id:"b", x:90, y:26, name:"before", cells:[{v:"G",i:"0"},{v:"o",i:"1"},{v:"o",i:"2"},{v:"d",i:"3"},{v:"\\0",i:"4",hl:true},{v:"?",i:"5",c:"grey"},{v:"?",i:"6",c:"grey"},{v:"?",i:"7",c:"grey"},{v:"?",i:"8",c:"grey"},{v:"?",i:"9",c:"grey"}]},
+  {id:"a", x:90, y:78, name:"after", cells:[{v:"G"},{v:"o"},{v:"o"},{v:"d"},{v:"D",c:"teal"},{v:"a",c:"teal"},{v:"y",c:"teal"},{v:"\\0",hl:true},{v:"?",c:"grey"},{v:"?",c:"grey"}]}],
+ notes:[{x:400, y:40, text:"char d[10] = \"Good\";", size:11.5, anchor:"start"},{x:400, y:92, text:"strcat(d, \"Day\");", size:11.5, anchor:"start"}]});
+</script><figcaption><b>Fig H3.6</b> <code>strcat</code> overwrites the old <code>'\0'</code> and writes a new one after the appended text.</figcaption></figure>
+</section>
+
+<!-- ============================================================ M3 · PAGE 5 -->
+<section class="sheet">
+<h3 id="h3-strarray"><span class="num">3.2.5</span>Array of Strings <span class="ref">pp. 455–457</span></h3>
+<div class="cols">
+<div>
+<p class="d">An <b>array of strings</b> is a 2-D <code>char</code> array: each <b>row</b> holds one string.</p>
+<pre class="c">char city[3][10] =
+        {"Pune", "Delhi", "Goa"};
+for (i = 0; i &lt; 3; i++)
+    printf("%s\n", city[i]);   /* row i */</pre>
+<p class="small"><code>city[i]</code> is the i-th string; <code>city[i][j]</code> is one character. Sort names with <code>strcmp</code> and swap with <code>strcpy</code> through a temporary.</p>
+</div>
+<figure><script>
+D.grid({ maxW: 330, rows: 3, cols: 7, cw: 34, ch: 26, size: 11.5, rl: ["city[0]","city[1]","city[2]"], cl: ["0","1","2","3","4","5","6"],
+ v: [["P","u","n","e","\\0","",""],["D","e","l","h","i","\\0",""],["G","o","a","\\0","","",""]] });
+</script><figcaption><b>Fig H3.7</b> First 7 of 10 columns; unused bytes are 0.</figcaption></figure>
+</div>
+
+<h2 id="h3-self"><span class="num">3.3</span>Sorting, Searching and More on Arrays <span class="sl">self-learning</span></h2>
+<h3 id="h3-sort"><span class="num">3.3.1</span>Sorting: Bubble Sort and Selection Sort <span class="ref">pp. 397–398, 523–528</span></h3>
+<div class="cols">
+<div>
+<p class="d"><b>Bubble sort</b>: compare <b>adjacent</b> pairs and swap if out of order; after each pass the largest remaining value "bubbles" to the end.</p>
+<pre class="c">for (i = 0; i &lt; n - 1; i++)
+    for (j = 0; j &lt; n - 1 - i; j++)
+        if (a[j] &gt; a[j + 1]) {
+            t = a[j];
+            a[j] = a[j + 1];
+            a[j + 1] = t;
+        }</pre>
+</div>
+<div>
+<p class="d"><b>Selection sort</b>: find the <b>minimum</b> of the unsorted part and swap it into position i.</p>
+<pre class="c">for (i = 0; i &lt; n - 1; i++) {
+    min = i;
+    for (j = i + 1; j &lt; n; j++)
+        if (a[j] &lt; a[min]) min = j;
+    t = a[i]; a[i] = a[min]; a[min] = t;
+}</pre>
+</div>
+</div>
+<table class="compact">
+<thead><tr><th>Bubble pass on <code>5 1 4 2</code></th><th>Array after the pass</th><th>Fixed at the end</th></tr></thead>
+<tbody>
+<tr><td>Pass 1</td><td><code>1 4 2 5</code></td><td>5</td></tr>
+<tr><td>Pass 2</td><td><code>1 2 4 5</code></td><td>4, 5</td></tr>
+<tr><td>Pass 3</td><td><code>1 2 4 5</code> (no swaps)</td><td>sorted</td></tr>
+</tbody></table>
+<p class="small">Both take about n²/2 comparisons (O(n²)). Selection sort makes at most n − 1 swaps; bubble sort can stop early if a pass makes no swap.</p>
+
+<h3 id="h3-search"><span class="num">3.3.2</span>Searching: Linear Search and Binary Search <span class="ref">pp. 421, 521–523</span></h3>
+<div class="cols">
+<pre class="c">/* linear: check every element */
+for (i = 0; i &lt; n; i++)
+    if (a[i] == key) break;
+/* found if i &lt; n */</pre>
+<pre class="c">/* binary: array must be SORTED */
+lo = 0; hi = n - 1;
+while (lo &lt;= hi) {
+    mid = lo + (hi - lo) / 2;
+    if (a[mid] == key) break;
+    else if (a[mid] &lt; key) lo = mid + 1;
+    else hi = mid - 1;
+}</pre>
+</div>
+<table class="cmp compact">
+<thead><tr><th>Basis</th><th>Linear search</th><th>Binary search</th></tr></thead>
+<tbody>
+<tr><td>Data needed</td><td>Any order</td><td>Sorted</td></tr>
+<tr><td>Method</td><td>One by one from the start</td><td>Halve the range each step</td></tr>
+<tr><td>Worst case</td><td>n comparisons, O(n)</td><td>about log₂n comparisons, O(log n)</td></tr>
+<tr><td>Best for</td><td>Small or unsorted data</td><td>Large sorted data</td></tr>
+</tbody></table>
+</section>
+
+<!-- ============================================================ M3 · PAGE 6 -->
+<section class="sheet">
+<div class="cols">
+<div>
+<h3 id="h3-multid"><span class="num">3.3.3</span>Multi-Dimensional Arrays <span class="ref">pp. 385–386, 391–392</span></h3>
+<p class="d">An array with three or more subscripts: <code>type name[s1][s2][s3];</code> Elements = s1 × s2 × s3, still stored row-major.</p>
+<pre class="c">int sales[2][3][4];
+/* 2 years x 3 shops x 4 quarters */
+sales[1][0][3] = 500; /* yr 1 shop 0 Q4 */</pre>
+<p class="small">Needs one nested loop per dimension. Read it as "an array of 2-D arrays".</p>
+</div>
+<div>
+<h3 id="h3-passing"><span class="num">3.3.4</span>Passing Arrays to Functions <span class="ref">pp. 516–530</span></h3>
+<p class="d">An array argument is passed as the <b>address of its first element</b>, so the function works on the <b>original</b> array. Pass the size separately.</p>
+<pre class="c">int sum(int a[], int n)     /* = int *a */
+{
+    int s = 0;
+    for (int i = 0; i &lt; n; i++)
+        s += a[i];
+    return s;
+}
+total = sum(marks, 5);      /* no [] */
+void show(int m[][3], int rows);</pre>
+<p class="small">For 2-D arrays every dimension except the first must be given. Inside the function, <code>sizeof a</code> is the size of a pointer, not of the array.</p>
+</div>
+</div>
+
+<h2 id="h3-review">⚡ Rules and Pitfalls</h2>
+<div class="cols">
+<div class="panel red"><h4>⚠️ Common mistakes</h4>
+<ul class="tight">
+<li>Using <code>a[n]</code> for an array of size n (last is <code>a[n-1]</code>).</li>
+<li>Loop <code>i &lt;= n</code> over an array: one element too far.</li>
+<li>Forgetting space for <code>'\0'</code>: <code>char s[5] = "Hello";</code></li>
+<li>Comparing strings with <code>==</code>; use <code>strcmp(a, b) == 0</code>.</li>
+<li>Assigning strings with <code>=</code>; use <code>strcpy</code>.</li>
+<li><code>&amp;</code> with <code>%s</code>: <code>scanf("%s", &amp;name)</code>.</li>
+<li>Using <code>gets</code>; <code>strncpy</code> without adding <code>'\0'</code>.</li>
+<li>Binary search on unsorted data.</li>
+<li>Multiplying matrices whose orders do not match.</li>
+</ul></div>
+<div class="panel amber"><h4>⭐ Exam essentials</h4>
+<ul class="tight">
+<li>Define array; declaration, initialisation forms, memory diagram.</li>
+<li>2-D arrays: row-major order; matrix add, transpose, multiply.</li>
+<li>String = char array + <code>'\0'</code>; reading strings with spaces.</li>
+<li><code>&lt;string.h&gt;</code> functions with examples; write strlen/strcpy/strrev by hand.</li>
+<li>Bubble and selection sort with a pass trace.</li>
+<li>Linear vs binary search.</li>
+<li>Passing arrays to functions.</li>
+</ul></div>
+</div>
+<table class="cmp compact">
+<thead><tr><th>Often confused</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td><code>a[i]</code> vs <code>i</code></td><td>The element's value vs its position (index)</td></tr>
+<tr><td><code>strlen(s)</code> vs <code>sizeof(s)</code></td><td>Characters before <code>'\0'</code> (run time) vs bytes of the whole array (compile time)</td></tr>
+<tr><td><code>'\0'</code> vs <code>'0'</code> vs <code>NULL</code></td><td>Null character (value 0) vs digit character zero (48 in ASCII) vs null pointer</td></tr>
+<tr><td>Bubble vs selection sort</td><td>Swaps neighbours repeatedly vs one swap per pass after finding the minimum</td></tr>
+</tbody></table>
+</section>
+
+</div>
