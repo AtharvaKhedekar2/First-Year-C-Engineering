@@ -1,47 +1,30 @@
-/* ================== C FOR LOOP ==================
-
-✅ Used when the number of iterations is known.
-
-Syntax:
-for(initialization; condition; update)
-{
-    // code
-}
-
-🔹 Initialization:Runs only once before the loop starts.
-
-🔹 Condition:Checks whether the loop should continue.
-If true → loop runs.
-If false → loop stops.
-
-🔹 Update:Runs after each iteration.
-Usually increments/decrements the loop variable.
-
-Example:
-for(int i = 0; i < 5; i++)
-{
-    printf("%d\n", i);
-}
-
-Flow: Initialization → Condition → Code → Update → Repeat
-
-Common Uses:✔ Printing series of numbers ✔ Calculating sums ✔ Countdown programs ✔ Traversing arrays
-
-================================================== */
-
-//PRINT EVEN NUMBERS FROM 1 TO 10 USING FOR LOOP
+/*
+ * Program : Even Numbers from 1 to 10
+ * Concept : for loop with an update of 2
+ * Level   : Basic
+ *
+ * for (initialization; condition; update) { body }
+ * Flow: initialization -> condition -> body -> update -> condition ...
+ * Used when the number of repetitions is known.
+ */
 
 #include <stdio.h>
 
-int main(){
-
-    int i;
-     
-    for(i=0;i<=10;i = i + 2)
+int main(void)
+{
+    for (int i = 2; i <= 10; i = i + 2)
     {
-        printf("%d\n",i);
+        printf("%d\n", i);
     }
+
     return 0;
 }
 
-
+/*
+Output:
+2
+4
+6
+8
+10
+*/

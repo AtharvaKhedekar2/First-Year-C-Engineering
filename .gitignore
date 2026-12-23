@@ -5,6 +5,10 @@ build/
 *.o
 *.obj
 
+# Data files created when running the Module 6 file-handling programs
+module-wise/06-file-handling/Programs/**/*.txt
+module-wise/06-file-handling/Programs/**/*.dat
+
 # VS Code "Code Runner" temporary file
 tempCodeRunnerFile.c
 

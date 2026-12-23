@@ -11,8 +11,9 @@ This repository holds my coursework, lab experiments, notes and practice program
 
 ## 📑 Table of Contents
 
-1. [Semester 1 Overview](#-semester-1-overview)
-2. [Subject-wise Syllabus](#-subject-wise-syllabus)
+1. [💻 C Programming: Notes and Programs](#-c-programming-notes-and-programs)
+2. [Semester 1 Overview](#-semester-1-overview)
+3. [Subject-wise Syllabus](#-subject-wise-syllabus)
    - [Problem Solving Using C (1111104)](#-problem-solving-using-c-1111104)
      - [Module 0: Prerequisites](#module-0-prerequisites)
      - [Module 1: Computational Thinking and C Fundamentals](#module-1-computational-thinking-and-c-fundamentals)
@@ -22,16 +23,54 @@ This repository holds my coursework, lab experiments, notes and practice program
      - [Module 5: Pointers and Structure](#module-5-pointers-and-structure)
      - [Module 6: File Handling](#module-6-file-handling)
      - [C Programming Lab: Experiment List](#-c-programming-lab-experiment-list)
-3. [⭐ Most Important Topics: Conceptual Understanding](#-most-important-topics--conceptual-understanding)
-4. [Subject-wise Learning Priorities](#-subject-wise-learning-priorities)
-5. [Mathematical and Programming Foundations](#-mathematical-and-programming-foundations)
-6. [Connection of Semester 1 Subjects to AI & Data Science](#-connection-of-semester-1-subjects-to-ai--data-science)
-7. [Semester Completion Tracker](#-semester-completion-tracker)
-8. [Beyond the Syllabus](#-beyond-the-syllabus)
-9. [Exam Pattern and Preparation](#-exam-pattern-and-preparation)
-10. [Repository Structure](#-repository-structure)
-11. [How to Compile and Run](#-how-to-compile-and-run)
-12. [References](#-references)
+4. [⭐ Most Important Topics: Conceptual Understanding](#-most-important-topics--conceptual-understanding)
+5. [Subject-wise Learning Priorities](#-subject-wise-learning-priorities)
+6. [Mathematical and Programming Foundations](#-mathematical-and-programming-foundations)
+7. [Connection of Semester 1 Subjects to AI & Data Science](#-connection-of-semester-1-subjects-to-ai--data-science)
+8. [Semester Completion Tracker](#-semester-completion-tracker)
+9. [Beyond the Syllabus](#-beyond-the-syllabus)
+10. [Exam Pattern and Preparation](#-exam-pattern-and-preparation)
+11. [Repository Structure](#-repository-structure)
+12. [How to Compile and Run](#-how-to-compile-and-run)
+13. [References](#-references)
+
+---
+
+## 💻 C Programming: Notes and Programs
+
+My C learning lab: read a concept in the module's conceptual notes, then open the matching program folder, run it, change it, and finally write it myself.
+
+| Module | Notes | Programs | Program topics (in learning order) |
+|---|:---:|:---:|---|
+| [1 · Computational Thinking and C Fundamentals](module-wise/01-computational-thinking-and-c-fundamentals/README.md) | [📘 PDF](<module-wise/01-computational-thinking-and-c-fundamentals/Module 1 — Computational Thinking and C Fundamentals — Conceptual Notes.pdf>) | 36 | [Basic Programs](module-wise/01-computational-thinking-and-c-fundamentals/Programs/01_Basic_Programs/) · [Variables and Constants](module-wise/01-computational-thinking-and-c-fundamentals/Programs/02_Variables_and_Constants/) · [Data Types](module-wise/01-computational-thinking-and-c-fundamentals/Programs/03_Data_Types/) · [Operators](module-wise/01-computational-thinking-and-c-fundamentals/Programs/04_Operators/) · [Input and Output](module-wise/01-computational-thinking-and-c-fundamentals/Programs/05_Input_and_Output/) · [Simple Problem Solving](module-wise/01-computational-thinking-and-c-fundamentals/Programs/06_Simple_Problem_Solving/) |
+| [2 · Decision Making and Iterative Problem Solving](module-wise/02-decision-making-and-iterative-problem-solving/README.md) | [📘 PDF](<module-wise/02-decision-making-and-iterative-problem-solving/Module 2 — Decision Making and Iterative Problem Solving — Conceptual Notes.pdf>) | 45 | [If Statement](module-wise/02-decision-making-and-iterative-problem-solving/Programs/01_If_Statement/) · [If Else](module-wise/02-decision-making-and-iterative-problem-solving/Programs/02_If_Else/) · [Nested If and Else If Ladder](module-wise/02-decision-making-and-iterative-problem-solving/Programs/03_Nested_If_and_Else_If_Ladder/) · [Switch Case](module-wise/02-decision-making-and-iterative-problem-solving/Programs/04_Switch_Case/) · [Conditional Operator and Goto](module-wise/02-decision-making-and-iterative-problem-solving/Programs/05_Conditional_Operator_and_Goto/) · [For Loop](module-wise/02-decision-making-and-iterative-problem-solving/Programs/06_For_Loop/) · [While Loop](module-wise/02-decision-making-and-iterative-problem-solving/Programs/07_While_Loop/) · [Do While Loop](module-wise/02-decision-making-and-iterative-problem-solving/Programs/08_Do_While_Loop/) · [Loop Concepts](module-wise/02-decision-making-and-iterative-problem-solving/Programs/09_Loop_Concepts/) · [Nested Loops](module-wise/02-decision-making-and-iterative-problem-solving/Programs/10_Nested_Loops/) · [Jump Statements](module-wise/02-decision-making-and-iterative-problem-solving/Programs/11_Jump_Statements/) · [Menu Driven Programs](module-wise/02-decision-making-and-iterative-problem-solving/Programs/12_Menu_Driven_Programs/) · [Pattern Programs](module-wise/02-decision-making-and-iterative-problem-solving/Programs/13_Pattern_Programs/) |
+| [3 · Arrays and Strings](module-wise/03-arrays-and-strings/README.md) | [📘 PDF](<module-wise/03-arrays-and-strings/Module 3 — Arrays and Strings — Conceptual Notes.pdf>) | 38 | [One Dimensional Arrays](module-wise/03-arrays-and-strings/Programs/01_One_Dimensional_Arrays/) · [Array Counting](module-wise/03-arrays-and-strings/Programs/02_Array_Counting/) · [Two Dimensional Arrays](module-wise/03-arrays-and-strings/Programs/03_Two_Dimensional_Arrays/) · [Matrix Operations](module-wise/03-arrays-and-strings/Programs/04_Matrix_Operations/) · [String Basics](module-wise/03-arrays-and-strings/Programs/05_String_Basics/) · [String Operations](module-wise/03-arrays-and-strings/Programs/06_String_Operations/) · [String Library Functions](module-wise/03-arrays-and-strings/Programs/07_String_Library_Functions/) · [Array of Strings](module-wise/03-arrays-and-strings/Programs/08_Array_of_Strings/) · [Searching and Sorting](module-wise/03-arrays-and-strings/Programs/09_Searching_and_Sorting/) |
+| [4 · Modular Programming with Functions](module-wise/04-modular-programming-with-functions/README.md) | [📘 PDF](<module-wise/04-modular-programming-with-functions/Module 4 — Modular Programming with Functions — Conceptual Notes.pdf>) | 24 | [Function Basics](module-wise/04-modular-programming-with-functions/Programs/01_Function_Basics/) · [Categories of Functions](module-wise/04-modular-programming-with-functions/Programs/02_Categories_of_Functions/) · [Call by Value and Reference](module-wise/04-modular-programming-with-functions/Programs/03_Call_by_Value_and_Reference/) · [Passing Arrays and Strings](module-wise/04-modular-programming-with-functions/Programs/04_Passing_Arrays_and_Strings/) · [Recursion](module-wise/04-modular-programming-with-functions/Programs/05_Recursion/) · [Storage Classes](module-wise/04-modular-programming-with-functions/Programs/06_Storage_Classes/) |
+| [5 · Pointers and Structure](module-wise/05-pointers-and-structure/README.md) | [📘 PDF](<module-wise/05-pointers-and-structure/Module 5 — Pointers and Structure — Conceptual Notes.pdf>) | 31 | [Pointer Basics](module-wise/05-pointers-and-structure/Programs/01_Pointer_Basics/) · [Types of Pointers](module-wise/05-pointers-and-structure/Programs/02_Types_of_Pointers/) · [Pointer Arithmetic](module-wise/05-pointers-and-structure/Programs/03_Pointer_Arithmetic/) · [Pointer to Pointer](module-wise/05-pointers-and-structure/Programs/04_Pointer_to_Pointer/) · [Pointers and Arrays](module-wise/05-pointers-and-structure/Programs/05_Pointers_and_Arrays/) · [Pointers and Functions](module-wise/05-pointers-and-structure/Programs/06_Pointers_and_Functions/) · [Dynamic Memory Allocation](module-wise/05-pointers-and-structure/Programs/07_Dynamic_Memory_Allocation/) · [Structures](module-wise/05-pointers-and-structure/Programs/08_Structures/) · [Arrays and Structures](module-wise/05-pointers-and-structure/Programs/09_Arrays_and_Structures/) · [Structures, Pointers and Functions](module-wise/05-pointers-and-structure/Programs/10_Structures_Pointers_and_Functions/) · [Unions and Enumerations](module-wise/05-pointers-and-structure/Programs/11_Unions_and_Enumerations/) |
+| [6 · File Handling](module-wise/06-file-handling/README.md) | [📘 PDF](<module-wise/06-file-handling/Module 6 — File Handling — Conceptual Notes.pdf>) | 15 | [Opening and Closing Files](module-wise/06-file-handling/Programs/01_Opening_and_Closing_Files/) · [Writing and Reading Files](module-wise/06-file-handling/Programs/02_Writing_and_Reading_Files/) · [Character and Line I/O](module-wise/06-file-handling/Programs/03_Character_and_Line_IO/) · [Error Handling and EOF](module-wise/06-file-handling/Programs/04_Error_Handling_and_EOF/) · [File Modes](module-wise/06-file-handling/Programs/05_File_Modes/) · [Random Access](module-wise/06-file-handling/Programs/06_Random_Access/) · [Binary Files](module-wise/06-file-handling/Programs/07_Binary_Files/) |
+| **Total** | 6 PDFs | **189** | |
+
+📖 [Complete C Programming Handbook](<module-wise/C Programming — Complete Handbook.pdf>) · 🗺️ [Syllabus Coverage of the notes](<module-wise/C Programming — Syllabus Coverage.pdf>) · 🧪 [Practical Coverage Tracker](Practical_Coverage.md) · 🔧 [How to compile and run](#-how-to-compile-and-run)
+
+Every program has one main idea, a short header (`Program`, `Concept`, `Level`) and a *Sample Input / Sample Output* comment at the bottom. All 189 compile without warnings and reproduce their sample output (see the tracker).
+
+### 🔁 Recommended Learning Workflow
+
+1. **Read** the topic in the module's conceptual notes.
+2. **Predict:** open the program, read it, and guess the output before running it.
+3. **Run** it and compare with the *Sample Output* at the bottom of the file.
+4. **Dry-run** it on paper with a different input.
+5. **Modify** it: change the input, a condition or a limit, and see what happens.
+6. **Rewrite** it from a blank file without looking, then tick it in the module README.
+
+### ✅ Practical Progress
+
+- [ ] Module 1 programs: executed, dry-run and rewritten on my own
+- [ ] Module 2 programs: executed, dry-run and rewritten on my own
+- [ ] Module 3 programs: executed, dry-run and rewritten on my own
+- [ ] Module 4 programs: executed, dry-run and rewritten on my own
+- [ ] Module 5 programs: executed, dry-run and rewritten on my own
+- [ ] Module 6 programs: executed, dry-run and rewritten on my own
 
 ---
 
@@ -176,7 +215,7 @@ Topic names below follow the wording of the official syllabus.
 
 **🔗 Online references (from syllabus):** [Programiz: C Programming](https://www.programiz.com/c-programming) · [GeeksforGeeks: C Language](https://www.geeksforgeeks.org/c-programming-language/)
 
-**📂 In this repo:** [Module 1 notes](module-wise/01-computational-thinking-and-c-fundamentals/) · [programs/01-fundamentals/](programs/01-fundamentals/) · [IAT-1 answers: Module 1](exam-prep/iat-1/answers/module-1.pdf) · Lab Experiments 01–02
+**📂 In this repo:** [Module 1 notes and 36 programs](module-wise/01-computational-thinking-and-c-fundamentals/README.md) · [IAT-1 answers: Module 1](exam-prep/iat-1/answers/module-1.pdf) · Lab Experiments 01–02
 
 <details>
 <summary>📖 Concept notes: Module 1</summary>
@@ -334,7 +373,7 @@ Modifiers: `signed`, `unsigned`, `short`, `long`. Use `sizeof(type)` to check si
 
 **🔗 Online references (from syllabus):** [TutorialsPoint: Decision Making in C](https://www.tutorialspoint.com/cprogramming/c_decision_making.htm) · [Programiz: C for loop](https://www.programiz.com/c-programming/c-for-loop)
 
-**📂 In this repo:** [Module 2.1 notes and programs](module-wise/02-decision-making-and-iterative-problem-solving/2.1-conditional-statements/) ([if.c](module-wise/02-decision-making-and-iterative-problem-solving/2.1-conditional-statements/if.c), [if-else.c](module-wise/02-decision-making-and-iterative-problem-solving/2.1-conditional-statements/if-else.c), [nested-if.c](module-wise/02-decision-making-and-iterative-problem-solving/2.1-conditional-statements/nested-if.c), [switch-case.c](module-wise/02-decision-making-and-iterative-problem-solving/2.1-conditional-statements/switch-case.c)) · [for-loop.c](module-wise/02-decision-making-and-iterative-problem-solving/2.2-iterative-statements/for-loop.c) · [Assignment 1: control flow](asssignments-&-experiments/assignments/assignment-01-control-flow.pdf) · [IAT-1 answers: Module 2](exam-prep/iat-1/answers/module-2.pdf) · Lab Experiments 03–07
+**📂 In this repo:** [Module 2 notes and 45 programs](module-wise/02-decision-making-and-iterative-problem-solving/README.md) · [My Module 2.1 notes](<module-wise/02-decision-making-and-iterative-problem-solving/✨module-2.1-notes.pdf>) · [Assignment 1: control flow](asssignments-&-experiments/assignments/assignment-01-control-flow.pdf) · [IAT-1 answers: Module 2](exam-prep/iat-1/answers/module-2.pdf) · Lab Experiments 03–07
 
 <details>
 <summary>📖 Concept notes: Module 2</summary>
@@ -431,7 +470,7 @@ i = 1; do { printf("%d ", i); i++; } while (i <= 5);/* exit-controlled: runs at 
 
 **🔗 Online references (from syllabus):** [GeeksforGeeks: Arrays in C](https://www.geeksforgeeks.org/arrays-in-c-cpp/) · [Programiz: C Arrays](https://www.programiz.com/c-programming/c-arrays)
 
-**📂 In this repo:** [1D and 2D arrays](module-wise/03-arrays-and-strings/3.1-introduction-to-arrays/1d-2d-arrays/) · [accessing and initialising arrays](module-wise/03-arrays-and-strings/3.1-introduction-to-arrays/accessing-and-initializing-arrays/) · [array counting](module-wise/03-arrays-and-strings/3.1-introduction-to-arrays/array-counting/) · [matrix operations](module-wise/03-arrays-and-strings/3.1-introduction-to-arrays/matrix-operations/) · [IAT-1 answers: Module 3](exam-prep/iat-1/answers/module-3.pdf) · Lab Experiments 08–11
+**📂 In this repo:** [Module 3 notes and 38 programs](module-wise/03-arrays-and-strings/README.md) · [IAT-1 answers: Module 3](exam-prep/iat-1/answers/module-3.pdf) · Lab Experiments 08–11
 
 <details>
 <summary>📖 Concept notes: Module 3</summary>
@@ -538,7 +577,7 @@ while (low <= high) {
 
 **🔗 Online reference (from syllabus):** [GeeksforGeeks: Functions in C](https://www.geeksforgeeks.org/functions-in-c/)
 
-**📂 In this repo:** [IAT-2 answers: Module 4](exam-prep/iat-2/answers/module-4.pdf) · Lab Experiments 12–15 (pending) · *no programs yet*
+**📂 In this repo:** [Module 4 notes and 24 programs](module-wise/04-modular-programming-with-functions/README.md) · [IAT-2 answers: Module 4](exam-prep/iat-2/answers/module-4.pdf) · Lab Experiments 12–15 (pending; practice programs are in the module folder)
 
 <details>
 <summary>📖 Concept notes: Module 4</summary>
@@ -665,7 +704,7 @@ void hanoi(int n, char from, char to, char via) {
 
 **🔗 Online references (from syllabus):** [Programiz: C Pointers](https://www.programiz.com/c-programming/c-pointers) · [NPTEL course 106104128](https://nptel.ac.in/courses/106104128)
 
-**📂 In this repo:** [basics.c](module-wise/05-pointers-and-structure/5.1-pointers/basics.c) · [arrays-pointers.c](module-wise/05-pointers-and-structure/5.1-pointers/arrays-pointers.c) · [5-students-using-arrays-program.c](module-wise/05-pointers-and-structure/5.2-structures-and-unions/5-students-using-arrays-program.c) · [IAT-2 answers: Module 5](exam-prep/iat-2/answers/module-5.pdf) · Lab Experiments 16–19 (pending)
+**📂 In this repo:** [Module 5 notes and 31 programs](module-wise/05-pointers-and-structure/README.md) · [IAT-2 answers: Module 5](exam-prep/iat-2/answers/module-5.pdf) · Lab Experiments 16–19 (pending; practice programs are in the module folder)
 
 <details>
 <summary>📖 Concept notes: Module 5</summary>
@@ -757,7 +796,7 @@ struct student cls[60];                                     /* array of structur
 
 **🔗 Online references (from syllabus):** [Programiz: C File I/O](https://www.programiz.com/c-programming/c-file-input-output) · [GeeksforGeeks: Basics of File Handling](https://www.geeksforgeeks.org/basics-file-handling-c/)
 
-**📂 In this repo:** [IAT-2 answers: Module 6](exam-prep/iat-2/answers/module-6.pdf) · Lab Experiment 20 (pending) · *no programs yet*
+**📂 In this repo:** [Module 6 notes and 15 programs](module-wise/06-file-handling/README.md) · [IAT-2 answers: Module 6](exam-prep/iat-2/answers/module-6.pdf) · Lab Experiment 20 (pending; practice program is in the module folder)
 
 <details>
 <summary>📖 Concept notes: Module 6</summary>
@@ -821,6 +860,8 @@ Official list from the [lab manual](asssignments-&-experiments/experiments/CP%20
 - [ ] **18** · Print a string using a pointer · LO4 · Module 5
 - [ ] **19** · Demonstrate the example of nested structure *(listed twice in the manual, same as 17)* · LO5 · Module 5
 - [ ] **20** · Implement a program using file handling functions · LO5 · Module 6
+
+> Practice programs for Experiments 12–20 are in the module folders (each module README lists which file matches which experiment). The boxes above track lab submissions, so they stay unticked until each write-up is submitted.
 
 ---
 
@@ -1020,14 +1061,14 @@ This course is about programming fundamentals, not AI itself. These are the conn
 
 | Module | Core topics | Self-learning | Notes in repo | Programs in repo | Exam answers in repo |
 |---|:-:|:-:|:-:|:-:|:-:|
-| 0: Prerequisites | 6 | – | – | – | – |
-| 1: Computational Thinking and C Fundamentals | 16 | 3 | ✅ | ✅ 3 | ✅ IAT-1 |
-| 2: Decision Making and Iteration | 11 | 5 | ✅ (2.1) | ✅ 5 | ✅ IAT-1 |
-| 3: Arrays and Strings | 12 | 5 | – | ✅ 12 | ✅ IAT-1 |
-| 4: Functions | 10 | 4 | – | ⬜ none yet | ✅ IAT-2 |
-| 5: Pointers and Structure | 19 | 8 | – | ✅ 3 | ✅ IAT-2 |
-| 6: File Handling | 4 | 3 | – | ⬜ none yet | ✅ IAT-2 |
-| **Total** | **78** | **28** | | **23** | |
+| 0: Prerequisites | 6 | – | ✅ (in Module 1) | – | – |
+| 1: Computational Thinking and C Fundamentals | 16 | 3 | ✅ | ✅ 36 | ✅ IAT-1 |
+| 2: Decision Making and Iteration | 11 | 5 | ✅ | ✅ 45 | ✅ IAT-1 |
+| 3: Arrays and Strings | 12 | 5 | ✅ | ✅ 38 | ✅ IAT-1 |
+| 4: Functions | 10 | 4 | ✅ | ✅ 24 | ✅ IAT-2 |
+| 5: Pointers and Structure | 19 | 8 | ✅ | ✅ 31 | ✅ IAT-2 |
+| 6: File Handling | 4 | 3 | ✅ | ✅ 15 | ✅ IAT-2 |
+| **Total** | **78** | **28** | | **189** | |
 
 ### Milestones
 
@@ -1046,10 +1087,10 @@ This course is about programming fundamentals, not AI itself. These are the conn
 - [ ] Experiments 16–19 (structures, string with a pointer)
 - [ ] Experiment 20 (file handling)
 
-**Programs still missing from the repo**
-- [ ] Module 4 programs (functions, call by value/reference, recursion, storage classes)
-- [ ] Module 6 program (file read/write)
-- [ ] Module 3.2 string programs in `module-wise/03-arrays-and-strings/3.2-strings/`
+**Programs in the repo** (see the [Practical Coverage Tracker](Practical_Coverage.md))
+- [x] Module 4 programs (functions, call by value/reference, recursion, storage classes)
+- [x] Module 6 programs (file read/write, modes, errors, random access, binary files)
+- [x] Module 3.2 string programs, now in `module-wise/03-arrays-and-strings/Programs/05_…` to `08_…`
 
 **Assessment**
 - [ ] IAT-I (Modules 1–3)
@@ -1127,24 +1168,19 @@ Tick these only when I can explain the idea to someone else **and** code it from
 ```
 .
 ├── module-wise/                                     # Notes and programs, named after the syllabus modules
-│   ├── 01-computational-thinking-and-c-fundamentals/  # Module 1 notes
-│   ├── 02-decision-making-and-iterative-problem-solving/
-│   │   ├── 2.1-conditional-statements/              # if, if-else, nested if, switch-case + notes
-│   │   └── 2.2-iterative-statements/                # Loops
+│   ├── 01-computational-thinking-and-c-fundamentals/
+│   │   ├── Module 1 — … — Conceptual Notes.pdf      # Conceptual notes (one PDF per module)
+│   │   ├── README.md                                # Program index, learning order, progress
+│   │   └── Programs/                                # 01_Basic_Programs/ … 06_Simple_Problem_Solving/
+│   ├── 02-decision-making-and-iterative-problem-solving/   # same layout: PDF + README + Programs/
 │   ├── 03-arrays-and-strings/
-│   │   ├── 3.1-introduction-to-arrays/
-│   │   │   ├── 1d-2d-arrays/
-│   │   │   ├── accessing-and-initializing-arrays/
-│   │   │   ├── array-counting/
-│   │   │   └── matrix-operations/
-│   │   └── 3.2-strings/                             # (empty for now)
-│   ├── 04-modular-programming-with-functions/       # 4.1-function, 4.2-storage-classes (empty for now)
+│   ├── 04-modular-programming-with-functions/
 │   ├── 05-pointers-and-structure/
-│   │   ├── 5.1-pointers/                            # Pointer basics, pointers and arrays
-│   │   └── 5.2-structures-and-unions/               # Arrays of structures
-│   └── 06-file-handling/                            # 6.1-basic-file-operations (empty for now)
-├── programs/
-│   └── 01-fundamentals/                             # Input/output, variables, arithmetic
+│   ├── 06-file-handling/
+│   ├── C Programming — Complete Handbook.pdf
+│   └── C Programming — Syllabus Coverage.pdf
+├── Notes_Source/                                    # Editable sources + build script for the PDFs
+├── archive/phase2-original-programs/                # Backup of my programs before they were reorganized
 ├── asssignments-&-experiments/
 │   ├── assignments/                                 # Assignment question papers
 │   ├── experiments/                                 # Lab manual + Experiments 1–11 (.c)
@@ -1155,7 +1191,8 @@ Tick these only when I can explain the idea to someone else **and** code it from
 ├── fy-example-papers/                               # Previous university papers
 ├── sem1-syllabus.pdf                                # Official syllabus
 ├── Programming in ANSI C (E Balagurusamy) 8th edition.pdf
-├── Makefile                                         # Builds everything under programs/
+├── Makefile                                         # Builds every program under module-wise/*/Programs/
+├── Practical_Coverage.md                            # Syllabus subtopic -> program tracker
 └── README.md
 ```
 
@@ -1163,26 +1200,35 @@ Tick these only when I can explain the idea to someone else **and** code it from
 
 ## 🔧 How to Compile and Run
 
-**Everything under `programs/` at once** (needs `make` and `gcc`):
+Every `.c` file is a complete program with its own `main()`, so compile **one file at a time**.
+
+**One program** (from its folder, or press ▶ in VS Code with the Code Runner extension):
 ```bash
-make                                      # builds into build/
-./build/01-fundamentals/area_of_circle    # run one
-make clean                                # delete the compiled files
+cd module-wise/02-decision-making-and-iterative-problem-solving/Programs/06_For_Loop
+gcc -std=c11 -Wall -Wextra 05_Factorial.c -o factorial
+./factorial
+```
+- Add `-lm` at the end for programs that use `<math.h>` (for example `06_Compound_Interest.c`).
+- GCC 6.3 does not accept `-std=c17`; `-std=c11` is used instead, and the code is C17-compatible.
+- Run the Module 6 file programs from their own folder: the data files they create (`.txt`, `.dat`) are ignored by Git.
+
+**Every program at once** (into `build/`, which Git ignores):
+```bash
+mingw32-make          # on Windows with MinGW ("make" on Linux/macOS)
+mingw32-make clean    # delete build/
 ```
 
-**Any single program** (just `gcc`). Put quotes around paths that contain `&` or spaces:
+**Lab experiments.** Put quotes around paths that contain `&` or spaces:
 ```bash
-gcc programs/01-fundamentals/area_of_circle.c -o area_of_circle
-./area_of_circle
-
 gcc "asssignments-&-experiments/experiments/C-Lab-Experiments-1-to-11/Experiment_10.c" -o exp10
 ./exp10
 ```
 
 **Adding new programs**
-- Put each file in the folder for its module, creating the folder if it's new (for example `module-wise/04-modular-programming-with-functions/4.1-function/`).
-- Name files in lowercase with hyphens or underscores: `reverse-digits.c`.
-- `make` picks up new files under `programs/<folder>/` automatically, and compiled files are ignored by Git.
+- Put the file in the right topic folder: `module-wise/<module>/Programs/NN_Topic/`.
+- Name it `NN_Descriptive_Name.c` (two-digit number, words joined by underscores), numbered after the last file in that folder.
+- Start with the header (`Program`, `Concept`, `Level`) and end with a *Sample Input / Sample Output* comment, like the existing programs.
+- `make` picks up new files automatically, and compiled files are ignored by Git.
 
 ---
 
