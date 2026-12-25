@@ -1,0 +1,17 @@
+{
+    "[c]": {
+        "editor.quickSuggestions": {
+            "other": "off",
+            "comments": "off",
+            "strings": "off"
+        },
+        "editor.inlineSuggest.enabled": false,
+        "editor.suggestOnTriggerCharacters": false,
+        "editor.wordBasedSuggestions": "off",
+        "editor.snippetSuggestions": "none",
+        "editor.parameterHints.enabled": false
+    },
+    "github.copilot.enable": {
+        "c": false
+    }
+}
